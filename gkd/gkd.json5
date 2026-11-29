@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026112801,
+  "version": 2026112901,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -92,12 +92,14 @@
           "excludeMatches": "([text=\"Submit\" || text=\"书签\" || text=\"NEXT\" || text=\"覆盖\" || text*=\"阅读并同意\" || text=\"跳过空白\"][visibleToUser=true]) || ([text*=\"搜索\" || text=\"历史记录\" || text$=\"在搜\"][text.length>3 && text.length<7][visibleToUser=true]) || ([text$=\"设置\" || text*=\"跳过片\"][text.length<10][visibleToUser=true]) || ([text^=\"选择\"][text*=\"偏好\" || text*=\"兴趣\" || text*=\"喜好\" || text*=\"行业\"][text.length<10][visibleToUser=true])",
           "anyMatches": [
             "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
-            "@[name$=\"View\" || name$=\"LinearLayout\"][clickable=true][childCount<2][width<300 && height<200] - [text=\"互动广告\"][visibleToUser=true]",
+            "@[name$=\"View\" || name$=\"LinearLayout\"][clickable=true][childCount<3][width<300 && height<200] -(1,2) [text^=\"互动广告\" || text=\"广告\"][visibleToUser=true]",
             "[childCount=0][visibleToUser=true][width<500 && height<300][(text.length<10 && (text*=\"跳过\" || text*=\"跳 过\" || text*=\"跳過\" || text~=\"(?is).*skip.*\") && text!*=\"视频\" && text!*=\"片头\" && text!*=\"片尾\") || (vid~=\"(?is).*skip.*\" && vid!~=\"(?is).*video.*\" && vid!~=\"(?is).*head.*\" && vid!~=\"(?is).*tail.*\" && !(text=\"帮助\") && !(text=\"取消\") && !(text*=\"退出\")) || id$=\"tt_splash_skip_btn\" || (desc.length<10 && (desc*=\"跳过\" || desc*=\"跳過\" || desc~=\"(?is).*skip.*\"))]"
           ],
           "snapshotUrls": [
             "https://i.gkd.li/i/21617612",
             "https://i.gkd.li/i/23557410",
+            "https://i.gkd.li/i/13198082",
+            "https://i.gkd.li/i/35394224",
             "https://i.gkd.li/i/13421452",
             "https://i.gkd.li/i/24097095",
             "https://i.gkd.li/i/24766641",
@@ -35717,12 +35719,22 @@
         {
           "key": 1,
           "name": "开屏广告",
-          "desc": "点击跳过",
+          "fastQuery": true,
           "matchTime": 10000,
           "actionMaximum": 1,
+          "actionMaximumKey": 0,
           "resetMatch": "app",
-          "fastQuery": true,
+          "priorityTime": 10000,
           "rules": [
+            {
+              "key": 0,
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
+            },
+            {
+              "key": 1,
+              "matches": "@View[clickable=true][width<160 && height<160] - [width>=720] <2 FrameLayout[childCount=3] < * < [vid=\"splashAdContainer\"]",
+              "snapshotUrls": "https://i.gkd.li/i/35538338"
+            },
             {
               "matches": "@View <3 FrameLayout[childCount=4] <2 FrameLayout[childCount=2] < FrameLayout < [vid=\"splashAdContainer\"]",
               "snapshotUrls": [
@@ -35731,7 +35743,8 @@
               ]
             }
           ],
-          "order": -10
+          "order": -10,
+          "desc": "点击跳过"
         }
       ]
     },
@@ -86337,7 +86350,8 @@
             "com.qzone.reborn.layer.part.QZoneFeedXGalleryActivity",
             ".guild.base.QPublicFragmentActivityForMainWebActivity",
             "com.qzone.reborn.base.QZoneShellActivity",
-            ".activity.SplashActivity"
+            ".activity.SplashActivity",
+            ".activity.QPublicTransFragmentActivity"
           ],
           "rules": [
             {
@@ -86350,6 +86364,7 @@
               "snapshotUrls": [
                 "https://i.gkd.li/i/30876372",
                 "https://i.gkd.li/i/33749525",
+                "https://i.gkd.li/i/35554371",
                 "https://i.gkd.li/i/21947672",
                 "https://i.gkd.li/i/24404962",
                 "https://i.gkd.li/i/28888622"
@@ -86384,7 +86399,8 @@
                 "https://i.gkd.li/i/28888643",
                 "https://i.gkd.li/i/28942736",
                 "https://i.gkd.li/i/30876374",
-                "https://i.gkd.li/i/33749584"
+                "https://i.gkd.li/i/33749584",
+                "https://i.gkd.li/i/35554352"
               ],
               "exampleUrls": [
                 "https://e.gkd.li/62772b6a-f349-4701-8c1d-5bfa08a4f6c9",
@@ -86403,7 +86419,8 @@
                 "https://i.gkd.li/i/26997174",
                 "https://i.gkd.li/i/28942737",
                 "https://i.gkd.li/i/30876376",
-                "https://i.gkd.li/i/33749791"
+                "https://i.gkd.li/i/33749791",
+                "https://i.gkd.li/i/35554291"
               ],
               "exampleUrls": [
                 "https://e.gkd.li/a5da537d-d1cc-4420-a9a4-3329cf4a8fad",

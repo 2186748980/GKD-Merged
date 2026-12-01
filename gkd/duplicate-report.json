@@ -17,7 +17,7 @@
     "enable_disabled_group": 945
   },
   "referenceRepairCounts": {
-    "duplicateKeyReassigned": 2287,
+    "duplicateKeyReassigned": 2288,
     "ambiguousCrossGroupReferenceResolvedToFirst": 19,
     "keptDanglingReference": 7
   },
@@ -27378,8 +27378,8 @@
       {
         "type": "duplicateKeyReassigned",
         "scope": "com.kuaishou.nebula",
-        "group": "全屏广告-红包弹窗",
-        "rule": null,
+        "group": "功能类-[上滑]继续看短剧",
+        "rule": "①读秒结束后[上滑]",
         "oldKey": 1,
         "newKey": 11
       },
@@ -27388,8 +27388,16 @@
         "scope": "com.kuaishou.nebula",
         "group": "全屏广告-红包弹窗",
         "rule": null,
-        "oldKey": 2,
+        "oldKey": 1,
         "newKey": 12
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.kuaishou.nebula",
+        "group": "全屏广告-红包弹窗",
+        "rule": null,
+        "oldKey": 2,
+        "newKey": 13
       },
       {
         "type": "duplicateKeyReassigned",
@@ -27397,7 +27405,7 @@
         "group": "功能类-朋友推荐弹窗",
         "rule": null,
         "oldKey": 0,
-        "newKey": 13
+        "newKey": 14
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39453,14 +39461,6 @@
         "group": "更新提示-全局",
         "rule": null,
         "oldKey": 0,
-        "newKey": 7
-      },
-      {
-        "type": "duplicateKeyReassigned",
-        "scope": "globalGroups",
-        "group": "更新提示-全局",
-        "rule": null,
-        "oldKey": 1,
         "newKey": 8
       },
       {
@@ -39468,7 +39468,7 @@
         "scope": "globalGroups",
         "group": "更新提示-全局",
         "rule": null,
-        "oldKey": 2,
+        "oldKey": 1,
         "newKey": 9
       },
       {
@@ -39476,15 +39476,15 @@
         "scope": "globalGroups",
         "group": "更新提示-全局",
         "rule": null,
-        "oldKey": 3,
+        "oldKey": 2,
         "newKey": 10
       },
       {
         "type": "duplicateKeyReassigned",
         "scope": "globalGroups",
-        "group": "青少年模式-全局",
+        "group": "更新提示-全局",
         "rule": null,
-        "oldKey": 0,
+        "oldKey": 3,
         "newKey": 11
       },
       {
@@ -39492,7 +39492,7 @@
         "scope": "globalGroups",
         "group": "青少年模式-全局",
         "rule": null,
-        "oldKey": 1,
+        "oldKey": 0,
         "newKey": 12
       },
       {
@@ -39500,8 +39500,16 @@
         "scope": "globalGroups",
         "group": "青少年模式-全局",
         "rule": null,
-        "oldKey": 2,
+        "oldKey": 1,
         "newKey": 13
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "globalGroups",
+        "group": "青少年模式-全局",
+        "rule": null,
+        "oldKey": 2,
+        "newKey": 14
       }
     ],
     "ambiguousCrossGroupReferenceResolvedToFirst": [
@@ -39854,7 +39862,7 @@
       }
     ]
   },
-  "referenceRepairsTotal": 2313,
+  "referenceRepairsTotal": 2314,
   "disabledGroupAudit": [
     {
       "app": "com.duoduo.cimoc.su",

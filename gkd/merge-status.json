@@ -1,16 +1,16 @@
 {
   "ok": true,
-  "time": 1796027683,
-  "version": 2026113001,
-  "contentHash": "e516bd2e1534ade5cfbe4bed470bd8fbbf125beea27dcad4867223e6d3f8112d",
+  "time": 1796091749,
+  "version": 2026120101,
+  "contentHash": "7802d358246a3622ce962993be3c8f45137d6878e2e94d254af470f65458d95a",
   "sources": [
     {
       "id": "linarm",
       "name": "Lin-arm",
       "download": "ok",
-      "bytes": 1407358,
+      "bytes": 1409566,
       "parse": "ok",
-      "sourceVersion": 649
+      "sourceVersion": 650
     },
     {
       "id": "ganlinte",
@@ -39,11 +39,11 @@
   ],
   "apps": 1086,
   "globalGroups": 3,
-  "appRuleGroups": 4426,
-  "gkdDisplayedRuleCount": 4426,
-  "globalRuleObjects": 15,
-  "appRuleObjects": 7726,
-  "ruleObjects": 7741,
+  "appRuleGroups": 4429,
+  "gkdDisplayedRuleCount": 4429,
+  "globalRuleObjects": 16,
+  "appRuleObjects": 7729,
+  "ruleObjects": 7745,
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 1010,
   "duplicateReviewCategories": {
@@ -62,7 +62,7 @@
     "duplicate rule requires review because preKeys are involved": 136
   },
   "referenceRepairs": {
-    "duplicateKeyReassigned": 2287,
+    "duplicateKeyReassigned": 2288,
     "ambiguousCrossGroupReferenceResolvedToFirst": 19,
     "keptDanglingReference": 7
   },

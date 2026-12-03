@@ -17,7 +17,7 @@
     "enable_disabled_group": 945
   },
   "referenceRepairCounts": {
-    "duplicateKeyReassigned": 2288,
+    "duplicateKeyReassigned": 2293,
     "ambiguousCrossGroupReferenceResolvedToFirst": 19,
     "keptDanglingReference": 7
   },
@@ -15926,9 +15926,9 @@
       "rule": "点击右上角关闭-1",
       "ruleA": "点击右上角关闭-1",
       "ruleB": "点击右上角关闭-1",
-      "key": 20,
+      "key": 21,
       "keptRuleKey": 17,
-      "candidateRuleKey": 20,
+      "candidateRuleKey": 21,
       "matches": "@[vid=\"tweet_curation_action\"] +n [vid=\"tweet_promoted_badge_bottom\"][text=\"推荐\"]",
       "contextDiff": [
         "activityIds",
@@ -15959,9 +15959,9 @@
       "rule": "点击右上角关闭-2",
       "ruleA": "点击右上角关闭-2",
       "ruleB": "点击右上角关闭-2",
-      "key": 21,
+      "key": 22,
       "keptRuleKey": 18,
-      "candidateRuleKey": 21,
+      "candidateRuleKey": 22,
       "matches": "@[vid=\"tweet_curation_action\"] <2 * + [vid=\"tweet_auto_playable_content_parent\"] > [vid=\"tweet_promoted_badge_bottom\"][text$=\"推荐\"]",
       "contextDiff": [
         "activityIds",
@@ -15992,9 +15992,9 @@
       "rule": "点击右上角关闭-1",
       "ruleA": "点击右上角关闭-1",
       "ruleB": "点击右上角关闭-1",
-      "key": 23,
+      "key": 24,
       "keptRuleKey": 4,
-      "candidateRuleKey": 23,
+      "candidateRuleKey": 24,
       "matches": "@[id=\"com.twitter.android:id/tweet_curation_action\"] +n [id=\"com.twitter.android:id/tweet_promoted_badge_bottom\"][text=\"推荐\"]",
       "contextDiff": [
         "activityIds",
@@ -16014,9 +16014,9 @@
       "rule": "点击右上角关闭-2",
       "ruleA": "点击右上角关闭-2",
       "ruleB": "点击右上角关闭-2",
-      "key": 24,
+      "key": 25,
       "keptRuleKey": 5,
-      "candidateRuleKey": 24,
+      "candidateRuleKey": 25,
       "matches": "@[id=\"com.twitter.android:id/tweet_curation_action\"] <2 * + [id=\"com.twitter.android:id/tweet_auto_playable_content_parent\"] > [id=\"com.twitter.android:id/tweet_promoted_badge_bottom\"][text$=\"推荐\"]",
       "contextDiff": [
         "activityIds",
@@ -16036,9 +16036,9 @@
       "rule": "点击[我不喜欢这个广告]",
       "ruleA": "点击[我不喜欢这个广告]",
       "ruleB": "点击[我不喜欢这个广告]",
-      "key": 32,
-      "keptRuleKey": 25,
-      "candidateRuleKey": 32,
+      "key": 35,
+      "keptRuleKey": 26,
+      "candidateRuleKey": 35,
       "matches": "@ViewGroup > [id=\"com.twitter.android:id/action_sheet_item_title\"][text=\"我不喜欢这个广告\"]",
       "contextDiff": [
         "activityIds"
@@ -16057,9 +16057,9 @@
       "rule": "点击右上角关闭-英文",
       "ruleA": "点击右上角关闭-英文",
       "ruleB": "点击右上角关闭-英文",
-      "key": 35,
+      "key": 38,
       "keptRuleKey": 6,
-      "candidateRuleKey": 35,
+      "candidateRuleKey": 38,
       "matches": "[id=\"com.twitter.android:id/tweet_ad_badge_top_right\"] + [id=\"com.twitter.android:id/tweet_curation_action\"]",
       "contextDiff": [
         "activityIds",
@@ -16083,9 +16083,9 @@
       "rule": "点击屏蔽",
       "ruleA": "点击屏蔽",
       "ruleB": "点击屏蔽",
-      "key": 36,
+      "key": 39,
       "keptRuleKey": 7,
-      "candidateRuleKey": 36,
+      "candidateRuleKey": 39,
       "matches": "@ViewGroup > [id=\"com.twitter.android:id/action_sheet_item_title\"][text^=\"屏蔽\"||text^=\"屏蔽\"||text^=\"Block\"]",
       "contextDiff": [
         "activityIds",
@@ -16109,9 +16109,9 @@
       "rule": "二次确认-点击屏蔽",
       "ruleA": "二次确认-点击屏蔽",
       "ruleB": "二次确认-点击屏蔽",
-      "key": 37,
+      "key": 40,
       "keptRuleKey": 8,
-      "candidateRuleKey": 37,
+      "candidateRuleKey": 40,
       "matches": "[text=\"取消\"||text^=\"Cancel\"] + [text=\"屏蔽\"||text^=\"Block\"]",
       "contextDiff": [
         "activityIds",
@@ -16129,9 +16129,9 @@
       "rule": "点击右上角关闭",
       "ruleA": "点击右上角关闭",
       "ruleB": "点击右上角关闭",
-      "key": 38,
-      "keptRuleKey": 33,
-      "candidateRuleKey": 38,
+      "key": 41,
+      "keptRuleKey": 36,
+      "candidateRuleKey": 41,
       "matches": "@[id=\"com.twitter.android:id/tweet_curation_action\"] +n [id=\"com.twitter.android:id/tweet_promoted_badge_bottom\"][text=\"推荐\"]",
       "contextDiff": [
         "activityIds",
@@ -16157,9 +16157,9 @@
       "rule": "点击右上角关闭2",
       "ruleA": "点击右上角关闭2",
       "ruleB": "点击右上角关闭2",
-      "key": 39,
-      "keptRuleKey": 34,
-      "candidateRuleKey": 39,
+      "key": 42,
+      "keptRuleKey": 37,
+      "candidateRuleKey": 42,
       "matches": "@[id=\"com.twitter.android:id/tweet_curation_action\"] <2 * + [id=\"com.twitter.android:id/tweet_auto_playable_content_parent\"] > [id=\"com.twitter.android:id/tweet_promoted_badge_bottom\"][text$=\"推荐\"]",
       "contextDiff": [
         "activityIds",
@@ -16185,9 +16185,9 @@
       "rule": "点击[我不喜欢这个广告]",
       "ruleA": "点击[我不喜欢这个广告]",
       "ruleB": "点击[我不喜欢这个广告]",
-      "key": 40,
-      "keptRuleKey": 25,
-      "candidateRuleKey": 40,
+      "key": 43,
+      "keptRuleKey": 26,
+      "candidateRuleKey": 43,
       "matches": "@ViewGroup > [id=\"com.twitter.android:id/action_sheet_item_title\"][text=\"我不喜欢这个广告\"]",
       "contextDiff": [
         "activityIds"
@@ -16228,7 +16228,7 @@
       "ruleA": null,
       "ruleB": null,
       "key": null,
-      "keptRuleKey": 26,
+      "keptRuleKey": 27,
       "candidateRuleKey": null,
       "matches": "@FrameLayout[clickable=true] > [text=\"显示更多帖子\"]",
       "contextDiff": [
@@ -16249,9 +16249,9 @@
       "rule": "点击右上角关闭-1",
       "ruleA": "点击右上角关闭-1",
       "ruleB": "点击右上角关闭-1",
-      "key": 41,
+      "key": 44,
       "keptRuleKey": 4,
-      "candidateRuleKey": 41,
+      "candidateRuleKey": 44,
       "matches": "@[id=\"com.twitter.android:id/tweet_curation_action\"] +n [id=\"com.twitter.android:id/tweet_promoted_badge_bottom\"][text=\"推荐\"]",
       "contextDiff": [
         "activityIds",
@@ -16275,9 +16275,9 @@
       "rule": "点击右上角关闭-2",
       "ruleA": "点击右上角关闭-2",
       "ruleB": "点击右上角关闭-2",
-      "key": 42,
+      "key": 45,
       "keptRuleKey": 5,
-      "candidateRuleKey": 42,
+      "candidateRuleKey": 45,
       "matches": "@[id=\"com.twitter.android:id/tweet_curation_action\"] <2 * + [id=\"com.twitter.android:id/tweet_auto_playable_content_parent\"] > [id=\"com.twitter.android:id/tweet_promoted_badge_bottom\"][text$=\"推荐\"]",
       "contextDiff": [
         "activityIds",
@@ -16301,9 +16301,9 @@
       "rule": "点击右上角关闭-英文",
       "ruleA": "点击右上角关闭-英文",
       "ruleB": "点击右上角关闭-英文",
-      "key": 43,
+      "key": 46,
       "keptRuleKey": 6,
-      "candidateRuleKey": 43,
+      "candidateRuleKey": 46,
       "matches": "[id=\"com.twitter.android:id/tweet_ad_badge_top_right\"] + [id=\"com.twitter.android:id/tweet_curation_action\"]",
       "contextDiff": [
         "activityIds",
@@ -16327,9 +16327,9 @@
       "rule": "点击屏蔽",
       "ruleA": "点击屏蔽",
       "ruleB": "点击屏蔽",
-      "key": 44,
+      "key": 47,
       "keptRuleKey": 7,
-      "candidateRuleKey": 44,
+      "candidateRuleKey": 47,
       "matches": "@ViewGroup > [id=\"com.twitter.android:id/action_sheet_item_title\"][text^=\"屏蔽\"||text^=\"屏蔽\"||text^=\"Block\"]",
       "contextDiff": [
         "activityIds",
@@ -16353,9 +16353,9 @@
       "rule": "二次确认-点击屏蔽",
       "ruleA": "二次确认-点击屏蔽",
       "ruleB": "二次确认-点击屏蔽",
-      "key": 45,
+      "key": 48,
       "keptRuleKey": 8,
-      "candidateRuleKey": 45,
+      "candidateRuleKey": 48,
       "matches": "[text=\"取消\"||text^=\"Cancel\"] + [text=\"屏蔽\"||text^=\"Block\"]",
       "contextDiff": [
         "activityIds",
@@ -16373,9 +16373,9 @@
       "rule": "点击右上角关闭-1",
       "ruleA": "点击右上角关闭-1",
       "ruleB": "点击右上角关闭-1",
-      "key": 46,
-      "keptRuleKey": 23,
-      "candidateRuleKey": 46,
+      "key": 49,
+      "keptRuleKey": 24,
+      "candidateRuleKey": 49,
       "matches": "@[id=\"com.twitter.android:id/tweet_curation_action\"] +n [id=\"com.twitter.android:id/tweet_promoted_badge_bottom\"][text=\"推荐\"]",
       "contextDiff": [
         "activityIds"
@@ -16398,9 +16398,9 @@
       "rule": "点击右上角关闭-2",
       "ruleA": "点击右上角关闭-2",
       "ruleB": "点击右上角关闭-2",
-      "key": 47,
-      "keptRuleKey": 24,
-      "candidateRuleKey": 47,
+      "key": 50,
+      "keptRuleKey": 25,
+      "candidateRuleKey": 50,
       "matches": "@[id=\"com.twitter.android:id/tweet_curation_action\"] <2 * + [id=\"com.twitter.android:id/tweet_auto_playable_content_parent\"] > [id=\"com.twitter.android:id/tweet_promoted_badge_bottom\"][text$=\"推荐\"]",
       "contextDiff": [
         "activityIds"
@@ -16423,9 +16423,9 @@
       "rule": "点击[我不喜欢这个广告]",
       "ruleA": "点击[我不喜欢这个广告]",
       "ruleB": "点击[我不喜欢这个广告]",
-      "key": 48,
-      "keptRuleKey": 25,
-      "candidateRuleKey": 48,
+      "key": 51,
+      "keptRuleKey": 26,
+      "candidateRuleKey": 51,
       "matches": "@ViewGroup > [id=\"com.twitter.android:id/action_sheet_item_title\"][text=\"我不喜欢这个广告\"]",
       "contextDiff": [
         "activityIds"
@@ -27410,10 +27410,26 @@
       {
         "type": "duplicateKeyReassigned",
         "scope": "com.kuangxiangciweimao.novel",
+        "group": "全屏广告-Sigmob[广告商]",
+        "rule": "跳过按钮",
+        "oldKey": 0,
+        "newKey": 6
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.kuangxiangciweimao.novel",
+        "group": "全屏广告-Sigmob[广告商]",
+        "rule": "x按钮",
+        "oldKey": 1,
+        "newKey": 7
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.kuangxiangciweimao.novel",
         "group": "功能类-签到",
         "rule": null,
         "oldKey": 0,
-        "newKey": 6
+        "newKey": 8
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34578,10 +34594,18 @@
       {
         "type": "duplicateKeyReassigned",
         "scope": "com.twitter.android",
+        "group": "分段广告-帖子详情页、搜索页信息流广告",
+        "rule": "点击屏蔽/隐藏,如果机会全用完需要取消遍再屏蔽",
+        "oldKey": 3,
+        "newKey": 20
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.twitter.android",
         "group": "分段广告-用户资料页信息流广告",
         "rule": "点击右上角关闭-1",
         "oldKey": 0,
-        "newKey": 20
+        "newKey": 21
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34589,7 +34613,7 @@
         "group": "分段广告-用户资料页信息流广告",
         "rule": "点击右上角关闭-2",
         "oldKey": 1,
-        "newKey": 21
+        "newKey": 22
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34597,7 +34621,7 @@
         "group": "分段广告-用户资料页信息流广告",
         "rule": "点击[我不喜欢这个广告]",
         "oldKey": 10,
-        "newKey": 22
+        "newKey": 23
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34605,7 +34629,7 @@
         "group": "分段广告-用户资料页信息流广告",
         "rule": "点击右上角关闭-1",
         "oldKey": 11,
-        "newKey": 23
+        "newKey": 24
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34613,7 +34637,7 @@
         "group": "分段广告-用户资料页信息流广告",
         "rule": "点击右上角关闭-2",
         "oldKey": 12,
-        "newKey": 24
+        "newKey": 25
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34621,14 +34645,6 @@
         "group": "分段广告-用户资料页信息流广告",
         "rule": "点击[我不喜欢这个广告]",
         "oldKey": 13,
-        "newKey": 25
-      },
-      {
-        "type": "duplicateKeyReassigned",
-        "scope": "com.twitter.android",
-        "group": "功能类-自动[显示更多帖子]",
-        "rule": null,
-        "oldKey": 0,
         "newKey": 26
       },
       {
@@ -34636,8 +34652,32 @@
         "scope": "com.twitter.android",
         "group": "功能类-自动[显示更多帖子]",
         "rule": null,
-        "oldKey": 1,
+        "oldKey": 0,
         "newKey": 27
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.twitter.android",
+        "group": "功能类-自动[显示更多帖子]",
+        "rule": null,
+        "oldKey": 1,
+        "newKey": 28
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.twitter.android",
+        "group": "功能类-自动显示可能的垃圾信息",
+        "rule": null,
+        "oldKey": 0,
+        "newKey": 29
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.twitter.android",
+        "group": "功能类-自动显示可能的垃圾信息",
+        "rule": null,
+        "oldKey": 1,
+        "newKey": 30
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34645,7 +34685,7 @@
         "group": "分段广告-帖子含视频广告",
         "rule": "①点击[跳过]",
         "oldKey": 1,
-        "newKey": 28
+        "newKey": 31
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34653,7 +34693,7 @@
         "group": "分段广告-帖子含视频广告",
         "rule": "②点击[屏蔽]该用户",
         "oldKey": 2,
-        "newKey": 29
+        "newKey": 32
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34661,7 +34701,7 @@
         "group": "局部广告-信息流广告-主页",
         "rule": "视频广告-点击右上角关闭",
         "oldKey": 0,
-        "newKey": 30
+        "newKey": 33
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34669,7 +34709,7 @@
         "group": "局部广告-信息流广告-主页",
         "rule": "推荐广告-点击右上角关闭",
         "oldKey": 1,
-        "newKey": 31
+        "newKey": 34
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34677,39 +34717,39 @@
         "group": "局部广告-信息流广告-主页",
         "rule": "点击[我不喜欢这个广告]",
         "oldKey": 10,
-        "newKey": 32
-      },
-      {
-        "type": "duplicateKeyReassigned",
-        "scope": "com.twitter.android",
-        "group": "局部广告-信息流广告-帖子详情页、搜索页",
-        "rule": "点击右上角关闭",
-        "oldKey": 0,
-        "newKey": 33
-      },
-      {
-        "type": "duplicateKeyReassigned",
-        "scope": "com.twitter.android",
-        "group": "局部广告-信息流广告-帖子详情页、搜索页",
-        "rule": "点击右上角关闭2",
-        "oldKey": 1,
-        "newKey": 34
-      },
-      {
-        "type": "duplicateKeyReassigned",
-        "scope": "com.twitter.android",
-        "group": "局部广告-信息流广告-帖子详情页、搜索页",
-        "rule": "点击右上角关闭-英文",
-        "oldKey": 2,
         "newKey": 35
       },
       {
         "type": "duplicateKeyReassigned",
         "scope": "com.twitter.android",
         "group": "局部广告-信息流广告-帖子详情页、搜索页",
+        "rule": "点击右上角关闭",
+        "oldKey": 0,
+        "newKey": 36
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.twitter.android",
+        "group": "局部广告-信息流广告-帖子详情页、搜索页",
+        "rule": "点击右上角关闭2",
+        "oldKey": 1,
+        "newKey": 37
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.twitter.android",
+        "group": "局部广告-信息流广告-帖子详情页、搜索页",
+        "rule": "点击右上角关闭-英文",
+        "oldKey": 2,
+        "newKey": 38
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.twitter.android",
+        "group": "局部广告-信息流广告-帖子详情页、搜索页",
         "rule": "点击屏蔽",
         "oldKey": 10,
-        "newKey": 36
+        "newKey": 39
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34717,7 +34757,7 @@
         "group": "局部广告-信息流广告-帖子详情页、搜索页",
         "rule": "二次确认-点击屏蔽",
         "oldKey": 11,
-        "newKey": 37
+        "newKey": 40
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34725,7 +34765,7 @@
         "group": "局部广告-信息流广告-用户资料页",
         "rule": "点击右上角关闭",
         "oldKey": 0,
-        "newKey": 38
+        "newKey": 41
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34733,7 +34773,7 @@
         "group": "局部广告-信息流广告-用户资料页",
         "rule": "点击右上角关闭2",
         "oldKey": 1,
-        "newKey": 39
+        "newKey": 42
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34741,7 +34781,7 @@
         "group": "局部广告-信息流广告-用户资料页",
         "rule": "点击[我不喜欢这个广告]",
         "oldKey": 10,
-        "newKey": 40
+        "newKey": 43
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34749,7 +34789,7 @@
         "group": "未分类-信息流广告-帖子详情页、搜索页",
         "rule": "点击右上角关闭-1",
         "oldKey": 0,
-        "newKey": 41
+        "newKey": 44
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34757,7 +34797,7 @@
         "group": "未分类-信息流广告-帖子详情页、搜索页",
         "rule": "点击右上角关闭-2",
         "oldKey": 1,
-        "newKey": 42
+        "newKey": 45
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34765,7 +34805,7 @@
         "group": "未分类-信息流广告-帖子详情页、搜索页",
         "rule": "点击右上角关闭-英文",
         "oldKey": 2,
-        "newKey": 43
+        "newKey": 46
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34773,7 +34813,7 @@
         "group": "未分类-信息流广告-帖子详情页、搜索页",
         "rule": "点击屏蔽",
         "oldKey": 10,
-        "newKey": 44
+        "newKey": 47
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34781,7 +34821,7 @@
         "group": "未分类-信息流广告-帖子详情页、搜索页",
         "rule": "二次确认-点击屏蔽",
         "oldKey": 11,
-        "newKey": 45
+        "newKey": 48
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34789,7 +34829,7 @@
         "group": "未分类-信息流广告-用户资料页",
         "rule": "点击右上角关闭-1",
         "oldKey": 0,
-        "newKey": 46
+        "newKey": 49
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34797,7 +34837,7 @@
         "group": "未分类-信息流广告-用户资料页",
         "rule": "点击右上角关闭-2",
         "oldKey": 1,
-        "newKey": 47
+        "newKey": 50
       },
       {
         "type": "duplicateKeyReassigned",
@@ -34805,7 +34845,7 @@
         "group": "未分类-信息流广告-用户资料页",
         "rule": "点击[我不喜欢这个广告]",
         "oldKey": 10,
-        "newKey": 48
+        "newKey": 51
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39862,7 +39902,7 @@
       }
     ]
   },
-  "referenceRepairsTotal": 2314,
+  "referenceRepairsTotal": 2319,
   "disabledGroupAudit": [
     {
       "app": "com.duoduo.cimoc.su",

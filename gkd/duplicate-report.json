@@ -17,7 +17,7 @@
     "enable_disabled_group": 945
   },
   "referenceRepairCounts": {
-    "duplicateKeyReassigned": 2293,
+    "duplicateKeyReassigned": 2295,
     "ambiguousCrossGroupReferenceResolvedToFirst": 19,
     "keptDanglingReference": 7
   },
@@ -5422,9 +5422,9 @@
       "rule": null,
       "ruleA": null,
       "ruleB": null,
-      "key": 1542,
+      "key": 1544,
       "keptRuleKey": 1506,
-      "candidateRuleKey": 1542,
+      "candidateRuleKey": 1544,
       "matches": "@ImageView +2 FrameLayout >3 [text=\"关注\"]",
       "contextDiff": [],
       "behaviorDiff": [],
@@ -24626,10 +24626,26 @@
       {
         "type": "duplicateKeyReassigned",
         "scope": "com.dragon.read",
+        "group": "功能类-自动[展开更多]评论",
+        "rule": "③剧评详情-点击[展开n条回复]",
+        "oldKey": 3,
+        "newKey": 1525
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.dragon.read",
+        "group": "功能类-自动[展开更多]评论",
+        "rule": "③点击[更多]展开长剧评",
+        "oldKey": 4,
+        "newKey": 1526
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.dragon.read",
         "group": "功能类-自动[展开]简介",
         "rule": "①[展开]短剧简介",
         "oldKey": 1,
-        "newKey": 1525
+        "newKey": 1527
       },
       {
         "type": "duplicateKeyReassigned",
@@ -24637,7 +24653,7 @@
         "group": "功能类-自动[展开]简介",
         "rule": "②[展开]小说简介",
         "oldKey": 2,
-        "newKey": 1526
+        "newKey": 1528
       },
       {
         "type": "duplicateKeyReassigned",
@@ -24645,7 +24661,7 @@
         "group": "局部广告-阅读-卡片广告",
         "rule": "底部卡片广告",
         "oldKey": 1,
-        "newKey": 1527
+        "newKey": 1529
       },
       {
         "type": "duplicateKeyReassigned",
@@ -24653,7 +24669,7 @@
         "group": "全屏广告-阅读-视频广告",
         "rule": "点击【关闭】",
         "oldKey": 1,
-        "newKey": 1528
+        "newKey": 1530
       },
       {
         "type": "duplicateKeyReassigned",
@@ -24661,7 +24677,7 @@
         "group": "全屏广告-阅读-视频广告",
         "rule": "点击【反馈】",
         "oldKey": 2,
-        "newKey": 1529
+        "newKey": 1531
       },
       {
         "type": "duplicateKeyReassigned",
@@ -24669,22 +24685,6 @@
         "group": "全屏广告-阅读-视频广告",
         "rule": "点击【不感兴趣】",
         "oldKey": 3,
-        "newKey": 1530
-      },
-      {
-        "type": "duplicateKeyReassigned",
-        "scope": "com.dragon.read",
-        "group": "局部广告-阅读页面广告",
-        "rule": null,
-        "oldKey": 1,
-        "newKey": 1531
-      },
-      {
-        "type": "duplicateKeyReassigned",
-        "scope": "com.dragon.read",
-        "group": "局部广告-阅读页面广告",
-        "rule": null,
-        "oldKey": 2,
         "newKey": 1532
       },
       {
@@ -24692,7 +24692,7 @@
         "scope": "com.dragon.read",
         "group": "局部广告-阅读页面广告",
         "rule": null,
-        "oldKey": 3,
+        "oldKey": 1,
         "newKey": 1533
       },
       {
@@ -24700,7 +24700,7 @@
         "scope": "com.dragon.read",
         "group": "局部广告-阅读页面广告",
         "rule": null,
-        "oldKey": 4,
+        "oldKey": 2,
         "newKey": 1534
       },
       {
@@ -24708,7 +24708,7 @@
         "scope": "com.dragon.read",
         "group": "局部广告-阅读页面广告",
         "rule": null,
-        "oldKey": 5,
+        "oldKey": 3,
         "newKey": 1535
       },
       {
@@ -24716,7 +24716,7 @@
         "scope": "com.dragon.read",
         "group": "局部广告-阅读页面广告",
         "rule": null,
-        "oldKey": 6,
+        "oldKey": 4,
         "newKey": 1536
       },
       {
@@ -24724,8 +24724,24 @@
         "scope": "com.dragon.read",
         "group": "局部广告-阅读页面广告",
         "rule": null,
-        "oldKey": 7,
+        "oldKey": 5,
         "newKey": 1537
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.dragon.read",
+        "group": "局部广告-阅读页面广告",
+        "rule": null,
+        "oldKey": 6,
+        "newKey": 1538
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.dragon.read",
+        "group": "局部广告-阅读页面广告",
+        "rule": null,
+        "oldKey": 7,
+        "newKey": 1539
       },
       {
         "type": "duplicateKeyReassigned",
@@ -24733,7 +24749,7 @@
         "group": "全屏广告-弹窗广告",
         "rule": "电商惊喜券",
         "oldKey": 0,
-        "newKey": 1538
+        "newKey": 1540
       },
       {
         "type": "duplicateKeyReassigned",
@@ -24741,7 +24757,7 @@
         "group": "全屏广告-弹窗广告",
         "rule": "爆款好物一分购",
         "oldKey": 1,
-        "newKey": 1539
+        "newKey": 1541
       },
       {
         "type": "duplicateKeyReassigned",
@@ -24749,7 +24765,7 @@
         "group": "全屏广告-弹窗广告",
         "rule": "抽奖赢好礼",
         "oldKey": 2,
-        "newKey": 1540
+        "newKey": 1542
       },
       {
         "type": "duplicateKeyReassigned",
@@ -24757,7 +24773,7 @@
         "group": "全屏广告-弹窗广告",
         "rule": "签到弹窗",
         "oldKey": 3,
-        "newKey": 1541
+        "newKey": 1543
       },
       {
         "type": "duplicateKeyReassigned",
@@ -24765,7 +24781,7 @@
         "group": "功能类-阅读页面-关注作者",
         "rule": null,
         "oldKey": 0,
-        "newKey": 1542
+        "newKey": 1544
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39902,7 +39918,7 @@
       }
     ]
   },
-  "referenceRepairsTotal": 2319,
+  "referenceRepairsTotal": 2321,
   "disabledGroupAudit": [
     {
       "app": "com.duoduo.cimoc.su",

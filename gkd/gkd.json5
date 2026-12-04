@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026120301,
+  "version": 2026120401,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -151,13 +151,14 @@
         },
         {
           "key": 2,
-          "matches": "@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount=5][parent.desc=\"virtualNode\"] >4 [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text=\"向上滑动\"][visibleToUser=true]",
+          "matches": "@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc=\"virtualNode\"] >(4,5) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text=\"向上滑动\" || text*=\"落地页\" || text*=\"三方APP\"][visibleToUser=true]",
           "snapshotUrls": [
             "https://i.gkd.li/i/32141142",
             "https://i.gkd.li/i/32436976",
             "https://i.gkd.li/i/32437199",
             "https://i.gkd.li/i/35126957",
-            "https://i.gkd.li/i/33348748"
+            "https://i.gkd.li/i/33348748",
+            "https://i.gkd.li/i/35778200"
           ]
         },
         {
@@ -13006,6 +13007,23 @@
               ],
               "snapshotUrls": "https://i.gkd.li/i/34540653",
               "exampleUrls": "https://e.gkd.li/0f96ada2-22a5-4220-9e8a-54a5d43df254"
+            }
+          ]
+        },
+        {
+          "key": 8,
+          "name": "功能类-确认[来历不明的应用]",
+          "desc": "点击[继续]",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".PackageInstallerActivity",
+              "matches": [
+                "[text^=\"来历不明的应用\"][visibleToUser=true]",
+                "[text=\"继续\"][clickable=true]"
+              ],
+              "snapshotUrls": "https://i.gkd.li/i/35801537",
+              "exampleUrls": "https://e.gkd.li/baf70a8b-a8e6-413f-b523-f35e6b323d3c"
             }
           ]
         }
@@ -30631,6 +30649,20 @@
                 "https://e.gkd.li/0d2d257a-abda-4255-b971-faf06b565cb7",
                 "https://e.gkd.li/4fc71629-5b01-4c60-a356-0b89c3b7e162"
               ]
+            },
+            {
+              "key": 1525,
+              "name": "③剧评详情-点击[展开n条回复]",
+              "activityIds": "com.dragon.community.impl.comment.playlet.detail.page.CSSPlayletCommentDetailsActivity",
+              "matches": "@[clickable=true] > [text^=\"展开\"][text$=\"条回复\"]",
+              "snapshotUrls": "https://i.gkd.li/i/35778727"
+            },
+            {
+              "key": 1526,
+              "name": "③点击[更多]展开长剧评",
+              "activityIds": ".component.shortvideo.impl.ShortSeriesActivity",
+              "matches": "[text=\"回复\"] -n [vid=\"content_text\"] > [text=\"更多\"][clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/35778731"
             }
           ]
         },
@@ -30642,7 +30674,7 @@
           "resetMatch": "match",
           "rules": [
             {
-              "key": 1525,
+              "key": 1527,
               "name": "①[展开]短剧简介",
               "fastQuery": true,
               "activityIds": [
@@ -30660,7 +30692,7 @@
               ]
             },
             {
-              "key": 1526,
+              "key": 1528,
               "name": "②[展开]小说简介",
               "activityIds": ".reader.detail.BookDetailActivity",
               "matches": "TextView[text=\"简介\"] +n View[childCount=2] > TextView[clickable=true][text=\"展开\"][visibleToUser=true]",
@@ -30817,7 +30849,7 @@
               ]
             },
             {
-              "key": 1527,
+              "key": 1529,
               "name": "底部卡片广告",
               "anyMatches": [
                 "@ImageView - LinearLayout <n * <n * <n * <n * <n * <n * <n * <n * <n * <n [id=\"com.dragon.read:id/root_view\"]",
@@ -30834,7 +30866,7 @@
               ]
             },
             {
-              "preKeys": 1527,
+              "preKeys": 1529,
               "matches": "TextView[text=\"关闭此广告\"||text=\"关闭此条广告\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/17928194",
@@ -30878,13 +30910,13 @@
           ],
           "rules": [
             {
-              "key": 1528,
+              "key": 1530,
               "name": "点击【关闭】",
               "matches": "@[text=\"关闭\"] - [text=\"反馈\"]",
               "snapshotUrls": "https://i.gkd.li/import/13191156"
             },
             {
-              "key": 1529,
+              "key": 1531,
               "name": "点击【反馈】",
               "matchRoot": true,
               "matches": "[text=\"反馈\"][visibleToUser=true]",
@@ -30905,8 +30937,8 @@
               ]
             },
             {
-              "preKeys": 1529,
-              "key": 1530,
+              "preKeys": 1531,
+              "key": 1532,
               "name": "点击【不感兴趣】",
               "actionDelay": 100,
               "matches": "@TextView[text=\"不感兴趣\"]",
@@ -31003,7 +31035,7 @@
           ],
           "rules": [
             {
-              "key": 1531,
+              "key": 1533,
               "fastQuery": true,
               "matches": "@ImageView[childCount=0][clickable=true][visibleToUser=true] - LinearLayout >(2,3) [text=\"广告\" || text=\"立享优惠\" || text*=\"查看\"][text.length<5]",
               "snapshotUrls": [
@@ -31013,7 +31045,7 @@
               ]
             },
             {
-              "key": 1532,
+              "key": 1534,
               "fastQuery": true,
               "activityIds": ".reader.ui.ReaderActivity",
               "matches": "[id=\"com.dragon.read:id/close_button\"][visibleToUser=true]",
@@ -31021,14 +31053,14 @@
               "snapshotUrls": "https://i.gkd.li/i/13520314"
             },
             {
-              "key": 1533,
+              "key": 1535,
               "fastQuery": true,
               "matches": "[text=\"关闭此条广告\"]",
               "exampleUrls": "https://m.gkd.li/57941037/cf9d0574-dc89-4f03-ba01-eb9bcc97925f",
               "snapshotUrls": "https://i.gkd.li/i/14540281"
             },
             {
-              "key": 1534,
+              "key": 1536,
               "matches": "HorizontalAndVerticalScrollView > FrameLayout[childCount>=13] >(7,8,9) @FrameLayout[index=2][clickable=true] > ImageView",
               "exampleUrls": [
                 "https://m.gkd.li/57941037/0129e5a7-ead1-4b92-a008-708632e5a927",
@@ -31042,7 +31074,7 @@
               ]
             },
             {
-              "key": 1535,
+              "key": 1537,
               "fastQuery": true,
               "activityIds": ".reader.ui.ReaderActivity",
               "matches": "@[clickable=true] >(1,2) [text=\"继续阅读下一页\"][visibleToUser=true]",
@@ -31053,12 +31085,12 @@
               ]
             },
             {
-              "key": 1536,
+              "key": 1538,
               "matches": "@ImageView - LinearLayout TextView[text=\"广告\"]",
               "snapshotUrls": "https://i.gkd.li/i/12908734"
             },
             {
-              "key": 1537,
+              "key": 1539,
               "matches": "HorizontalAndVerticalScrollView > FrameLayout[childCount=14] > [index=9] >5 ImageView[clickable=true]",
               "exampleUrls": "https://m.gkd.li/57941037/d2f7c62c-be88-4668-b276-68bb53edfaad",
               "snapshotUrls": [
@@ -31075,7 +31107,7 @@
           "name": "全屏广告-弹窗广告",
           "rules": [
             {
-              "key": 1538,
+              "key": 1540,
               "name": "电商惊喜券",
               "activityIds": "com.dragon.read.pages.main.MainFragmentActivity",
               "fastQuery": true,
@@ -31083,7 +31115,7 @@
               "snapshotUrls": "https://i.gkd.li/i/12910159"
             },
             {
-              "key": 1539,
+              "key": 1541,
               "name": "爆款好物一分购",
               "fastQuery": true,
               "activityIds": "com.dragon.read.pages.main.MainFragmentActivity",
@@ -31091,7 +31123,7 @@
               "snapshotUrls": "https://i.gkd.li/i/12878266"
             },
             {
-              "key": 1540,
+              "key": 1542,
               "name": "抽奖赢好礼",
               "fastQuery": true,
               "activityIds": "com.dragon.read.pages.main.MainFragmentActivity",
@@ -31100,7 +31132,7 @@
               "snapshotUrls": "https://i.gkd.li/i/14292475"
             },
             {
-              "key": 1541,
+              "key": 1543,
               "name": "签到弹窗",
               "fastQuery": true,
               "activityIds": "com.dragon.read.pages.main.MainFragmentActivity",
@@ -31143,7 +31175,7 @@
           "fastQuery": true,
           "rules": [
             {
-              "key": 1542,
+              "key": 1544,
               "activityIds": "com.dragon.read.reader.ui.ReaderActivity",
               "matches": "@ImageView +2 FrameLayout >3 [text=\"关注\"]",
               "snapshotUrls": "https://i.gkd.li/i/13399505"
@@ -78922,7 +78954,8 @@
                 "https://i.gkd.li/i/13669682",
                 "https://i.gkd.li/i/14740312",
                 "https://i.gkd.li/i/14325749",
-                "https://i.gkd.li/i/18009276"
+                "https://i.gkd.li/i/18009276",
+                "https://i.gkd.li/i/35779723"
               ],
               "exampleUrls": "https://e.gkd.li/c3980f6b-5459-45fe-b317-5bdc561319dc"
             }
@@ -96710,6 +96743,61 @@
       ]
     },
     {
+      "id": "com.wish.ycj",
+      "name": "云成绩",
+      "groups": [
+        {
+          "key": 1,
+          "name": "开屏广告",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "actionMaximumKey": 0,
+          "resetMatch": "app",
+          "priorityTime": 10000,
+          "rules": [
+            {
+              "key": 0,
+              "matches": "[text*=\"跳过\"][clickable=true][text.length<10][width<500 && height<300]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/35751241",
+                "https://i.gkd.li/i/35751246"
+              ]
+            },
+            {
+              "key": 1,
+              "matches": "@[clickable=true] > [text*=\"跳过\"][text.length<10][width<500 && height<300]",
+              "snapshotUrls": "https://i.gkd.li/i/35784484"
+            },
+            {
+              "key": 2,
+              "matches": "@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc=\"virtualNode\"] >(3,4) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text=\"向上滑动\" || text=\"广告\"][visibleToUser=true]",
+              "snapshotUrls": "https://i.gkd.li/i/35778200"
+            },
+            {
+              "key": 3,
+              "matches": "@TextView[text=\"跳过\"] < View <3 View < WebView < WebView < [vid=\"ptgAdvertLayout\"]",
+              "snapshotUrls": "https://i.gkd.li/i/35778201"
+            },
+            {
+              "key": 4,
+              "position": {
+                "left": "width * -3.068",
+                "top": "height * 0.4492"
+              },
+              "excludeMatches": [
+                "[text*=\"跳过\"]",
+                "WebView[childCount>0] < WebView < [vid=\"ptgAdvertLayout\"]"
+              ],
+              "matches": "@[vid=\"ptg_ad_logo\"] > [text=\"广告\"][visibleToUser=true]",
+              "snapshotUrls": "https://i.gkd.li/i/35751243"
+            }
+          ],
+          "order": -10
+        }
+      ]
+    },
+    {
       "id": "com.wls.weex",
       "name": "我联智慧用电",
       "groups": [
@@ -112780,8 +112868,10 @@
           "resetMatch": "app",
           "rules": [
             {
+              "action": "clickCenter",
+              "actionDelay": 500,
               "activityIds": "com.androlua.Main",
-              "matches": "@[text=\"今日内不再提示\"] -n [text*=\"公告通知\"] < AlertDialog",
+              "matches": "@[text=\"今日内不再提示\"][clickable=true] -n [text*=\"公告通知\"] < AlertDialog",
               "snapshotUrls": "https://i.gkd.li/i/35746566",
               "exampleUrls": "https://e.gkd.li/26e56c0f-3a9c-4ce4-87dc-9ad45980d937"
             }

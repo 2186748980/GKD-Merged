@@ -17,12 +17,12 @@
     "enable_disabled_group": 945
   },
   "referenceRepairCounts": {
-    "duplicateKeyReassigned": 2295,
+    "duplicateKeyReassigned": 2299,
     "ambiguousCrossGroupReferenceResolvedToFirst": 19,
     "keptDanglingReference": 7
   },
   "optimization": {
-    "remapDuplicateSkipped": 2057,
+    "remapDuplicateSkipped": 2055,
     "remapEvidenceMerged": 295,
     "remapDisplayDedupe": 758,
     "remapPreKeysGuard": 40,
@@ -14241,9 +14241,9 @@
       "rule": "英文版邮箱广告-点击Ads",
       "ruleA": "英文版邮箱广告-点击Ads",
       "ruleB": "英文版邮箱广告-点击Ads",
-      "key": 16,
+      "key": 20,
       "keptRuleKey": 13,
-      "candidateRuleKey": 16,
+      "candidateRuleKey": 20,
       "matches": [
         "[id=\"com.tencent.androidqqmail:id/advertise_view_ad\"]"
       ],
@@ -14288,9 +14288,9 @@
       "rule": "点击[广告]",
       "ruleA": "点击[广告]",
       "ruleB": "点击[广告]",
-      "key": 17,
-      "keptRuleKey": 1,
-      "candidateRuleKey": 17,
+      "key": 21,
+      "keptRuleKey": 17,
+      "candidateRuleKey": 21,
       "matches": "LinearLayout > TextView + @LinearLayout[id!=null][clickable=true] > [text=\"广告\"]",
       "contextDiff": [],
       "behaviorDiff": [],
@@ -32114,7 +32114,7 @@
       {
         "type": "duplicateKeyReassigned",
         "scope": "com.tencent.androidqqmail",
-        "group": "局部广告-列表卡片广告",
+        "group": "分段广告-列表卡片广告",
         "rule": "英文版邮箱广告-点击Ads",
         "oldKey": 0,
         "newKey": 16
@@ -32122,7 +32122,7 @@
       {
         "type": "duplicateKeyReassigned",
         "scope": "com.tencent.androidqqmail",
-        "group": "局部广告-列表卡片广告",
+        "group": "分段广告-列表卡片广告",
         "rule": "点击[广告]",
         "oldKey": 1,
         "newKey": 17
@@ -32130,10 +32130,42 @@
       {
         "type": "duplicateKeyReassigned",
         "scope": "com.tencent.androidqqmail",
+        "group": "分段广告-列表卡片广告",
+        "rule": null,
+        "oldKey": 2,
+        "newKey": 18
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.tencent.androidqqmail",
+        "group": "分段广告-列表卡片广告",
+        "rule": null,
+        "oldKey": 3,
+        "newKey": 19
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.tencent.androidqqmail",
+        "group": "局部广告-列表卡片广告",
+        "rule": "英文版邮箱广告-点击Ads",
+        "oldKey": 0,
+        "newKey": 20
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.tencent.androidqqmail",
+        "group": "局部广告-列表卡片广告",
+        "rule": "点击[广告]",
+        "oldKey": 1,
+        "newKey": 21
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "com.tencent.androidqqmail",
         "group": "局部广告-列表卡片广告",
         "rule": "点击[不感兴趣]",
         "oldKey": 9,
-        "newKey": 18
+        "newKey": 22
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39918,7 +39950,7 @@
       }
     ]
   },
-  "referenceRepairsTotal": 2321,
+  "referenceRepairsTotal": 2325,
   "disabledGroupAudit": [
     {
       "app": "com.duoduo.cimoc.su",

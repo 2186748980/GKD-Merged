@@ -17,7 +17,7 @@
     "enable_disabled_group": 945
   },
   "referenceRepairCounts": {
-    "duplicateKeyReassigned": 2299,
+    "duplicateKeyReassigned": 2303,
     "ambiguousCrossGroupReferenceResolvedToFirst": 19,
     "keptDanglingReference": 7
   },
@@ -20947,9 +20947,9 @@
       "rule": "②点击[更多]",
       "ruleA": "②点击[更多]",
       "ruleB": "②点击[更多]",
-      "key": 103,
+      "key": 105,
       "keptRuleKey": 20,
-      "candidateRuleKey": 103,
+      "candidateRuleKey": 105,
       "matches": "[vid=\"toolbar_action_overflow\"][desc^=\"更多\"]",
       "contextDiff": [
         "desc"
@@ -20977,9 +20977,9 @@
       "rule": "②直接点击[更多]",
       "ruleA": "②直接点击[更多]",
       "ruleB": "②直接点击[更多]",
-      "key": 104,
+      "key": 106,
       "keptRuleKey": 21,
-      "candidateRuleKey": 104,
+      "candidateRuleKey": 106,
       "matches": "[vid=\"container_top_more\"][visibleToUser=true]",
       "contextDiff": [
         "desc"
@@ -21007,9 +21007,9 @@
       "rule": "①点击视频",
       "ruleA": "①点击视频",
       "ruleB": "①点击视频",
-      "key": 106,
-      "keptRuleKey": 102,
-      "candidateRuleKey": 106,
+      "key": 108,
+      "keptRuleKey": 104,
+      "candidateRuleKey": 108,
       "matches": "[vid=\"video_container\"] >2 [vid=\"control_container\"][visibleToUser=true][childCount=0]",
       "contextDiff": [
         "desc"
@@ -21037,9 +21037,9 @@
       "rule": "②点击[更多]",
       "ruleA": "②点击[更多]",
       "ruleB": "②点击[更多]",
-      "key": 107,
+      "key": 109,
       "keptRuleKey": 20,
-      "candidateRuleKey": 107,
+      "candidateRuleKey": 109,
       "matches": "[vid=\"toolbar_action_overflow\"][desc^=\"更多\"]",
       "contextDiff": [],
       "behaviorDiff": [],
@@ -21065,9 +21065,9 @@
       "rule": "②直接点击[更多]",
       "ruleA": "②直接点击[更多]",
       "ruleB": "②直接点击[更多]",
-      "key": 108,
+      "key": 110,
       "keptRuleKey": 21,
-      "candidateRuleKey": 108,
+      "candidateRuleKey": 110,
       "matches": "[vid=\"container_top_more\"][visibleToUser=true]",
       "contextDiff": [],
       "behaviorDiff": [],
@@ -21115,9 +21115,9 @@
       "rule": "点击屏蔽广告",
       "ruleA": "点击屏蔽广告",
       "ruleB": "点击屏蔽广告",
-      "key": 123,
-      "keptRuleKey": 121,
-      "candidateRuleKey": 123,
+      "key": 127,
+      "keptRuleKey": 125,
+      "candidateRuleKey": 127,
       "matches": "[id=\"tv.danmaku.bili:id/dislike_reasons\"] @RelativeLayout > [text*=\"不感兴趣\"]",
       "contextDiff": [],
       "behaviorDiff": [],
@@ -21132,9 +21132,9 @@
       "rule": null,
       "ruleA": null,
       "ruleB": null,
-      "key": 124,
+      "key": 128,
       "keptRuleKey": 2,
-      "candidateRuleKey": 124,
+      "candidateRuleKey": 128,
       "matches": "[id=\"tv.danmaku.bili:id/ad_goods_mark_big\"]",
       "contextDiff": [
         "activityIds",
@@ -39322,10 +39322,26 @@
       {
         "type": "duplicateKeyReassigned",
         "scope": "tv.danmaku.bili",
+        "group": "功能类-自动[展开更多评论]",
+        "rule": null,
+        "oldKey": 0,
+        "newKey": 101
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "tv.danmaku.bili",
+        "group": "功能类-自动[展开更多评论]",
+        "rule": null,
+        "oldKey": 1,
+        "newKey": 102
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "tv.danmaku.bili",
         "group": "功能类-视频自动x1.25倍速(⚠️三选一)",
         "rule": "①点击视频",
         "oldKey": 1,
-        "newKey": 101
+        "newKey": 103
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39333,7 +39349,7 @@
         "group": "功能类-视频自动x1.5倍速(⚠️三选一)",
         "rule": "①点击视频",
         "oldKey": 1,
-        "newKey": 102
+        "newKey": 104
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39341,7 +39357,7 @@
         "group": "功能类-视频自动x1.5倍速(⚠️三选一)",
         "rule": "②点击[更多]",
         "oldKey": 20,
-        "newKey": 103
+        "newKey": 105
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39349,7 +39365,7 @@
         "group": "功能类-视频自动x1.5倍速(⚠️三选一)",
         "rule": "②直接点击[更多]",
         "oldKey": 21,
-        "newKey": 104
+        "newKey": 106
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39357,7 +39373,7 @@
         "group": "功能类-视频自动x1.5倍速(⚠️三选一)",
         "rule": "③选择[1.5]倍速",
         "oldKey": 30,
-        "newKey": 105
+        "newKey": 107
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39365,7 +39381,7 @@
         "group": "功能类-视频自动x2.0倍速(⚠️三选一)",
         "rule": "①点击视频",
         "oldKey": 1,
-        "newKey": 106
+        "newKey": 108
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39373,7 +39389,7 @@
         "group": "功能类-视频自动x2.0倍速(⚠️三选一)",
         "rule": "②点击[更多]",
         "oldKey": 20,
-        "newKey": 107
+        "newKey": 109
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39381,7 +39397,7 @@
         "group": "功能类-视频自动x2.0倍速(⚠️三选一)",
         "rule": "②直接点击[更多]",
         "oldKey": 21,
-        "newKey": 108
+        "newKey": 110
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39389,7 +39405,23 @@
         "group": "功能类-视频自动x2.0倍速(⚠️三选一)",
         "rule": "③选择[2.0]倍速",
         "oldKey": 30,
-        "newKey": 109
+        "newKey": 111
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "tv.danmaku.bili",
+        "group": "功能类-自动[展开]长评论",
+        "rule": "①点击[展开]",
+        "oldKey": 0,
+        "newKey": 112
+      },
+      {
+        "type": "duplicateKeyReassigned",
+        "scope": "tv.danmaku.bili",
+        "group": "功能类-自动[展开]长评论",
+        "rule": "②坐标点击[展开]",
+        "oldKey": 1,
+        "newKey": 113
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39397,7 +39429,7 @@
         "group": "功能类-创作中心自动展开更多",
         "rule": null,
         "oldKey": 0,
-        "newKey": 110
+        "newKey": 114
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39405,7 +39437,7 @@
         "group": "功能类-创作中心自动展开更多",
         "rule": null,
         "oldKey": 1,
-        "newKey": 111
+        "newKey": 115
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39413,7 +39445,7 @@
         "group": "局部广告-动态推荐广告卡片",
         "rule": null,
         "oldKey": 1,
-        "newKey": 112
+        "newKey": 116
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39421,7 +39453,7 @@
         "group": "局部广告-视频底部与评论区中间卡片式广告",
         "rule": "点击广告卡片右侧菜单图标",
         "oldKey": 0,
-        "newKey": 113
+        "newKey": 117
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39429,7 +39461,7 @@
         "group": "局部广告-视频底部与评论区中间卡片式广告",
         "rule": "点击屏蔽广告",
         "oldKey": 1,
-        "newKey": 114
+        "newKey": 118
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39437,7 +39469,7 @@
         "group": "局部广告-直播间卡片广告",
         "rule": "直播间底部售卖卡片",
         "oldKey": 0,
-        "newKey": 115
+        "newKey": 119
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39445,7 +39477,7 @@
         "group": "局部广告-直播间卡片广告",
         "rule": "[关注/投喂]弹窗",
         "oldKey": 1,
-        "newKey": 116
+        "newKey": 120
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39453,7 +39485,7 @@
         "group": "局部广告-直播间卡片广告",
         "rule": "[关注]弹窗",
         "oldKey": 2,
-        "newKey": 117
+        "newKey": 121
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39461,7 +39493,7 @@
         "group": "局部广告-首页-推荐视频卡片广告",
         "rule": "点击广告卡片右下角菜单按钮",
         "oldKey": 0,
-        "newKey": 118
+        "newKey": 122
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39469,7 +39501,7 @@
         "group": "局部广告-首页-推荐视频卡片广告",
         "rule": "点击[不感兴趣]",
         "oldKey": 1,
-        "newKey": 119
+        "newKey": 123
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39477,7 +39509,7 @@
         "group": "分段广告-视频底部与评论区中间卡片广告",
         "rule": "点击卡片广告右侧菜单图标",
         "oldKey": 0,
-        "newKey": 120
+        "newKey": 124
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39485,7 +39517,7 @@
         "group": "分段广告-视频底部与评论区中间卡片广告",
         "rule": "点击屏蔽广告",
         "oldKey": 1,
-        "newKey": 121
+        "newKey": 125
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39493,7 +39525,7 @@
         "group": "分段广告-视频底部与评论区中间卡片广告",
         "rule": "点击卡片广告右侧菜单图标",
         "oldKey": 2,
-        "newKey": 122
+        "newKey": 126
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39501,7 +39533,7 @@
         "group": "分段广告-视频底部与评论区中间卡片广告",
         "rule": "点击屏蔽广告",
         "oldKey": 3,
-        "newKey": 123
+        "newKey": 127
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39509,7 +39541,7 @@
         "group": "局部广告-动态推荐卡片广告",
         "rule": null,
         "oldKey": 1,
-        "newKey": 124
+        "newKey": 128
       },
       {
         "type": "duplicateKeyReassigned",
@@ -39950,7 +39982,7 @@
       }
     ]
   },
-  "referenceRepairsTotal": 2325,
+  "referenceRepairsTotal": 2329,
   "disabledGroupAudit": [
     {
       "app": "com.duoduo.cimoc.su",

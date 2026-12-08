@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "checkIntervalDays": 0,
+      "id": "linarm",
+      "name": "Lin-arm",
+      "priority": 100,
+      "url": "https://raw.githubusercontent.com/Lin-arm/GKD_subscription/main/dist/gkd.json5"
+    },
+    {
+      "checkIntervalDays": 7,
+      "id": "ganlinte",
+      "name": "ganlinte",
+      "priority": 90,
+      "url": "https://raw.githubusercontent.com/ganlinte/GKD-subscription/main/dist/ganlin_gkd.json5"
+    },
+    {
+      "checkIntervalDays": 30,
+      "id": "aisouler",
+      "name": "AIsouler（历史）",
+      "priority": 50,
+      "url": "https://raw.githubusercontent.com/q595002599/AIsouler_GKD_subscription/main/dist/AIsouler_gkd.json5"
+    },
+    {
+      "checkIntervalDays": 30,
+      "id": "adpro",
+      "name": "Adpro（历史）",
+      "priority": 40,
+      "url": "https://raw.githubusercontent.com/Adpro-Team/GKD_subscription/main/dist/Adpro_gkd.json5"
+    }
+  ]
+}

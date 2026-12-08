@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026120601,
+  "version": 2026120802,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -52953,6 +52953,18 @@
             }
           ],
           "enable": false
+        },
+        {
+          "key": 12,
+          "name": "签到弹窗-关闭",
+          "desc": "关闭“我的 / 赚钱”页“每天签到赚概念币”弹窗右上角的 X。节点无 text/id/desc，靠祖先 AlertDialog 定位；上游“全屏广告”组里同界面的规则只匹配 TextView/Image，未覆盖这个 Button。",
+          "activityIds": "com.kugou.framework.musicfees.ui.feeintercept.FeeInterceptWebActivity",
+          "rules": [
+            {
+              "matches": "View > AlertDialog > View > @Button[clickable=true][visibleToUser=true][text=''][desc=null]",
+              "snapshotUrls": "https://i.gkd.li/i/36021924"
+            }
+          ]
         }
       ]
     },

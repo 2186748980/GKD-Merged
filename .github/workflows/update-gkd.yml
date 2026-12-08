@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - 'scripts/merge_gkd.py'
+      - 'scripts/validate_gkd.py'
+      - 'sources.json'
+      - 'custom/**'
       - '.github/workflows/update-gkd.yml'
   workflow_dispatch:
   schedule:
@@ -12,23 +15,37 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-gkd
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
+          python-version: '3.12'
       - name: Install JSON5 parser
-        run: python -m pip install --disable-pip-version-check json5
+        run: python -m pip install --disable-pip-version-check json5==0.17.3
       - name: Merge upstream subscriptions
         run: python scripts/merge_gkd.py
+      - name: Validate merged subscription (independent check)
+        run: python scripts/validate_gkd.py
+      - name: Upload duplicate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: duplicate-report
+          path: gkd/duplicate-report.json
+          retention-days: 30
       - name: Commit changes
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add gkd/ cache/sources/
+          git add gkd/gkd.json5 gkd/gkd.version.json5 gkd/gkd-lite.json5 gkd/gkd-lite.version.json5 gkd/merge-status.json gkd/version-state.json cache/sources/
           if git diff --cached --quiet; then
             echo 'No changes.'
             exit 0

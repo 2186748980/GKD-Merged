@@ -22,9 +22,11 @@ except ImportError:
     raise SystemExit('json5 package missing (pip install json5)')
 
 SUB = Path('gkd/gkd.json5')
+LITE = Path('gkd/gkd-lite.json5')
 STATUS = Path('gkd/merge-status.json')
 REPORT = Path('gkd/duplicate-report.json')
 CACHES = sorted(Path('cache/sources').glob('*.json5'))
+CUSTOM_FILES = sorted(Path('custom/apps').glob('*.json5')) + sorted(Path('custom/global').glob('*.json5')) if Path('custom').exists() else []
 
 failures = []
 results = {}
@@ -201,7 +203,9 @@ check('12b renumbering-resolved refs truly single-hit and value preserved',
       not bad_resolved, str(bad_resolved[:5]))
 
 # 11 activityIds / evidence values were never invented or rewritten: every
-# such string in the output must appear verbatim in at least one upstream cache.
+# such string in the output must appear verbatim in at least one upstream
+# cache OR in this project's own custom rules (custom/ is a legitimate
+# source of new activityIds / snapshot URLs).
 upstream_activities = set()
 upstream_urls = set()
 
@@ -230,6 +234,12 @@ for path in CACHES:
         harvest(json5.loads(path.read_text(encoding='utf-8')))
     except Exception as e:  # noqa: BLE001
         print(f'warn: cannot read upstream cache {path}: {e}', file=sys.stderr)
+
+for path in CUSTOM_FILES:
+    try:
+        harvest(json5.loads(path.read_text(encoding='utf-8')))
+    except Exception as e:  # noqa: BLE001
+        print(f'warn: cannot read custom rule {path}: {e}', file=sys.stderr)
 
 out_activities = set()
 out_urls = set()
@@ -271,6 +281,37 @@ try:
 except Exception as e:  # noqa: BLE001
     check('13 contentHash matches merge-status', False, repr(e))
 
+# 15-17 Lite build: parseable, same version, strictly a subset of the
+# full build (no enable:false group, no evidence URLs, no new app).
+try:
+    lite = json5.loads(LITE.read_text(encoding='utf-8'))
+    check('15 lite parseable and version matches full', isinstance(lite, dict) and lite.get('version') == sub.get('version'),
+          f'lite version {lite.get("version") if isinstance(lite, dict) else None} vs full {sub.get("version")}')
+    lite_bad = []
+    full_app_ids = {a.get('id') for a in sub.get('apps', [])}
+    for a in lite.get('apps', []):
+        if a.get('id') not in full_app_ids:
+            lite_bad.append(('unknown app', a.get('id')))
+        for g in a.get('groups', []):
+            if isinstance(g, dict) and g.get('enable') is False:
+                lite_bad.append(('disabled group kept', a.get('id'), g.get('name')))
+            for r in (g.get('rules') or []):
+                if isinstance(r, dict) and (r.get('snapshotUrls') or r.get('exampleUrls')):
+                    lite_bad.append(('evidence URL kept', a.get('id'), g.get('name'), r.get('name')))
+    check('16 lite has no disabled groups or evidence URLs', not lite_bad, str(lite_bad[:5]))
+    lite_status = {}
+    try:
+        lite_status = json.loads(STATUS.read_text(encoding='utf-8')).get('lite', {})
+    except Exception:
+        pass
+    lite_groups = sum(len(a.get('groups') or []) for a in lite.get('apps', []))
+    check('17 lite counts match merge-status', lite_groups == lite_status.get('appRuleGroups') and len(lite.get('apps', [])) == lite_status.get('apps'),
+          f'lite {len(lite.get("apps", []))} apps / {lite_groups} groups vs status {lite_status}')
+except Exception as e:  # noqa: BLE001
+    check('15 lite parseable and version matches full', False, repr(e))
+    check('16 lite has no disabled groups or evidence URLs', False, repr(e))
+    check('17 lite counts match merge-status', False, repr(e))
+
 counts = {
     'apps': len(sub.get('apps', [])),
     'appRuleGroups': sum(len(a.get('groups') or []) for a in sub.get('apps', [])),
@@ -281,6 +322,7 @@ counts = {
     'renumberingResolvedReferences': len(resolved_expect),
     'unauditedDanglingReferences': len(dangling),
     'upstreamCaches': [p.name for p in CACHES],
+    'customFiles': [p.name for p in CUSTOM_FILES],
 }
 print(json.dumps({'checks': results, 'counts': counts}, ensure_ascii=False, indent=2))
 if failures:

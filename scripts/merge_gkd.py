@@ -1,20 +1,47 @@
 import json
 import hashlib
 import time
+import urllib.error
 import urllib.request
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-SOURCES = [
-    {"id": "linarm", "name": "Lin-arm", "priority": 100, "url": "https://raw.githubusercontent.com/Lin-arm/GKD_subscription/main/dist/gkd.json5"},
-    {"id": "ganlinte", "name": "ganlinte", "priority": 90, "url": "https://raw.githubusercontent.com/ganlinte/GKD-subscription/main/dist/ganlin_gkd.json5"},
-    {"id": "aisouler", "name": "AIsouler（历史）", "priority": 50, "url": "https://raw.githubusercontent.com/q595002599/AIsouler_GKD_subscription/main/dist/AIsouler_gkd.json5"},
-    {"id": "adpro", "name": "Adpro（历史）", "priority": 40, "url": "https://raw.githubusercontent.com/Adpro-Team/GKD_subscription/main/dist/Adpro_gkd.json5"},
-]
+def _load_sources_config():
+    """Upstream sources live in sources.json, not in code, so adding a
+    source (or changing its check interval) needs no code change.
+    checkIntervalDays: 0 = fetch every run; N > 0 = reuse the on-disk
+    cache until it is N days old (frozen / rarely-updated sources)."""
+    defaults = [
+        {"id": "linarm", "name": "Lin-arm", "priority": 100, "url": "https://raw.githubusercontent.com/Lin-arm/GKD_subscription/main/dist/gkd.json5", "checkIntervalDays": 0},
+        {"id": "ganlinte", "name": "ganlinte", "priority": 90, "url": "https://raw.githubusercontent.com/ganlinte/GKD-subscription/main/dist/ganlin_gkd.json5", "checkIntervalDays": 7},
+        {"id": "aisouler", "name": "AIsouler（历史）", "priority": 50, "url": "https://raw.githubusercontent.com/q595002599/AIsouler_GKD_subscription/main/dist/AIsouler_gkd.json5", "checkIntervalDays": 30},
+        {"id": "adpro", "name": "Adpro（历史）", "priority": 40, "url": "https://raw.githubusercontent.com/Adpro-Team/GKD_subscription/main/dist/Adpro_gkd.json5", "checkIntervalDays": 30},
+    ]
+    try:
+        cfg = json.loads(Path('sources.json').read_text(encoding='utf-8'))
+        sources = cfg.get('sources') if isinstance(cfg, dict) else None
+        if isinstance(sources, list) and sources and all(
+            isinstance(s, dict) and s.get('id') and s.get('url') for s in sources
+        ):
+            out = []
+            for s in sources:
+                item = dict(s)
+                item.setdefault('priority', 0)
+                item.setdefault('checkIntervalDays', 0)
+                out.append(item)
+            return sorted(out, key=lambda s: -s['priority'])
+    except Exception:
+        pass
+    return defaults
+
+
+SOURCES = _load_sources_config()
 
 CACHE = Path('cache/sources')
 OUT = Path('gkd')
+CUSTOM_APPS_DIR = Path('custom/apps')
+CUSTOM_GLOBAL_DIR = Path('custom/global')
 CACHE.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -24,7 +51,7 @@ except ImportError:
     raise SystemExit('json5 package missing')
 
 STATUS = []
-DUPLICATE_REPORT = {'safeRemoved': [], 'review': [], 'referenceRepairs': [], 'disabledGroupAudit': []}
+DUPLICATE_REPORT = {'safeRemoved': [], 'review': [], 'reviewDisabled': [], 'referenceRepairs': [], 'disabledGroupAudit': []}
 
 # Rule-key reference fields on rule objects, plus the group-level field.
 RULE_REF_FIELDS = ('preKeys', 'actionCdKey', 'actionMaximumKey')
@@ -45,19 +72,78 @@ STATS = defaultdict(int)
 REPAIR_SUSPECT_GROUPS = set()
 
 
+def _cache_meta_path(src):
+    return CACHE / f"{src['id']}.meta.json"
+
+
+def _read_cache_meta(src):
+    try:
+        meta = json.loads(_cache_meta_path(src).read_text(encoding='utf-8'))
+        return meta if isinstance(meta, dict) else {}
+    except Exception:
+        return {}
+
+
+def _write_cache_meta(src, meta):
+    try:
+        _cache_meta_path(src).write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    except Exception:
+        pass
+
+
 def load_source(src):
     cache = CACHE / f"{src['id']}.json5"
-    try:
-        req = urllib.request.Request(src['url'], headers={'User-Agent': 'GKD-Merged/2.0'})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            data = r.read()
-        cache.write_bytes(data)
-        STATUS.append({'id': src['id'], 'name': src['name'], 'download': 'ok', 'bytes': len(data)})
-    except Exception as e:
+    interval_days = src.get('checkIntervalDays') or 0
+    # Frozen / rarely-updated source: reuse a fresh-enough cache without
+    # hitting the network at all. The cache file itself is committed, so
+    # this also keeps working when the upstream host is unreachable.
+    if interval_days > 0 and cache.exists():
+        age_days = (time.time() - cache.stat().st_mtime) / 86400
+        if age_days < interval_days:
+            STATUS.append({'id': src['id'], 'name': src['name'], 'download': 'skipped-fresh',
+                           'bytes': cache.stat().st_size, 'cacheAgeDays': round(age_days, 2),
+                           'checkIntervalDays': interval_days})
+            return _parse_cached_source(src, cache)
+    meta = _read_cache_meta(src)
+    headers = {'User-Agent': 'GKD-Merged/2.0'}
+    if meta.get('etag'):
+        headers['If-None-Match'] = meta['etag']
+    if meta.get('lastModified'):
+        headers['If-Modified-Since'] = meta['lastModified']
+    last_error = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(src['url'], headers=headers)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+            cache.write_bytes(data)
+            _write_cache_meta(src, {'etag': r.headers.get('ETag'), 'lastModified': r.headers.get('Last-Modified'),
+                                    'fetchedAt': int(time.time())})
+            STATUS.append({'id': src['id'], 'name': src['name'], 'download': 'ok', 'bytes': len(data),
+                           'attempt': attempt + 1})
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 304 and cache.exists():
+                # Upstream unchanged: keep the cache, just refresh its age.
+                meta['fetchedAt'] = int(time.time())
+                _write_cache_meta(src, meta)
+                STATUS.append({'id': src['id'], 'name': src['name'], 'download': 'not-modified',
+                               'bytes': cache.stat().st_size})
+                return _parse_cached_source(src, cache)
+            last_error = e
+        except Exception as e:  # noqa: BLE001 - network flake, retry then fall back to cache
+            last_error = e
+        if attempt < 2:
+            time.sleep(2 ** attempt)
+    else:
         if not cache.exists():
-            STATUS.append({'id': src['id'], 'name': src['name'], 'download': 'failed', 'error': repr(e)})
+            STATUS.append({'id': src['id'], 'name': src['name'], 'download': 'failed', 'error': repr(last_error)})
             return None
-        STATUS.append({'id': src['id'], 'name': src['name'], 'download': 'cache', 'error': repr(e)})
+        STATUS.append({'id': src['id'], 'name': src['name'], 'download': 'cache', 'error': repr(last_error)})
+    return _parse_cached_source(src, cache)
+
+
+def _parse_cached_source(src, cache):
     try:
         data = json5.loads(cache.read_text(encoding='utf-8'))
         if not isinstance(data, dict):
@@ -65,10 +151,43 @@ def load_source(src):
         STATUS[-1]['parse'] = 'ok'
         STATUS[-1]['sourceVersion'] = data.get('version')
         return data
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         STATUS[-1]['parse'] = 'failed'
         STATUS[-1]['parseError'] = repr(e)
         return None
+
+
+def load_custom_sources():
+    """This project's own rules, kept apart from upstream so an upstream
+    refresh can never overwrite them. Files are RawApp objects
+    (custom/apps/<package>.json5) or RawGlobalGroup lists
+    (custom/global/*.json5). Returns (apps, global_groups, counts)."""
+    apps, global_groups = [], []
+    for path in sorted(CUSTOM_APPS_DIR.glob('*.json5')) if CUSTOM_APPS_DIR.exists() else []:
+        try:
+            data = json5.loads(path.read_text(encoding='utf-8'))
+        except Exception as e:  # noqa: BLE001
+            STATUS.append({'id': f'custom:{path.name}', 'name': path.name, 'download': 'local',
+                           'parse': 'failed', 'parseError': repr(e)})
+            continue
+        if isinstance(data, dict) and data.get('id'):
+            apps.append(data)
+            STATUS.append({'id': f'custom:{path.name}', 'name': data.get('name') or path.name,
+                           'download': 'local', 'parse': 'ok'})
+    for path in sorted(CUSTOM_GLOBAL_DIR.glob('*.json5')) if CUSTOM_GLOBAL_DIR.exists() else []:
+        try:
+            data = json5.loads(path.read_text(encoding='utf-8'))
+        except Exception as e:  # noqa: BLE001
+            STATUS.append({'id': f'custom:{path.name}', 'name': path.name, 'download': 'local',
+                           'parse': 'failed', 'parseError': repr(e)})
+            continue
+        global_groups.extend(normalize_list(data))
+    counts = {
+        'customApps': len(apps),
+        'customAppGroups': sum(len(a.get('groups') or []) for a in apps),
+        'customGlobalGroups': len(global_groups),
+    }
+    return apps, global_groups, counts
 
 
 def normalize_list(v):
@@ -318,6 +437,71 @@ def referrers_for(groups, key, ignore_rule=None):
 
 def is_rule_key_referenced(groups, key, ignore_rule=None):
     return bool(referrers_for(groups, key, ignore_rule=ignore_rule))
+
+
+def build_referrer_index(groups):
+    """One-pass key -> referrers index, built once per app scope.
+
+    The old code re-scanned every group/rule for every duplicate
+    candidate (O(apps * rules^2)); dedupe and the disabled-group audit
+    now look the key up here instead. Entries are
+    (holder_group, holder_rule_or_None, field); group-level references
+    have holder_rule None."""
+    index = defaultdict(list)
+    for group in groups:
+        if not isinstance(group, dict):
+            continue
+        for field in GROUP_REF_FIELDS:
+            value = group.get(field)
+            if isinstance(value, int):
+                index[value].append((group, None, field))
+        for rule in ensure_rules_list(group):
+            if not isinstance(rule, dict):
+                continue
+            for field in RULE_REF_FIELDS:
+                value = rule.get(field)
+                keys = [x for x in value if isinstance(x, int)] if isinstance(value, list) \
+                    else ([value] if isinstance(value, int) else [])
+                for k in keys:
+                    index[k].append((group, rule, field))
+    return index
+
+
+def referrers_from_index(index, key, ignore_rule=None):
+    if not isinstance(key, int):
+        return []
+    return [{'group': g.get('name'), 'rule': r.get('name') if r is not None else None, 'field': f}
+            for (g, r, f) in index.get(key, []) if r is not ignore_rule]
+
+
+def is_key_referenced_in_index(index, key, ignore_rule=None):
+    return bool(referrers_from_index(index, key, ignore_rule=ignore_rule))
+
+
+def drop_rule_references_from_index(index, rule):
+    """Remove a removed rule's outgoing references from the index, so
+    later candidates are not blocked by a rule that no longer exists."""
+    if not isinstance(rule, dict):
+        return
+    for field in RULE_REF_FIELDS:
+        value = rule.get(field)
+        keys = [x for x in value if isinstance(x, int)] if isinstance(value, list) \
+            else ([value] if isinstance(value, int) else [])
+        for k in keys:
+            index[k] = [(g, r, f) for (g, r, f) in index.get(k, []) if r is not rule]
+
+
+def append_review_entry(entry):
+    """Disabled-group duplicates are noise (945 of 1010 review items in
+    the 2026-12-06 build): the same rule exists enabled elsewhere, and
+    whether a user would ever enable the disabled copy is unverifiable.
+    They go to a separate bucket so the main review table only holds
+    items a human should actually read."""
+    if entry.get('category') == 'enable_disabled_group':
+        DUPLICATE_REPORT['reviewDisabled'].append(entry)
+        STATS['reviewDisabledGroup'] += 1
+    else:
+        DUPLICATE_REPORT['review'].append(entry)
 
 
 def _reference_values(rule, field):
@@ -587,6 +771,7 @@ def dedupe_cross_group_rules(app):
     groups = app.get('groups') or []
 
     key_index = collect_rule_key_index(groups)
+    referrer_index = build_referrer_index(groups)
 
     def holds_dangling_reference(rule):
         if not isinstance(rule, dict):
@@ -620,8 +805,8 @@ def dedupe_cross_group_rules(app):
             if candidate and isinstance(rule, dict):
                 existing_group, existing_rule, existing_strict, existing_legacy = candidate
                 existing_disabled = existing_group.get('enable') is False
-                key_is_referenced = is_rule_key_referenced(groups, key, ignore_rule=rule)
-                existing_key_is_referenced = is_rule_key_referenced(groups, existing_rule.get('key'), ignore_rule=existing_rule)
+                key_is_referenced = is_key_referenced_in_index(referrer_index, key, ignore_rule=rule)
+                existing_key_is_referenced = is_key_referenced_in_index(referrer_index, existing_rule.get('key'), ignore_rule=existing_rule)
                 blocked = None
                 if key_is_referenced or existing_key_is_referenced:
                     blocked = 'dependency_references'
@@ -659,9 +844,10 @@ def dedupe_cross_group_rules(app):
                         'enabledBy': enabled_by,
                         'evidenceMerged': evidence_merged,
                     })
+                    drop_rule_references_from_index(referrer_index, rule)
                     continue
                 bdiff = behavior_diff_fields(existing_group, group, aid)
-                DUPLICATE_REPORT['review'].append({
+                append_review_entry({
                     'app': aid,
                     'groupA': existing_group.get('name'),
                     'groupB': group.get('name'),
@@ -675,8 +861,8 @@ def dedupe_cross_group_rules(app):
                     'contextDiff': context_diff_fields(existing_group, group),
                     'behaviorDiff': bdiff,
                     'referrers': (
-                        referrers_for(groups, key, ignore_rule=rule)
-                        + referrers_for(groups, existing_rule.get('key'), ignore_rule=existing_rule)
+                        referrers_from_index(referrer_index, key, ignore_rule=rule)
+                        + referrers_from_index(referrer_index, existing_rule.get('key'), ignore_rule=existing_rule)
                     )[:MAX_REVIEW_REFERRERS],
                     'category': review_category(aid, existing_group, group, blocked, bdiff),
                     'reason': (
@@ -691,7 +877,7 @@ def dedupe_cross_group_rules(app):
                 if any_candidate and isinstance(rule, dict):
                     existing_group, existing_rule = any_candidate
                     bdiff = behavior_diff_fields(existing_group, group, aid)
-                    DUPLICATE_REPORT['review'].append({
+                    append_review_entry({
                         'app': aid,
                         'groupA': existing_group.get('name'),
                         'groupB': group.get('name'),
@@ -704,7 +890,7 @@ def dedupe_cross_group_rules(app):
                         'matches': rule.get('matches'),
                         'contextDiff': context_diff_fields(existing_group, group),
                         'behaviorDiff': bdiff,
-                        'referrers': referrers_for(groups, key, ignore_rule=rule)[:MAX_REVIEW_REFERRERS],
+                        'referrers': referrers_from_index(referrer_index, key, ignore_rule=rule)[:MAX_REVIEW_REFERRERS],
                         'category': review_category(aid, existing_group, group, None, bdiff),
                         'reason': 'duplicate rule retained because behavior-relevant group settings differ',
                     })
@@ -933,6 +1119,7 @@ def merge_global_groups(dst, src):
 def audit_disabled_groups(app):
     aid = app.get('id')
     groups = app.get('groups') or []
+    referrer_index = build_referrer_index(groups)
     enabled_fp_to_group = {}
     for g in groups:
         if not isinstance(g, dict) or g.get('enable') is False:
@@ -954,7 +1141,7 @@ def audit_disabled_groups(app):
                 fully_covered = False
             else:
                 covered_by.add(src_group)
-        has_dependency = any(is_rule_key_referenced(groups, r.get('key'), ignore_rule=r) for r in rules)
+        has_dependency = any(is_key_referenced_in_index(referrer_index, r.get('key'), ignore_rule=r) for r in rules)
         if fully_covered and not has_dependency:
             DUPLICATE_REPORT['disabledGroupAudit'].append({
                 'app': aid,
@@ -1093,6 +1280,62 @@ def next_version(content_hash):
     return version, new_meta
 
 
+def build_lite_subscription(full):
+    """Lite variant: only groups that are enabled by default, with
+    display-only evidence URLs stripped. 75% of groups in the full
+    build are enable:false (3352/4440 in the 2026-12-06 build), so the
+    full file is 4.4 MB pretty-printed while Lite is ~1.0 MB -- much
+    faster for GKD to download and parse on a phone. The full file
+    stays available for anyone who wants to manually enable a
+    disabled group; Lite is the recommended default."""
+    import copy
+    lite = copy.deepcopy(full)
+    lite['name'] = 'GKD-Merged Lite'
+    lite['description'] = 'GKD-Merged 精简版：仅默认启用的规则组，已去掉快照/示例链接；需要手动开启关闭组请用完整版。'
+    lite['checkUpdateUrl'] = './gkd-lite.version.json5'
+
+    def strip_group(g):
+        if not isinstance(g, dict):
+            return None
+        if g.get('enable') is False:
+            return None
+        ng = dict(g)
+        rules = []
+        for r in ensure_rules_list(ng):
+            if isinstance(r, dict):
+                nr = {k: v for k, v in r.items() if k not in RULE_EVIDENCE_FIELDS}
+                rules.append(nr)
+            else:
+                rules.append(r)
+        ng['rules'] = rules
+        return ng
+
+    lite_apps = []
+    for a in full.get('apps', []):
+        if not isinstance(a, dict):
+            continue
+        groups = [g for g in (strip_group(g) for g in a.get('groups') or []) if g is not None]
+        if not groups:
+            continue
+        na = dict(a)
+        na['groups'] = groups
+        lite_apps.append(na)
+    lite['apps'] = lite_apps
+    lite['globalGroups'] = [g for g in (strip_group(g) for g in full.get('globalGroups') or []) if g is not None]
+    return lite
+
+
+def lite_counts(lite):
+    apps = lite.get('apps', [])
+    groups = sum(len(a.get('groups', [])) for a in apps if isinstance(a, dict))
+    rules = sum(len(ensure_rules_list(g)) for a in apps if isinstance(a, dict)
+                for g in a.get('groups', []) if isinstance(g, dict))
+    rules += sum(len(ensure_rules_list(g)) for g in lite.get('globalGroups', []) if isinstance(g, dict))
+    return {'apps': len(apps), 'appRuleGroups': groups,
+            'globalGroups': len(lite.get('globalGroups', [])),
+            'ruleObjects': rules}
+
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -1147,6 +1390,28 @@ for _, d in loaded:
             apps.append(na)
         else:
             merge_groups(apps_by_id[aid].setdefault('groups', []), a.get('groups'), app_id=aid)
+
+# Custom rules (custom/apps/, custom/global/): merged AFTER upstream,
+# so a same-name group merges with the upstream group instead of
+# replacing it, and a new group name is added as-is. Custom rules are
+# never overwritten by an upstream refresh. Key repair / dedup below
+# run over the combined set, so custom keys get renumbered safely.
+custom_apps, custom_global_groups, custom_counts = load_custom_sources()
+for a in custom_apps:
+    if not isinstance(a, dict) or not a.get('id'):
+        continue
+    aid = a['id']
+    if aid not in apps_by_id:
+        na = dict(a)
+        na['groups'] = [dict(g) for g in normalize_list(a.get('groups')) if isinstance(g, dict)]
+        for g in na['groups']:
+            ensure_rules_list(g)
+        apps_by_id[aid] = na
+        apps.append(na)
+    else:
+        merge_groups(apps_by_id[aid].setdefault('groups', []), a.get('groups'), app_id=aid)
+if custom_global_groups:
+    merge_global_groups(result['globalGroups'], custom_global_groups)
 
 for a in apps:
     a['groups'] = sorted(a.get('groups', []), key=lambda g: (g.get('key', 10**9), g.get('name', '')))
@@ -1259,7 +1524,13 @@ optimization = {
     'disabledGroupsRetained': disabled_group_count,
     'disabledGroupsFullyCoveredRetirementCandidates': len(DUPLICATE_REPORT['disabledGroupAudit']),
     'disabledGroupsAutoRetired': 0,
+    'reviewDisabledGroupItems': len(DUPLICATE_REPORT['reviewDisabled']),
 }
+
+lite_result = build_lite_subscription(result)
+lite_result['version'] = version
+lite_info = lite_counts(lite_result)
+lite_info['contentHash'] = canonical_hash({k: v for k, v in lite_result.items() if k not in {'version', 'checkUpdateUrl'}})
 
 merge_status = {
     'ok': not validation_issues,
@@ -1274,10 +1545,13 @@ merge_status = {
     'globalRuleObjects': global_rule_objects,
     'appRuleObjects': app_rule_objects,
     'ruleObjects': rule_objects,
+    'lite': lite_info,
     'safeDuplicateRemovals': len(DUPLICATE_REPORT['safeRemoved']),
     'duplicateReviewItems': len(DUPLICATE_REPORT['review']),
+    'duplicateReviewDisabledGroupItems': len(DUPLICATE_REPORT['reviewDisabled']),
     'duplicateReviewCategories': review_by_category,
     'duplicateReviewBreakdown': review_by_reason,
+    'custom': custom_counts,
     'referenceRepairs': dict(repair_counts),
     'optimization': optimization,
     'validation': {
@@ -1300,6 +1574,8 @@ for e in repair_events:
     'optimization': optimization,
     'safeRemoved': DUPLICATE_REPORT['safeRemoved'],
     'review': DUPLICATE_REPORT['review'],
+    'reviewDisabledCount': len(DUPLICATE_REPORT['reviewDisabled']),
+    'reviewDisabled': DUPLICATE_REPORT['reviewDisabled'],
     'referenceRepairsByType': dict(repairs_by_type),
     'referenceRepairsTotal': len(repair_events),
     'disabledGroupAudit': DUPLICATE_REPORT['disabledGroupAudit'],
@@ -1314,8 +1590,12 @@ if validation_issues:
 
 (OUT / 'gkd.json5').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 (OUT / 'gkd.version.json5').write_text(json.dumps({'version': version}) + '\n', encoding='utf-8')
+(OUT / 'gkd-lite.json5').write_text(json.dumps(lite_result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+(OUT / 'gkd-lite.version.json5').write_text(json.dumps({'version': version}) + '\n', encoding='utf-8')
 meta['sourceVersions'] = {s['id']: d.get('version') for s, d in loaded}
 (OUT / 'version-state.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f"Generated {OUT/'gkd.json5'}: version {version}, {len(apps)} apps, {app_rule_groups} app rule groups, "
-      f"{rule_objects} rule objects; safeRemoved={len(DUPLICATE_REPORT['safeRemoved'])}, "
-      f"review={len(DUPLICATE_REPORT['review'])}, repairs={len(repair_events)}, validation ok")
+      f"{rule_objects} rule objects; lite={lite_info['apps']} apps, {lite_info['appRuleGroups']} groups, "
+      f"{lite_info['ruleObjects']} rules; safeRemoved={len(DUPLICATE_REPORT['safeRemoved'])}, "
+      f"review={len(DUPLICATE_REPORT['review'])} (+{len(DUPLICATE_REPORT['reviewDisabled'])} disabled), "
+      f"repairs={len(repair_events)}, validation ok")

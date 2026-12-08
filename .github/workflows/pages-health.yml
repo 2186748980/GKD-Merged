@@ -1,0 +1,136 @@
+name: Pages health check
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Build runs at minute 17 every 6 hours (UTC); check Pages ~30 min later.
+    - cron: '47 */6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install JSON5 parser
+        run: python -m pip install --disable-pip-version-check json5==0.17.3
+      - name: Check Pages subscription files
+        env:
+          PAGES_BASE_URL: https://2186748980.github.io/GKD-Merged
+        run: |
+          python - <<'PY'
+          import json5
+          import os
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+
+          BASE = os.environ.get("PAGES_BASE_URL", "https://2186748980.github.io/GKD-Merged").rstrip("/")
+          # Retry waits in seconds; overridable for local testing only.
+          WAITS = [int(x) for x in os.environ.get("PAGES_HEALTH_WAITS", "60,120,240,480").split(",") if x.strip()]
+
+          TARGETS = [
+              ("lite-version", "gkd/gkd-lite.version.json5", "version"),
+              ("lite-subscription", "gkd/gkd-lite.json5", "subscription"),
+              ("full-version", "gkd/gkd.version.json5", "version"),
+              ("full-subscription", "gkd/gkd.json5", "subscription"),
+          ]
+
+
+          def repo_version(path):
+              data = json5.loads(Path(path).read_text(encoding="utf-8"))
+              return data["version"]
+
+
+          def fetch(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "pages-health-check"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      return resp.status, resp.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read() if hasattr(e, "read") else b""
+              except Exception as e:
+                  return None, str(e).encode()
+
+
+          def check_once(expected):
+              errors = []
+              online_versions = {}
+              for name, path, kind in TARGETS:
+                  url = f"{BASE}/{path}"
+                  status, body = fetch(url)
+                  if status != 200:
+                      errors.append(f"{name}: HTTP {status} ({url})")
+                      continue
+                  if not body.strip():
+                      errors.append(f"{name}: empty body ({url})")
+                      continue
+                  text = body.decode("utf-8", errors="replace")
+                  if text.lstrip().lower().startswith(("<!doctype html", "<html")):
+                      errors.append(f"{name}: HTML error page instead of JSON5 ({url})")
+                      continue
+                  try:
+                      data = json5.loads(text)
+                  except Exception as e:
+                      errors.append(f"{name}: JSON5 parse failed: {e} ({url})")
+                      continue
+                  version = data.get("version") if isinstance(data, dict) else None
+                  if version is None:
+                      errors.append(f"{name}: no version field ({url})")
+                      continue
+                  online_versions[name] = version
+                  if version != expected[name]:
+                      errors.append(
+                          f"{name}: version mismatch online={version} repo={expected[name]} ({url})"
+                      )
+                  else:
+                      print(f"OK {name}: HTTP 200, {len(body)} bytes, version={version}")
+              versions = set(online_versions.values())
+              if len(versions) > 1:
+                  errors.append(f"online versions disagree: {online_versions}")
+              return errors
+
+
+          def main():
+              lite_version = repo_version("gkd/gkd-lite.version.json5")
+              full_version = repo_version("gkd/gkd.version.json5")
+              expected = {
+                  "lite-version": lite_version,
+                  "lite-subscription": lite_version,
+                  "full-version": full_version,
+                  "full-subscription": full_version,
+              }
+              print(f"Repo versions: {expected}")
+              print(f"Checking base: {BASE}")
+              attempt = 0
+              while True:
+                  attempt += 1
+                  print(f"--- attempt {attempt} ---")
+                  errors = check_once(expected)
+                  if not errors:
+                      print("All Pages subscription files healthy.")
+                      return 0
+                  for err in errors:
+                      print(f"FAIL {err}")
+                  if attempt > len(WAITS):
+                      print(f"Pages health check failed after {attempt} attempts.")
+                      return 1
+                  wait = WAITS[attempt - 1]
+                  print(f"Retrying in {wait}s (Pages deployment may still be in progress)...")
+                  time.sleep(wait)
+
+
+          sys.exit(main())
+          PY

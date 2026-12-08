@@ -1,68 +1,91 @@
 {
   "ok": true,
-  "time": 1796695898,
-  "version": 2026120601,
-  "contentHash": "02a3e3c73fe1afa5e71283593c72e032f97e92eb0867fc4703323ae07cb43766",
+  "time": 1796717091,
+  "version": 2026120801,
+  "contentHash": "df47f1523148ed83d8c7473722b365a3f5b6acec9ea7fe56dc7899b45a40d1b7",
   "sources": [
     {
       "id": "linarm",
       "name": "Lin-arm",
       "download": "ok",
-      "bytes": 1419454,
+      "bytes": 1420094,
+      "attempt": 1,
       "parse": "ok",
-      "sourceVersion": 655
+      "sourceVersion": 656
     },
     {
       "id": "ganlinte",
       "name": "ganlinte",
-      "download": "ok",
+      "download": "skipped-fresh",
       "bytes": 609706,
+      "cacheAgeDays": 0.0,
+      "checkIntervalDays": 7,
       "parse": "ok",
       "sourceVersion": 72
     },
     {
       "id": "aisouler",
       "name": "AIsouler（历史）",
-      "download": "ok",
+      "download": "skipped-fresh",
       "bytes": 948560,
+      "cacheAgeDays": 0.0,
+      "checkIntervalDays": 30,
       "parse": "ok",
       "sourceVersion": 205
     },
     {
       "id": "adpro",
       "name": "Adpro（历史）",
-      "download": "ok",
+      "download": "skipped-fresh",
       "bytes": 718466,
+      "cacheAgeDays": 0.0,
+      "checkIntervalDays": 30,
       "parse": "ok",
       "sourceVersion": 90
+    },
+    {
+      "id": "custom:com.kugou.android.lite.json5",
+      "name": "酷狗概念版",
+      "download": "local",
+      "parse": "ok"
     }
   ],
   "apps": 1093,
   "globalGroups": 3,
-  "appRuleGroups": 4440,
-  "gkdDisplayedRuleCount": 4440,
+  "appRuleGroups": 4441,
+  "gkdDisplayedRuleCount": 4441,
   "globalRuleObjects": 16,
-  "appRuleObjects": 7758,
-  "ruleObjects": 7774,
+  "appRuleObjects": 7762,
+  "ruleObjects": 7778,
+  "lite": {
+    "apps": 545,
+    "appRuleGroups": 1089,
+    "globalGroups": 3,
+    "ruleObjects": 1913,
+    "contentHash": "53492871c8ce9890abb927e02482b02675a50de47b11c4521d84f59732b8acf2"
+  },
   "safeDuplicateRemovals": 0,
-  "duplicateReviewItems": 1010,
+  "duplicateReviewItems": 65,
+  "duplicateReviewDisabledGroupItems": 945,
   "duplicateReviewCategories": {
     "dependency_difference": 58,
-    "upstream_invalid_reference": 7,
-    "enable_disabled_group": 945
+    "upstream_invalid_reference": 7
   },
   "duplicateReviewBreakdown": {
     "duplicate rule retained because preKeys diverge from kept copy (same group merge)": 40,
     "upstream dangling reference preserved verbatim; after duplicate-key normalization the value uniquely resolves to a rule in the referrer group -- gate semantics most likely restored as upstream intended": 2,
     "upstream dangling reference preserved verbatim; after duplicate-key normalization the value uniquely resolves, but to a rule in ANOTHER group -- whether that matches the upstream gate is unverifiable; value retained as-is, manual review required": 2,
     "upstream reference to a missing rule key preserved unchanged (dropping it would open the rule gate)": 3,
-    "duplicate rule retained because a group is enable:false (manual-enable semantics unverifiable)": 473,
-    "duplicate rule retained because behavior-relevant group settings differ": 213,
-    "duplicate rule has key dependency references": 141,
-    "duplicate rule requires review because preKeys are involved": 136
+    "duplicate rule has key dependency references": 15,
+    "duplicate rule requires review because preKeys are involved": 3
+  },
+  "custom": {
+    "customApps": 1,
+    "customAppGroups": 1,
+    "customGlobalGroups": 0
   },
   "referenceRepairs": {
-    "duplicateKeyReassigned": 2303,
+    "duplicateKeyReassigned": 2306,
     "ambiguousCrossGroupReferenceResolvedToFirst": 19,
     "keptDanglingReference": 7
   },
@@ -82,7 +105,8 @@
     "upstreamEvidenceUrlDedup": 18,
     "disabledGroupsRetained": 3352,
     "disabledGroupsFullyCoveredRetirementCandidates": 7,
-    "disabledGroupsAutoRetired": 0
+    "disabledGroupsAutoRetired": 0,
+    "reviewDisabledGroupItems": 945
   },
   "validation": {
     "ok": true,

@@ -23,15 +23,22 @@
 
 ## ⚡ 先用起来
 
-如果你已经安装了 GKD，**只需要添加下面这一个订阅地址**：
+如果你已经安装了 GKD，**只需要添加下面这一个订阅地址**（精简版，推荐）：
+
+```text
+https://2186748980.github.io/GKD-Merged/gkd/gkd-lite.json5
+```
+
+精简版只含默认启用的规则组，并去掉了快照/示例链接，约 0.9MB；完整版 4.2MB，包含全部 4440 个规则组（其中 75% 默认关闭）。需要手动开启某个默认关闭的规则组时，再用完整版：
 
 ```text
 https://2186748980.github.io/GKD-Merged/gkd/gkd.json5
 ```
 
-备用地址：
+备用地址（Raw）：
 
 ```text
+https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd-lite.json5
 https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd.json5
 ```
 
@@ -80,12 +87,14 @@ https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd.json5
 
 ## 📦 当前整合来源
 
-| 来源 | 定位 | 优先级 |
-| --- | --- | ---: |
-| [Lin-arm/GKD_subscription](https://github.com/Lin-arm/GKD_subscription) | 当前主要来源 | **100** |
-| [ganlinte/GKD-subscription](https://github.com/ganlinte/GKD-subscription) | 活跃补充来源 | **90** |
-| [AIsouler/GKD_subscription](https://github.com/AIsouler/GKD_subscription) | 历史规则补充 | **50** |
-| [Adpro-Team/GKD_subscription](https://github.com/Adpro-Team/GKD_subscription) | 历史规则补充 | **40** |
+| 来源 | 定位 | 优先级 | 拉取频率 |
+| --- | --- | ---: | --- |
+| [Lin-arm/GKD_subscription](https://github.com/Lin-arm/GKD_subscription) | 当前主要来源 | **100** | 每次构建 |
+| [ganlinte/GKD-subscription](https://github.com/ganlinte/GKD-subscription) | 活跃补充来源 | **90** | 每 7 天 |
+| [AIsouler/GKD_subscription](https://github.com/AIsouler/GKD_subscription) | 历史规则补充 | **50** | 每 30 天 |
+| [Adpro-Team/GKD_subscription](https://github.com/Adpro-Team/GKD_subscription) | 历史规则补充 | **40** | 每 30 天 |
+
+上游来源在 `sources.json` 里配置，改来源、优先级或拉取频率都不用改代码。拉取带重试和 ETag 条件请求，未到期的冻结来源直接用已提交的缓存，不再每 6 小时全量下载。
 
 ### 为什么还保留历史来源？
 
@@ -124,8 +133,17 @@ https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd.json5
 - 同步修正 `preKeys` 依赖
 - 上游临时不可访问时使用缓存
 - 所有来源都不可用时让构建失败，而不是生成空订阅
+- 生成精简版订阅（见下）和自定义规则（见下）
 
-👉 [查看详细合并机制](./docs/merge.md)
+### 精简版订阅
+
+完整版里 75% 的规则组默认就是关闭的（`enable:false`），手机每次更新却要全量下载解析 4.2MB。精简版 `gkd-lite.json5` 只保留默认启用的组，并去掉匹配用不上的快照/示例链接，约 0.9MB、545 个 APP、1089 个组、1913 条规则。两个版本共用同一个版本号，内容由同一次构建生成。
+
+### 自定义规则
+
+本项目自己的规则放在 `custom/apps/<包名>.json5`（应用规则）和 `custom/global/*.json5`（全局规则），上游更新时不会被覆盖；合并时先合上游、后合自定义，同名组做规则级合并。第一条自定义规则：酷狗概念版签到弹窗关闭（快照 <https://i.gkd.li/i/36021924>）。
+
+👉 [查看详细合并机制](./docs/merge.md) · [自定义规则说明](./docs/custom-rules.md)
 
 ---
 
@@ -183,14 +201,17 @@ YYYYMMDDNN
 
 其中包括：
 
-- 上游下载状态
+- 上游下载状态（冻结来源未到期时会显示 `skipped-fresh`）
 - 上游版本
 - 最终 APP 数量
 - 全局规则数量
 - 综合订阅版本
 - 内容哈希
+- 精简版规模（`lite` 字段）和自定义规则数量（`custom` 字段）
 
 你可以直接查看：[merge-status.json](./gkd/merge-status.json)
+
+去重明细（`duplicate-report.json`）不再提交进仓库，构建成功后作为 Actions 产物保存 30 天，在 Actions 运行记录里下载。主 review 表只保留真正需要人工看的条目，默认关闭组的重复单独计数（`duplicateReviewDisabledGroupItems`）。
 
 ---
 
@@ -201,19 +222,28 @@ GKD-Merged/
 │
 ├── .github/
 │   └── workflows/
-│       └── update-gkd.yml       # 自动构建
+│       └── update-gkd.yml       # 自动构建（含独立校验）
 │
 ├── cache/
-│   └── sources/                 # 上游缓存
+│   └── sources/                 # 上游缓存（含 ETag 元数据 *.meta.json）
+│
+├── custom/
+│   ├── apps/                    # 本项目自己的应用规则
+│   └── global/                  # 本项目自己的全局规则
 │
 ├── gkd/
-│   ├── gkd.json5                # ⭐ 最终综合订阅
-│   ├── gkd.version.json5        # GKD 更新检查
+│   ├── gkd.json5                # ⭐ 最终综合订阅（完整版）
+│   ├── gkd-lite.json5           # ⭐ 精简版订阅（仅默认启用组）
+│   ├── gkd.version.json5        # GKD 更新检查（完整版）
+│   ├── gkd-lite.version.json5   # GKD 更新检查（精简版）
 │   ├── merge-status.json        # 构建状态
 │   └── version-state.json       # 版本状态
 │
 ├── scripts/
-│   └── merge_gkd.py             # 核心合并器
+│   ├── merge_gkd.py             # 核心合并器
+│   └── validate_gkd.py          # 独立校验（CI 每构建必跑）
+│
+├── sources.json                 # 上游来源配置（优先级/拉取频率）
 │
 ├── docs/
 │   ├── getting-started.md       # 新手教程

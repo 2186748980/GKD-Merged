@@ -1,0 +1,18 @@
+{
+  id: 'com.ss.android.ugc.aweme',
+  name: '抖音',
+  groups: [
+    {
+      key: 0,
+      name: '主页话题横幅-关闭',
+      desc: '关闭个人主页“收藏”标签上方话题横幅卡片（如“自然光影随拍 / 一起参与话题吧”）右上角的 X。X 为 ImageView、desc=“关闭”，以同卡片的“去发布”按钮为锚点定位，避免误点其他页面的关闭按钮；横幅文案变化时需更新。',
+      activityIds: 'com.ss.android.ugc.aweme.main.MainActivity',
+      rules: [
+        {
+          matches: "[text='去发布'] < View + @ImageView[desc='关闭'][clickable=true][visibleToUser=true]",
+          snapshotUrls: 'https://i.gkd.li/i/36091595',
+        },
+      ],
+    },
+  ],
+}

@@ -1,15 +1,14 @@
 {
   "ok": true,
-  "time": 1796814571,
+  "time": 1796816097,
   "version": 2026120901,
   "contentHash": "108263cbf8f0880101108dfa3402960735565af6235fabe343947b06e5908f88",
   "sources": [
     {
       "id": "linarm",
       "name": "Lin-arm",
-      "download": "ok",
+      "download": "not-modified",
       "bytes": 1420114,
-      "attempt": 1,
       "parse": "ok",
       "sourceVersion": 657
     },

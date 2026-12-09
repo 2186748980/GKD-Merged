@@ -1,16 +1,17 @@
 {
   "ok": true,
-  "time": 1796755197,
-  "version": 2026120802,
-  "contentHash": "9448a8fb08af9b90c98a6c404ae24a4c3d272b01b881ee962b06c12b66de7462",
+  "time": 1796814571,
+  "version": 2026120901,
+  "contentHash": "108263cbf8f0880101108dfa3402960735565af6235fabe343947b06e5908f88",
   "sources": [
     {
       "id": "linarm",
       "name": "Lin-arm",
-      "download": "not-modified",
-      "bytes": 1419454,
+      "download": "ok",
+      "bytes": 1420114,
+      "attempt": 1,
       "parse": "ok",
-      "sourceVersion": 655
+      "sourceVersion": 657
     },
     {
       "id": "ganlinte",
@@ -47,21 +48,27 @@
       "name": "酷狗概念版",
       "download": "local",
       "parse": "ok"
+    },
+    {
+      "id": "custom:com.ss.android.ugc.aweme.json5",
+      "name": "抖音",
+      "download": "local",
+      "parse": "ok"
     }
   ],
   "apps": 1093,
   "globalGroups": 3,
-  "appRuleGroups": 4441,
-  "gkdDisplayedRuleCount": 4441,
+  "appRuleGroups": 4442,
+  "gkdDisplayedRuleCount": 4442,
   "globalRuleObjects": 16,
-  "appRuleObjects": 7759,
-  "ruleObjects": 7775,
+  "appRuleObjects": 7763,
+  "ruleObjects": 7779,
   "lite": {
     "apps": 545,
-    "appRuleGroups": 1089,
+    "appRuleGroups": 1090,
     "globalGroups": 3,
-    "ruleObjects": 1911,
-    "contentHash": "879366b01841586c4d4f9ccc84668071a3405be2dc7c667633b70c71e12974a4"
+    "ruleObjects": 1914,
+    "contentHash": "c524c7313ddf95ff46d005f56c4ddde4a5ce49eebe102069bf71b697dfb5cf2a"
   },
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 65,
@@ -79,12 +86,12 @@
     "duplicate rule requires review because preKeys are involved": 3
   },
   "custom": {
-    "customApps": 1,
-    "customAppGroups": 1,
+    "customApps": 2,
+    "customAppGroups": 2,
     "customGlobalGroups": 0
   },
   "referenceRepairs": {
-    "duplicateKeyReassigned": 2303,
+    "duplicateKeyReassigned": 2306,
     "ambiguousCrossGroupReferenceResolvedToFirst": 19,
     "keptDanglingReference": 7
   },

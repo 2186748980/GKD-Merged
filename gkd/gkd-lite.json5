@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged Lite",
-  "version": 2026120802,
+  "version": 2026120901,
   "author": "吹落日晚风",
   "description": "GKD-Merged 精简版：仅默认启用的规则组，已去掉快照/示例链接；需要手动开启关闭组请用完整版。",
   "checkUpdateUrl": "./gkd-lite.version.json5",
@@ -5942,6 +5942,11 @@
               "key": 13,
               "activityIds": "com.beizi.ad.v2.activity.BeiZiNewInterstitialActivity",
               "matches": "[vid=\"beizi_interstitial_ad_close_container_rl\"]"
+            },
+            {
+              "key": 14,
+              "activityIds": "com.meishu.sdk.activity.SdkInterstitialActivity",
+              "matches": "[vid=\"ms_activity_sdk_interstitial_cacel\"]"
             }
           ]
         },
@@ -5967,15 +5972,15 @@
           "activityIds": "com.example.anxiaojia.MainActivity",
           "rules": [
             {
-              "key": 14,
+              "key": 15,
               "matches": "@ImageView[clickable=true][width<91] <3 FrameLayout[childCount>4] > [text$=\"详情\" || text=\"AD\" || text*=\"了解\"][text.length<10]"
             },
             {
-              "key": 15,
+              "key": 16,
               "matches": "@ImageView[clickable=true][width<91] -(1,2) TextView[text*=\"快手\" || text*=\"红果\" || text*=\"淘宝\" || text*=\"京东\" || text*=\"拼多多\" || text*=\"美团\" || text*=\"饿了么\"]"
             },
             {
-              "key": 16,
+              "key": 17,
               "matches": "[width>parent.width.minus(120)] - @ImageView[clickable=true][width<91 && height<91] -(1,2) TextView[text.length>5] <(1,2,3) FrameLayout[childCount>4][visibleToUser=true]"
             }
           ]
@@ -10589,7 +10594,7 @@
               ],
               "matches": [
                 "[id=\"android:id/content\"][height>prev.height.plus(100)] >n [id=\"android:id/content\"][height>500]",
-                "(@[clickable=true] > [visibleToUser=true][text^=\"展开\"][text$=\"回复\" || text$=\"更多\"]) || ([clickable=true][text=\"展开\"])"
+                "(@[clickable=true] > [visibleToUser=true][text^=\"展开\"][text$=\"回复\" || text$=\"更多\"]) || ([clickable=true][text=\"展开\"][visibleToUser=true])"
               ],
               "excludeSnapshotUrls": [
                 "https://i.gkd.li/i/35165101",
@@ -12284,12 +12289,17 @@
         {
           "key": 8,
           "name": "局部广告",
+          "fastQuery": true,
+          "activityIds": "com.google.android.apps.youtube.app.watchwhile.MainActivity",
           "rules": [
             {
-              "fastQuery": true,
-              "activityIds": "com.google.android.apps.youtube.app.watchwhile.MainActivity",
+              "key": 7,
               "matches": "@ImageView[clickable=true][index=parent.childCount.minus(1)] - [desc=\"更多选项\"] < ViewGroup[childCount=2] < * < [vid=\"panel_header\"]",
               "excludeSnapshotUrls": "https://i.gkd.li/i/25461943"
+            },
+            {
+              "key": 8,
+              "matches": "@ViewGroup[desc=\"Close\"] <n ViewGroup < ViewGroup <2 [vid=\"results\"]"
             }
           ]
         },
@@ -12300,13 +12310,13 @@
           "activityIds": "com.google.android.apps.youtube.app.watchwhile.MainActivity",
           "rules": [
             {
-              "key": 7,
+              "key": 9,
               "matches": "[vid=\"collapsible_ad_cta_overlay_container\"] >4 [vid=\"overflow_button\"][clickable=true]"
             },
             {
-              "key": 8,
+              "key": 10,
               "preKeys": [
-                7
+                9
               ],
               "matches": "@[clickable=true] >(1,2) [vid=\"list_item_text\"][text=\"关闭\" || text=\"Dismiss\"]"
             }
@@ -12332,11 +12342,11 @@
           "activityIds": "com.google.android.apps.youtube.app.watchwhile.MainActivity",
           "rules": [
             {
-              "key": 9,
+              "key": 11,
               "matches": "[text^=\"该内容可能\" || text^=\"This content may be\"] +2 [childCount=2] > [text=\"继续\" || text=\"Continue\"]"
             },
             {
-              "key": 10,
+              "key": 12,
               "matches": "[text^=\"以下内容可能包含\" || text^=\"The following content may contain\"] <<4 [id=\"android:id/contentPanel\"] + [id=\"android:id/buttonPanel\"] >2 [text=\"确认\" || text=\"Confirm\"]"
             }
           ]
@@ -16078,7 +16088,8 @@
             {
               "fastQuery": true,
               "activityIds": ".MainActivity",
-              "matches": "@[clickable=true] >2 TextView[text=\"\"]"
+              "matches": "@[clickable=true][top>1000] >2 TextView[text=\"\"]",
+              "excludeSnapshotUrls": "https://i.gkd.li/i/35992994"
             }
           ]
         }
@@ -21026,6 +21037,17 @@
               },
               "activityIds": ".main.MainActivity",
               "matches": "[text$=\"游戏\"][text.length<6][index=1][visibleToUser=true]"
+            }
+          ]
+        },
+        {
+          "key": 2428,
+          "name": "主页话题横幅-关闭",
+          "desc": "关闭个人主页“收藏”标签上方话题横幅卡片（如“自然光影随拍 / 一起参与话题吧”）右上角的 X。X 为 ImageView、desc=“关闭”，以同卡片的“去发布”按钮为锚点定位，避免误点其他页面的关闭按钮；横幅文案变化时需更新。",
+          "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
+          "rules": [
+            {
+              "matches": "[text='去发布'] < View + @ImageView[desc='关闭'][clickable=true][visibleToUser=true]"
             }
           ]
         }

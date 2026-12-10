@@ -51,4 +51,10 @@ jobs:
             exit 0
           fi
           git commit -m 'chore: update merged GKD subscription'
-          git push
+          # Retry if the branch moved while this job ran (e.g. a manual push).
+          for i in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "Push rejected, rebasing on remote (attempt $i)..."
+            git pull --rebase --autostash -X theirs || { git rebase --abort; exit 1; }
+          done
+          exit 1

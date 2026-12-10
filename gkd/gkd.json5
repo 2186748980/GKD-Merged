@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026120901,
+  "version": 2026121001,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -48612,24 +48612,43 @@
         {
           "key": 2,
           "name": "局部广告-悬浮广告",
-          "activityIds": ".MainFrameActivity",
+          "desc": "点击[x]掉右侧小悬浮窗",
           "rules": [
             {
               "key": 6,
-              "matches": "FrameLayout + RelativeLayout > RelativeLayout > ImageView + ImageView[desc=null][visibleToUser=true]",
+              "activityIds": [
+                ".MainFrameActivity",
+                "com.jd.lib.ttt.page.TTTMultiPageActivity"
+              ],
+              "matches": "[parent=null][right<getPrev(2).left.plus(200)] >n [width>100 && height>100] <(1,2) [childCount=2] > [name$=\"TextView\" || name$=\"ImageView\"][text=null || text=\"\"][visibleToUser=true][height<88]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/12642270",
-                "https://i.gkd.li/i/12774910"
+                "https://i.gkd.li/i/13242002",
+                "https://i.gkd.li/i/13165659",
+                "https://i.gkd.li/i/12837870",
+                "https://i.gkd.li/i/36178395"
               ],
-              "excludeSnapshotUrls": "https://i.gkd.li/i/15110548"
+              "excludeSnapshotUrls": [
+                "https://i.gkd.li/i/15110548",
+                "https://i.gkd.li/i/15077913"
+              ]
             },
             {
               "key": 7,
+              "matches": "FrameLayout + RelativeLayout > RelativeLayout > ImageView + ImageView[desc=null][visibleToUser=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/12642270",
+                "https://i.gkd.li/i/12774910",
+                "https://i.gkd.li/i/15110548"
+              ]
+            },
+            {
+              "key": 8,
               "matches": "@ImageView[id!=null] + FrameLayout[childCount=3] > ImageView + LinearLayout + TextView",
               "snapshotUrls": "https://i.gkd.li/i/13242002"
             },
             {
-              "key": 8,
+              "key": 9,
               "matches": "[desc=\"关闭浮层icon\"][clickable=true][visibleToUser=true]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/13165659",
@@ -48637,17 +48656,9 @@
                 "https://i.gkd.li/i/13072091",
                 "https://i.gkd.li/i/15077913"
               ]
-            },
-            {
-              "key": 9,
-              "matches": "FrameLayout + RelativeLayout > RelativeLayout > ImageView + ImageView[desc=null][visibleToUser=true]",
-              "snapshotUrls": [
-                "https://i.gkd.li/i/12642270",
-                "https://i.gkd.li/i/12774910",
-                "https://i.gkd.li/i/15110548"
-              ]
             }
           ],
+          "activityIds": "com.jingdong.app.mall.MainFrameActivity",
           "enable": false
         },
         {
@@ -84784,10 +84795,23 @@
         {
           "key": 11,
           "name": "功能类-网页版文件传输助手扫码自动授权",
-          "fastQuery": true,
-          "matchTime": 10000,
-          "actionMaximum": 1,
+          "desc": "点击[打开]",
           "rules": [
+            {
+              "fastQuery": true,
+              "matchTime": 10000,
+              "actionMaximum": 1,
+              "activityIds": [
+                ".ui.LauncherUI",
+                ".plugin.webwx.ui.ExtDeviceWXLoginUI"
+              ],
+              "matches": "[text=\"打开网页版文件传输助手\"] + * > Button[text=\"打开\"]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/12793745",
+                "https://i.gkd.li/i/36177050"
+              ],
+              "exampleUrls": "https://e.gkd.li/7396ef17-7a30-4291-bdf8-e4116e2cc81f"
+            },
             {
               "activityIds": ".ui.LauncherUI",
               "matches": "[text=\"打开网页版文件传输助手\"] + * > Button[text=\"打开\"]",
@@ -84795,6 +84819,9 @@
             }
           ],
           "enable": false,
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
           "resetMatch": "activity",
           "activityIds": "com.tencent.mm.ui.LauncherUI",
           "snapshotUrls": "https://i.gkd.li/import/12793745"
@@ -107652,21 +107679,17 @@
         },
         {
           "key": 7,
-          "name": "功能类-点击显示释义",
-          "activityIds": "_flutter_android_bridge.WordBookFlutterActivity",
+          "name": "功能类-点击[显示释义]",
           "rules": [
             {
+              "activityIds": "_flutter_android_bridge.WordBookFlutterActivity",
               "matches": "[desc=\"点击显示释义\"] > View[index=3][visibleToUser=true]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/14292588",
                 "https://i.gkd.li/i/14292587"
-              ]
+              ],
+              "exampleUrls": "https://e.gkd.li/39be7780-5083-4104-ba0f-486348074137"
             }
-          ],
-          "enable": false,
-          "snapshotUrls": [
-            "https://i.gkd.li/i/14292588",
-            "https://i.gkd.li/i/14292587"
           ]
         },
         {
@@ -107749,6 +107772,20 @@
         },
         {
           "key": 11,
+          "name": "功能类-自动[展开释义]",
+          "desc": "点击[展开释义]",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".activity.DictQueryActivity",
+              "matches": "[text=\"展开释义\"][clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/36176620",
+              "exampleUrls": "https://e.gkd.li/48d37ff0-c87d-4ec6-8334-6c017b6cb259"
+            }
+          ]
+        },
+        {
+          "key": 12,
           "name": "局部广告-卡片式广告",
           "rules": [
             {
@@ -107775,7 +107812,7 @@
           "enable": false
         },
         {
-          "key": 12,
+          "key": 13,
           "name": "全屏广告",
           "rules": [
             {
@@ -107831,7 +107868,7 @@
           "enable": false
         },
         {
-          "key": 13,
+          "key": 14,
           "name": "全屏广告-VIP-弹窗",
           "activityIds": "com.youdao.dict.vip.activity.RecallSevenDayVipActivity",
           "rules": [],
@@ -107840,7 +107877,7 @@
           "enable": false
         },
         {
-          "key": 14,
+          "key": 15,
           "name": "全屏广告-评价弹窗",
           "activityIds": "com.youdao.dict.activity.MainActivity",
           "fastQuery": true,
@@ -107852,7 +107889,26 @@
           "enable": false
         },
         {
-          "key": 15,
+          "key": 16,
+          "name": "功能类-点击显示释义",
+          "activityIds": "com.youdao.dict_flutter_android_bridge.WordBookFlutterActivity",
+          "rules": [
+            {
+              "matches": "[desc=\"点击显示释义\"] > View[index=3][visibleToUser=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/14292588",
+                "https://i.gkd.li/i/14292587"
+              ]
+            }
+          ],
+          "enable": false,
+          "snapshotUrls": [
+            "https://i.gkd.li/i/14292588",
+            "https://i.gkd.li/i/14292587"
+          ]
+        },
+        {
+          "key": 17,
           "name": "局部广告-卡片广告",
           "desc": "点击关闭",
           "fastQuery": true,
@@ -107928,7 +107984,7 @@
           "enable": false
         },
         {
-          "key": 16,
+          "key": 18,
           "name": "分段广告-单词页面卡片式广告",
           "rules": [
             {
@@ -107956,7 +108012,7 @@
           "enable": false
         },
         {
-          "key": 17,
+          "key": 19,
           "name": "局部广告-首页-视频广告",
           "fastQuery": true,
           "rules": [],

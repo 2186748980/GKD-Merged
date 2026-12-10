@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged Lite",
-  "version": 2026120901,
+  "version": 2026121001,
   "author": "吹落日晚风",
   "description": "GKD-Merged 精简版：仅默认启用的规则组，已去掉快照/示例链接；需要手动开启关闭组请用完整版。",
   "checkUpdateUrl": "./gkd-lite.version.json5",
@@ -26872,6 +26872,16 @@
       "name": "网易有道词典",
       "groups": [
         {
+          "key": 7,
+          "name": "功能类-点击[显示释义]",
+          "rules": [
+            {
+              "activityIds": "_flutter_android_bridge.WordBookFlutterActivity",
+              "matches": "[desc=\"点击显示释义\"] > View[index=3][visibleToUser=true]"
+            }
+          ]
+        },
+        {
           "key": 8,
           "name": "局部广告",
           "desc": "点击关闭",
@@ -26885,6 +26895,18 @@
               ],
               "matches": "[vid=\"aivClose\" || vid=\"course_one_course_close\" || vid=\"home_ad_close\" || vid=\"course_four_course_close\" || vid=\"promotion_close_zone\" || vid=\"ivClose\"][visibleToUser=true]",
               "excludeSnapshotUrls": "https://i.gkd.li/i/14468628"
+            }
+          ]
+        },
+        {
+          "key": 11,
+          "name": "功能类-自动[展开释义]",
+          "desc": "点击[展开释义]",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".activity.DictQueryActivity",
+              "matches": "[text=\"展开释义\"][clickable=true]"
             }
           ]
         }

@@ -8,7 +8,13 @@
 
 ## 2. 添加 GKD-Merged
 
-复制下面的订阅地址：
+复制下面的订阅地址（精简版，推荐）：
+
+```text
+https://2186748980.github.io/GKD-Merged/gkd/gkd-lite.json5
+```
+
+精简版只含默认启用的规则组，约 0.9MB。需要手动开启默认关闭的规则组时，再改用完整版：
 
 ```text
 https://2186748980.github.io/GKD-Merged/gkd/gkd.json5

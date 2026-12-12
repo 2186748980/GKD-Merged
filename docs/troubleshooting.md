@@ -2,10 +2,23 @@
 
 ## GKD 提示“解析订阅失败”
 
-先确认订阅地址：
+先确认订阅地址（精简版，推荐）：
+
+```text
+https://2186748980.github.io/GKD-Merged/gkd/gkd-lite.json5
+```
+
+完整版地址：
 
 ```text
 https://2186748980.github.io/GKD-Merged/gkd/gkd.json5
+```
+
+GitHub Pages 访问不稳定时，可改用 Raw 地址：
+
+```text
+https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd-lite.json5
+https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd.json5
 ```
 
 如果仍然失败，请打开仓库的 Actions，确认最近一次构建是否成功。

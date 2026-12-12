@@ -5,12 +5,16 @@
     {
       key: 0,
       name: '签到弹窗-关闭',
-      desc: '关闭“我的 / 赚钱”页“每天签到赚概念币”弹窗右上角的 X。节点无 text/id/desc，靠祖先 AlertDialog 定位；上游“全屏广告”组里同界面的规则只匹配 TextView/Image，未覆盖这个 Button。',
+      desc: '关闭“我的 / 赚钱”页“每天签到赚概念币”弹窗右上角的 X。节点无 text/id/desc，靠祖先 AlertDialog 定位；上游“全屏广告”组里同界面的规则只匹配 TextView/Image，未覆盖这个 Button。2026-12-12 新快照复核：节点结构未变、选择器仍精确命中 1 个节点，跳不过去应为规则组未显式启用/匹配窗口太短，故显式 enable 并放宽 matchTime。',
+      enable: true,
+      matchTime: 30000,
+      actionMaximum: 3,
+      resetMatch: 'activity',
       activityIds: 'com.kugou.framework.musicfees.ui.feeintercept.FeeInterceptWebActivity',
       rules: [
         {
           matches: "View > AlertDialog > View > @Button[clickable=true][visibleToUser=true][text=''][desc=null]",
-          snapshotUrls: 'https://i.gkd.li/i/36021924',
+          snapshotUrls: 'https://i.gkd.li/i/36250743',
         },
       ],
     },

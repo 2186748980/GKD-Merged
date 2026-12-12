@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026121001,
+  "version": 2026121201,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -32627,6 +32627,31 @@
       ]
     },
     {
+      "id": "com.eastmoney.android.choice",
+      "name": "Choice数据",
+      "groups": [
+        {
+          "key": 1,
+          "name": "权限提示-通知权限",
+          "desc": "点击[下次再说]",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.eastmoney.android.module.launcher.internal.home.HomeActivity",
+              "matches": [
+                "[text*=\"通知\" || text*=\"消息\"][visibleToUser=true]",
+                "[text=\"下次再说\"][clickable=true]"
+              ],
+              "snapshotUrls": "https://i.gkd.li/i/36206171"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "com.eastmoney.android.fund",
       "name": "天天基金",
       "groups": [
@@ -52988,12 +53013,16 @@
         {
           "key": 12,
           "name": "签到弹窗-关闭",
-          "desc": "关闭“我的 / 赚钱”页“每天签到赚概念币”弹窗右上角的 X。节点无 text/id/desc，靠祖先 AlertDialog 定位；上游“全屏广告”组里同界面的规则只匹配 TextView/Image，未覆盖这个 Button。",
+          "desc": "关闭“我的 / 赚钱”页“每天签到赚概念币”弹窗右上角的 X。节点无 text/id/desc，靠祖先 AlertDialog 定位；上游“全屏广告”组里同界面的规则只匹配 TextView/Image，未覆盖这个 Button。2026-12-12 新快照复核：节点结构未变、选择器仍精确命中 1 个节点，跳不过去应为规则组未显式启用/匹配窗口太短，故显式 enable 并放宽 matchTime。",
+          "enable": true,
+          "matchTime": 30000,
+          "actionMaximum": 3,
+          "resetMatch": "activity",
           "activityIds": "com.kugou.framework.musicfees.ui.feeintercept.FeeInterceptWebActivity",
           "rules": [
             {
               "matches": "View > AlertDialog > View > @Button[clickable=true][visibleToUser=true][text=''][desc=null]",
-              "snapshotUrls": "https://i.gkd.li/i/36021924"
+              "snapshotUrls": "https://i.gkd.li/i/36250743"
             }
           ]
         }
@@ -65430,6 +65459,30 @@
             }
           ],
           "enable": false
+        }
+      ]
+    },
+    {
+      "id": "com.oceanwing.soundcore",
+      "name": "安克影音",
+      "groups": [
+        {
+          "key": 1,
+          "name": "权限提示-通知权限",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.oceanwing.soundcore.activity.SoundCoreMainActivity",
+              "matches": [
+                "[vid=\"tvContent\"][text*=\"通知权限\"]",
+                "[vid=\"tvCommonNegative\"][text=\"取消\"][visibleToUser=true]"
+              ],
+              "snapshotUrls": "https://i.gkd.li/i/36206231"
+            }
+          ]
         }
       ]
     },
@@ -119198,6 +119251,23 @@
         },
         {
           "key": 36,
+          "name": "局部广告-视频页直播预约横幅",
+          "desc": "关闭视频页中的直播预约横幅",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
+              "matches": "[text*=\"直播\"] +n [text=\"立即预约\"] +n [vid=\"close\"][clickable=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/36207930",
+                "https://i.gkd.li/i/36207988"
+              ],
+              "exampleUrls": "https://e.gkd.li/66b0381d-5735-47c7-a852-fbd0abe254b2"
+            }
+          ]
+        },
+        {
+          "key": 37,
           "name": "局部广告-动态推荐广告卡片",
           "desc": "点击卡片右上角[广告]按钮-点击不感兴趣",
           "fastQuery": true,
@@ -119218,7 +119288,7 @@
           "enable": false
         },
         {
-          "key": 37,
+          "key": 38,
           "name": "局部广告-视频底部与评论区中间卡片式广告",
           "desc": "需点击二次弹窗 屏蔽原因",
           "fastQuery": true,
@@ -119258,7 +119328,7 @@
           "enable": false
         },
         {
-          "key": 38,
+          "key": 39,
           "name": "其他-悬浮窗功能",
           "desc": "暂不开启",
           "fastQuery": true,
@@ -119283,7 +119353,7 @@
           "enable": false
         },
         {
-          "key": 39,
+          "key": 40,
           "name": "局部广告-视频悬浮广告",
           "desc": "领取大会员月卡,B站免流星卡",
           "fastQuery": true,
@@ -119305,7 +119375,7 @@
           "enable": false
         },
         {
-          "key": 40,
+          "key": 41,
           "name": "局部广告-直播间卡片广告",
           "desc": "直播间底部售卖卡片-点击右上角x",
           "fastQuery": true,
@@ -119341,7 +119411,7 @@
         },
         {
           "enable": false,
-          "key": 41,
+          "key": 42,
           "name": "权限提示-请求通知权限弹窗",
           "fastQuery": true,
           "matchTime": 10000,
@@ -119359,7 +119429,7 @@
         },
         {
           "enable": false,
-          "key": 42,
+          "key": 43,
           "name": "局部广告-首页-推荐视频卡片广告",
           "fastQuery": true,
           "activityIds": "tv.danmaku.bili.MainActivityV2",
@@ -119384,7 +119454,7 @@
           ]
         },
         {
-          "key": 43,
+          "key": 44,
           "name": "通知提示-订阅感兴趣的通知",
           "fastQuery": true,
           "actionMaximum": 1,
@@ -119402,7 +119472,7 @@
           "enable": false
         },
         {
-          "key": 44,
+          "key": 45,
           "name": "分段广告-视频底部与评论区中间卡片广告",
           "desc": "需点击二次弹窗 屏蔽原因",
           "fastQuery": true,
@@ -119460,7 +119530,7 @@
           "enable": false
         },
         {
-          "key": 45,
+          "key": 46,
           "name": "局部广告-动态推荐卡片广告",
           "desc": "点击卡片右上角[广告]按钮-点击不感兴趣",
           "fastQuery": true,

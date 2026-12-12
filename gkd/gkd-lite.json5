@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged Lite",
-  "version": 2026121001,
+  "version": 2026121201,
   "author": "吹落日晚风",
   "description": "GKD-Merged 精简版：仅默认启用的规则组，已去掉快照/示例链接；需要手动开启关闭组请用完整版。",
   "checkUpdateUrl": "./gkd-lite.version.json5",
@@ -10882,6 +10882,30 @@
       ]
     },
     {
+      "id": "com.eastmoney.android.choice",
+      "name": "Choice数据",
+      "groups": [
+        {
+          "key": 1,
+          "name": "权限提示-通知权限",
+          "desc": "点击[下次再说]",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.eastmoney.android.module.launcher.internal.home.HomeActivity",
+              "matches": [
+                "[text*=\"通知\" || text*=\"消息\"][visibleToUser=true]",
+                "[text=\"下次再说\"][clickable=true]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "com.ecellsz.watch.guard",
       "name": "乐康守护",
       "groups": [
@@ -15079,7 +15103,11 @@
         {
           "key": 12,
           "name": "签到弹窗-关闭",
-          "desc": "关闭“我的 / 赚钱”页“每天签到赚概念币”弹窗右上角的 X。节点无 text/id/desc，靠祖先 AlertDialog 定位；上游“全屏广告”组里同界面的规则只匹配 TextView/Image，未覆盖这个 Button。",
+          "desc": "关闭“我的 / 赚钱”页“每天签到赚概念币”弹窗右上角的 X。节点无 text/id/desc，靠祖先 AlertDialog 定位；上游“全屏广告”组里同界面的规则只匹配 TextView/Image，未覆盖这个 Button。2026-12-12 新快照复核：节点结构未变、选择器仍精确命中 1 个节点，跳不过去应为规则组未显式启用/匹配窗口太短，故显式 enable 并放宽 matchTime。",
+          "enable": true,
+          "matchTime": 30000,
+          "actionMaximum": 3,
+          "resetMatch": "activity",
           "activityIds": "com.kugou.framework.musicfees.ui.feeintercept.FeeInterceptWebActivity",
           "rules": [
             {
@@ -18169,6 +18197,29 @@
           ],
           "order": -10,
           "fastQuery": true
+        }
+      ]
+    },
+    {
+      "id": "com.oceanwing.soundcore",
+      "name": "安克影音",
+      "groups": [
+        {
+          "key": 1,
+          "name": "权限提示-通知权限",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.oceanwing.soundcore.activity.SoundCoreMainActivity",
+              "matches": [
+                "[vid=\"tvContent\"][text*=\"通知权限\"]",
+                "[vid=\"tvCommonNegative\"][text=\"取消\"][visibleToUser=true]"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -29239,6 +29290,18 @@
             {
               "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
               "matches": "@[clickable=true] > [desc=\"关闭暂停页\"] + Button"
+            }
+          ]
+        },
+        {
+          "key": 36,
+          "name": "局部广告-视频页直播预约横幅",
+          "desc": "关闭视频页中的直播预约横幅",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
+              "matches": "[text*=\"直播\"] +n [text=\"立即预约\"] +n [vid=\"close\"][clickable=true]"
             }
           ]
         }

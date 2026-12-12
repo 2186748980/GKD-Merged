@@ -1,16 +1,17 @@
 {
   "ok": true,
-  "time": 1797002212,
-  "version": 2026121001,
-  "contentHash": "6689122cda5579f3821e08502d0f65d0cf0e944ba818d8561d648a8a7439070a",
+  "time": 1797047179,
+  "version": 2026121201,
+  "contentHash": "73c04781bbd19f4b44d134c3bdc054800e726a272031b6f62e40ec5c6599dfa6",
   "sources": [
     {
       "id": "linarm",
       "name": "Lin-arm",
-      "download": "not-modified",
-      "bytes": 1420551,
+      "download": "ok",
+      "bytes": 1421818,
+      "attempt": 1,
       "parse": "ok",
-      "sourceVersion": 658
+      "sourceVersion": 659
     },
     {
       "id": "ganlinte",
@@ -55,19 +56,19 @@
       "parse": "ok"
     }
   ],
-  "apps": 1093,
+  "apps": 1095,
   "globalGroups": 3,
-  "appRuleGroups": 4444,
-  "gkdDisplayedRuleCount": 4444,
+  "appRuleGroups": 4447,
+  "gkdDisplayedRuleCount": 4447,
   "globalRuleObjects": 16,
-  "appRuleObjects": 7766,
-  "ruleObjects": 7782,
+  "appRuleObjects": 7769,
+  "ruleObjects": 7785,
   "lite": {
-    "apps": 545,
-    "appRuleGroups": 1092,
+    "apps": 547,
+    "appRuleGroups": 1095,
     "globalGroups": 3,
-    "ruleObjects": 1916,
-    "contentHash": "1541d2aee1f2de5d3f6feae3cfee9dcd8d75050a4bb110cf3245354763bdf949"
+    "ruleObjects": 1919,
+    "contentHash": "86c304b0139dd154415b536005014a929edb0060b8d24224201de9aca5713e44"
   },
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 65,

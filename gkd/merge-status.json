@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "time": 1797136483,
-  "version": 2026121301,
-  "contentHash": "06809ccba5e2be501cdd3f56d1a607b50bc83c084e0263c7a92abf989b354a50",
+  "time": 1797198544,
+  "version": 2026121302,
+  "contentHash": "6938c595e95791eb3dbd091e06835ea1e1a3d7620289d4e3b95c879cf15bb6ee",
   "sources": [
     {
       "id": "linarm",
       "name": "Lin-arm",
       "download": "ok",
-      "bytes": 1422702,
+      "bytes": 1422769,
       "attempt": 1,
       "parse": "ok",
-      "sourceVersion": 660
+      "sourceVersion": 661
     },
     {
       "id": "ganlinte",
@@ -68,7 +68,7 @@
     "appRuleGroups": 1096,
     "globalGroups": 3,
     "ruleObjects": 1921,
-    "contentHash": "1411c23308640258e1a7c04cd381cd5bfe16c510589dc5df2c38657925e8931a"
+    "contentHash": "4ba69d96516c1b9911252c828a7d03644499ec94ef5ac17346c8b0c588221138"
   },
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 65,

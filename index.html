@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GKD-Merged 介绍页</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-urls { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .x-url {
+        display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center;
+        padding: 16px; border-radius: var(--r-m); background: var(--fill-tertiary);
+      }
+      .x-url__label { font: var(--type-label); color: var(--text-primary); margin: 0; }
+      .x-url__label small { font: var(--type-small); color: var(--text-secondary); margin-left: 6px; }
+      .x-url__addr {
+        grid-column: 1 / -1; margin: 0; font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: var(--size-caption, 12px); color: var(--text-secondary); word-break: break-all;
+      }
+      .x-url .btn { grid-row: 1; grid-column: 2; min-height: var(--tap); cursor: pointer; }
+      .callout .x-copy-inline { cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero">
+          <div class="hero__copy">
+            <p class="hero__eyebrow">第三方社区订阅聚合 · Android</p>
+            <h1>GKD-Merged：一个更省心的 GKD 多源综合订阅</h1>
+            <p class="hero__sub">把多个社区 GKD 订阅整合成一个地址，规则获取、去重和更新交给 GitHub Actions。</p>
+            <p class="hero__meta">当前版本 2026121201 · 每 6 小时自动检查上游 · 4 个上游来源</p>
+          </div>
+          <aside class="callout" aria-label="下一步">
+            <p class="callout__head"><span class="hark-mark" data-size="16"></span> 下一步</p>
+            <p class="callout__lead">
+              <strong>复制精简版订阅地址，</strong>粘贴到 GKD 的订阅管理里。
+            </p>
+            <button type="button" class="btn x-copy-inline" data-copy="https://2186748980.github.io/GKD-Merged/gkd/gkd-lite.json5">复制精简版地址</button>
+          </aside>
+        </section>
+
+        <section class="section" id="subscribe" data-nav="订阅地址">
+          <div class="head">
+            <h2>大多数人用精简版就够了。</h2>
+            <p class="head__sub">精简版只含默认启用的规则组；需要手动开启默认关闭的规则时再用完整版。</p>
+          </div>
+          <ul class="x-urls">
+            <li class="x-url">
+              <p class="x-url__label">精简版 <small>推荐</small></p>
+              <p class="x-url__addr">https://2186748980.github.io/GKD-Merged/gkd/gkd-lite.json5</p>
+              <button type="button" class="btn" data-copy="https://2186748980.github.io/GKD-Merged/gkd/gkd-lite.json5">复制</button>
+            </li>
+            <li class="x-url">
+              <p class="x-url__label">完整版</p>
+              <p class="x-url__addr">https://2186748980.github.io/GKD-Merged/gkd/gkd.json5</p>
+              <button type="button" class="btn" data-copy="https://2186748980.github.io/GKD-Merged/gkd/gkd.json5">复制</button>
+            </li>
+            <li class="x-url">
+              <p class="x-url__label">精简版 Raw <small>备用</small></p>
+              <p class="x-url__addr">https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd-lite.json5</p>
+              <button type="button" class="btn" data-copy="https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd-lite.json5">复制</button>
+            </li>
+            <li class="x-url">
+              <p class="x-url__label">完整版 Raw <small>备用</small></p>
+              <p class="x-url__addr">https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd.json5</p>
+              <button type="button" class="btn" data-copy="https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd.json5">复制</button>
+            </li>
+          </ul>
+          <p class="fineprint">GitHub Pages 访问不稳时，改用 Raw 地址。当前版本 2026121201，即 2026 年 12 月 12 日第 1 次内容更新。</p>
+          <div class="compare">
+            <table>
+              <thead>
+                <tr>
+                  <td></td>
+                  <th scope="col">精简版 <small>gkd-lite.json5</small> <span class="chip chip--solid">推荐</span></th>
+                  <th scope="col">完整版 <small>gkd.json5</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">大小</th><td class="num">约 0.9MB</td><td class="num">约 4.2MB</td></tr>
+                <tr><th scope="row">APP</th><td class="num">547</td><td class="num">1095</td></tr>
+                <tr><th scope="row">规则组</th><td class="num">1095</td><td>4447 <small>约 75% 默认关闭</small></td></tr>
+                <tr><th scope="row">规则</th><td class="num">1919</td><td class="num">7785 <small>含 16 条全局规则</small></td></tr>
+                <tr><th scope="row">说明</th><td class="muted">只含默认启用的规则组，去掉快照/示例链接</td><td class="muted">需要手动开启默认关闭的规则组时用</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="usage" data-nav="使用说明">
+          <div class="head"><h2>四步用上：安装、添加、按需开启、保持更新。</h2></div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">01</p><p class="step__eyebrow">准备</p></div>
+              <div>
+                <h3>安装 GKD</h3>
+                <p>从 GKD 官方仓库下载最新版，并按提示开启无障碍服务。</p>
+                <div class="links"><a class="btn" href="https://github.com/gkd-kit/gkd" target="_blank" rel="noopener">gkd-kit/gkd</a></div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">02</p><p class="step__eyebrow">订阅</p></div>
+              <div>
+                <h3>添加订阅</h3>
+                <p>在 GKD 中进入订阅管理 → 添加远程订阅 → 粘贴上面的精简版地址。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">03</p><p class="step__eyebrow">调整</p></div>
+              <div>
+                <h3>按需开启规则</h3>
+                <p>不建议一次性开启全部规则；某个 APP 出现误触，优先关闭对应规则组。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">04</p><p class="step__eyebrow">日常</p></div>
+              <div>
+                <h3>保持更新</h3>
+                <p>让 GKD 定期检查订阅即可，本项目每 6 小时自动检查上游并重新构建。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="about" data-nav="这是什么">
+          <div class="head"><h2>它是订阅聚合器，不是 GKD 客户端。</h2></div>
+          <div class="prose">
+            <p>GKD 是基于 Android 无障碍服务的自动点击工具，可自动处理开屏广告、弹窗等。</p>
+            <p>GKD-Merged 不是 GKD 客户端，也不是官方项目，而是第三方社区订阅聚合器：定期获取多个公开订阅，解析、去重、合并成一个订阅。</p>
+          </div>
+        </section>
+
+        <section class="section" id="sources" data-nav="来源">
+          <div class="head"><h2>四个上游订阅，按优先级合并。</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">来源</th><th scope="col">角色</th><th scope="col">优先级</th><th scope="col">拉取频率</th></tr>
+              </thead>
+              <tbody>
+                <tr class="is-highlight"><th scope="row">Lin-arm/GKD_subscription</th><td>主要来源</td><td class="num">100</td><td>每次构建</td></tr>
+                <tr><th scope="row">ganlinte/GKD-subscription</th><td>活跃补充</td><td class="num">90</td><td>每 7 天</td></tr>
+                <tr><th scope="row">AIsouler/GKD_subscription</th><td>历史规则补充</td><td class="num">50</td><td>每 30 天</td></tr>
+                <tr><th scope="row">Adpro-Team/GKD_subscription</th><td>历史规则补充</td><td class="num">40</td><td>每 30 天</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fineprint">另有本项目自定义规则，如酷狗概念版签到弹窗、抖音。</p>
+        </section>
+
+        <section class="section" id="merge" data-nav="怎么合并">
+          <div class="head">
+            <h2>高优先级先上，低优先级补缺，宁可失败也不发空订阅。</h2>
+            <p class="head__sub">版本号格式 YYYYMMDDNN，内容没变就不升版本。</p>
+          </div>
+          <ul class="checklist">
+            <li><span class="checklist__item">优先级合并 <small>高优先级来源优先，低优先级补充缺失</small></span></li>
+            <li><span class="checklist__item">同 APP 规则合并</span></li>
+            <li><span class="checklist__item">指纹去重</span></li>
+            <li><span class="checklist__item">处理 key 冲突 <small>同步修正 preKeys</small></span></li>
+            <li><span class="checklist__item">上游不可用时用缓存</span></li>
+            <li><span class="checklist__item">全部来源失败时构建失败 <small>而不是生成空订阅</small></span></li>
+          </ul>
+        </section>
+
+        <section class="section" id="faq" data-nav="常见问题">
+          <div class="head"><h2>常见问题</h2></div>
+          <div class="cards">
+            <div>
+              <h3>提示“解析订阅失败”？</h3>
+              <ul>
+                <li>检查能否访问 GitHub Pages</li>
+                <li>看最近的 Actions 是否成功</li>
+                <li>确认地址是否完整</li>
+                <li>或改用 Raw 地址</li>
+              </ul>
+            </div>
+            <div>
+              <h3>为什么规则这么多？</h3>
+              <p>因为是多源聚合，几个订阅的规则合在了一起。</p>
+            </div>
+            <div>
+              <h3>这是官方项目吗？</h3>
+              <p>不是，是个人维护的第三方社区项目。</p>
+            </div>
+          </div>
+          <div class="aside">
+            <h3>使用提醒</h3>
+            <p class="fineprint">GKD 规则有自动点击能力，只启用你理解并信任的规则。上游规则版权归各自项目，本项目只负责聚合与构建。</p>
+          </div>
+        </section>
+
+        <section class="section" id="links" data-nav="链接">
+          <div class="head"><h2>喜欢的话，去仓库点个 Star。</h2></div>
+          <div class="links">
+            <a class="btn" href="https://github.com/2186748980/GKD-Merged" target="_blank" rel="noopener">项目仓库</a>
+            <a class="btn" href="https://github.com/2186748980/GKD-Merged/blob/main/docs/troubleshooting.md" target="_blank" rel="noopener">故障排查</a>
+            <a class="btn" href="https://gkd.li/" target="_blank" rel="noopener">GKD 官网</a>
+            <a class="btn" href="https://gkd.li/guide/" target="_blank" rel="noopener">GKD 使用教程</a>
+          </div>
+          <p class="fineprint">致谢 GKD 项目及 Lin-arm、ganlinte、AIsouler、Adpro-Team。</p>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>GKD-Merged 为第三方社区项目，与 GKD 官方无关。</p>
+        <nav aria-label="返回各部分" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        function fallback(text) {
+          var t = document.createElement("textarea");
+          t.value = text;
+          t.setAttribute("readonly", "");
+          t.style.position = "fixed";
+          t.style.opacity = "0";
+          document.body.appendChild(t);
+          t.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(t);
+          return ok;
+        }
+        document.querySelectorAll("[data-copy]").forEach(function (btn) {
+          var label = btn.textContent;
+          btn.addEventListener("click", function () {
+            var text = btn.getAttribute("data-copy");
+            function done(ok) {
+              btn.textContent = ok ? "已复制" : "复制失败，请手动复制";
+              clearTimeout(btn._t);
+              btn._t = setTimeout(function () { btn.textContent = label; }, 2000);
+            }
+            if (navigator.clipboard && window.isSecureContext) {
+              navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+            } else {
+              done(fallback(text));
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

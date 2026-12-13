@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged Lite",
-  "version": 2026121201,
+  "version": 2026121301,
   "author": "吹落日晚风",
   "description": "GKD-Merged 精简版：仅默认启用的规则组，已去掉快照/示例链接；需要手动开启关闭组请用完整版。",
   "checkUpdateUrl": "./gkd-lite.version.json5",
@@ -11221,6 +11221,30 @@
               "name": "③直接拒绝",
               "matchDelay": 200,
               "matches": "[text=\"发送以下消息\"] +n * > [text$=\"不再询问\"][clickable=true]"
+            }
+          ]
+        },
+        {
+          "key": 36,
+          "name": "全屏广告-学生模式体验提示",
+          "desc": "①点击[暂不体验] ②点击[我知道了]",
+          "fastQuery": true,
+          "matchRoot": true,
+          "activityIds": "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity",
+          "excludeActivityIds": "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$",
+          "rules": [
+            {
+              "key": 57,
+              "name": "①暂不体验",
+              "matches": "[visibleToUser=true][text*=\"学生模式\"] <<n [id=\"android:id/content\"] >n @[text=\"暂不体验\"][id$=\"textView_rightButton1\"][clickable=true][visibleToUser=true]"
+            },
+            {
+              "key": 58,
+              "preKeys": [
+                57
+              ],
+              "name": "②我知道了",
+              "matches": "@TextView[childCount=0][text=\"我知道了\"][visibleToUser=true] <n View < [childCount=1][id=\"app\"] <<n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]"
             }
           ]
         }

@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026121201,
+  "version": 2026121301,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -33965,8 +33965,34 @@
           ]
         },
         {
+          "key": 36,
+          "name": "全屏广告-学生模式体验提示",
+          "desc": "①点击[暂不体验] ②点击[我知道了]",
+          "fastQuery": true,
+          "matchRoot": true,
+          "activityIds": "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity",
+          "excludeActivityIds": "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$",
+          "rules": [
+            {
+              "key": 57,
+              "name": "①暂不体验",
+              "matches": "[visibleToUser=true][text*=\"学生模式\"] <<n [id=\"android:id/content\"] >n @[text=\"暂不体验\"][id$=\"textView_rightButton1\"][clickable=true][visibleToUser=true]",
+              "snapshotUrls": "https://i.gkd.li/i/36253629"
+            },
+            {
+              "key": 58,
+              "preKeys": [
+                57
+              ],
+              "name": "②我知道了",
+              "matches": "@TextView[childCount=0][text=\"我知道了\"][visibleToUser=true] <n View < [childCount=1][id=\"app\"] <<n [id=\"com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36253630"
+            }
+          ]
+        },
+        {
           "enable": false,
-          "key": 35,
+          "key": 37,
           "name": "更新提示-关闭花呗升级弹窗",
           "actionMaximum": 1,
           "resetMatch": "app",
@@ -33977,7 +34003,7 @@
           ],
           "rules": [
             {
-              "key": 57,
+              "key": 59,
               "matches": "View[childCount=3] > @Image - View[text=\"花呗服务升级\"]",
               "snapshotUrls": "https://i.gkd.li/import/12737055"
             },
@@ -34006,7 +34032,7 @@
         },
         {
           "enable": false,
-          "key": 36,
+          "key": 38,
           "name": "全屏广告-定位提示-请求定位权限弹窗",
           "fastQuery": true,
           "activityIds": "com.eg.android.AlipayGphone.AlipayLogin",
@@ -34014,21 +34040,21 @@
           "snapshotUrls": "https://i.gkd.li/import/12792688"
         },
         {
-          "key": 37,
+          "key": 39,
           "name": "全屏广告-通知提示-请求通知弹窗",
           "actionMaximum": 1,
           "resetMatch": "app",
           "fastQuery": true,
           "rules": [
             {
-              "key": 58,
+              "key": 60,
               "name": "首页底部提示",
               "activityIds": "com.eg.android.AlipayGphone.AlipayLogin",
               "matches": "@[desc=\"关闭\"] - * >n [id=\"com.alipay.mobile.antui:id/tipTextView\"][text^=\"开启通知权限\"]",
               "snapshotUrls": "https://i.gkd.li/import/13194955"
             },
             {
-              "key": 59,
+              "key": 61,
               "name": "消息页弹窗提示",
               "activityIds": "com.alipay.mobile.rome.pushservice.integration.PushOpenGuideActivity",
               "matches": "[text=\"选择通知接收范围\"] <2 RelativeLayout [text=\"暂时不用\"]",
@@ -34039,7 +34065,7 @@
         },
         {
           "enable": false,
-          "key": 38,
+          "key": 40,
           "name": "全屏广告-设置支付宝小组件",
           "desc": "点击关闭",
           "fastQuery": true,
@@ -34053,19 +34079,19 @@
           ]
         },
         {
-          "key": 39,
+          "key": 41,
           "name": "全屏广告-小程序-12306",
           "activityIds": "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity",
           "rules": [
             {
-              "key": 60,
+              "key": 62,
               "matches": "[desc=\"推荐广告\"] > [desc=\"展开更多选项\"][visibleToUser=true]",
               "action": "clickCenter",
               "snapshotUrls": "https://i.gkd.li/import/13763314"
             },
             {
-              "preKeys": 60,
-              "key": 61,
+              "preKeys": 62,
+              "key": 63,
               "fastQuery": true,
               "matches": "[text=\"对该内容不感兴趣\"]",
               "action": "clickCenter",
@@ -34075,12 +34101,12 @@
           "enable": false
         },
         {
-          "key": 40,
+          "key": 42,
           "name": "功能类-设置支付宝小组件",
           "desc": "点击关闭",
           "rules": [
             {
-              "key": 62,
+              "key": 64,
               "fastQuery": true,
               "activityIds": "com.alipay.android.msp.ui.views.MspContainerActivity",
               "matches": [
@@ -34090,7 +34116,7 @@
               "snapshotUrls": "https://i.gkd.li/i/13327349"
             },
             {
-              "key": 63,
+              "key": 65,
               "activityIds": "com.alipay.mobile.nebulax.integration.mpaas.activity.NebulaActivity$Main",
               "matches": "[text=\"添加会员小组件\"] < View +3 View[childCount=2] > [text=\"近期不再提醒我\"]",
               "exampleUrls": "https://e.gkd.li/de3df4c8-6ab4-45a0-aec5-0fbdfa75e823",
@@ -34100,7 +34126,7 @@
           "enable": false
         },
         {
-          "key": 41,
+          "key": 43,
           "name": "全屏广告-\"下次支付用花呗\"弹窗",
           "desc": "点击\"30天不再提醒\"",
           "rules": [
@@ -34121,23 +34147,23 @@
           "enable": false
         },
         {
-          "key": 42,
+          "key": 44,
           "name": "分段广告-服务消息页面-卡片广告",
           "desc": "点击[关闭]-点击[不感兴趣]",
           "fastQuery": true,
           "activityIds": "com.alipay.android.phone.messageboxapp.ui.MsgBoxTabActivity",
           "rules": [
             {
-              "key": 64,
+              "key": 66,
               "matches": "@[clickable=true] > [text=\"广告\"]",
               "exampleUrls": "https://m.gkd.li/57941037/c3e08729-6d97-4a87-bfc3-1e38dd95c384",
               "snapshotUrls": "https://i.gkd.li/i/14787644"
             },
             {
               "preKeys": [
-                64
+                66
               ],
-              "key": 65,
+              "key": 67,
               "matches": "@[clickable=true] >2 [text=\"不感兴趣\"]",
               "exampleUrls": "https://m.gkd.li/57941037/64c8c27d-23de-43b1-a87b-e2107b644eb1",
               "snapshotUrls": "https://i.gkd.li/i/14787585"
@@ -34146,7 +34172,7 @@
           "enable": false
         },
         {
-          "key": 43,
+          "key": 45,
           "name": "全屏广告-[0元下单权益]弹窗",
           "desc": "支付完成后出现",
           "rules": [
@@ -34161,7 +34187,7 @@
           "enable": false
         },
         {
-          "key": 44,
+          "key": 46,
           "name": "功能类-关闭免密支付开关",
           "actionMaximum": 1,
           "rules": [
@@ -34179,7 +34205,7 @@
           "enable": false
         },
         {
-          "key": 45,
+          "key": 47,
           "name": "功能类-[0元下单权益]弹窗",
           "desc": "点击关闭",
           "rules": [
@@ -34194,7 +34220,7 @@
           "enable": false
         },
         {
-          "key": 46,
+          "key": 48,
           "name": "未分类-其他-蚂蚁理财社区-[加入同路人]弹窗",
           "desc": "点击关闭",
           "rules": [
@@ -82413,7 +82439,8 @@
               "activityIds": [
                 "com.taobao.search.uniform.SearchActivity",
                 "com.taobao.android.detail.alittdetail.TTDetailActivity",
-                "com.taobao.tao.TBMainActivity"
+                "com.taobao.tao.TBMainActivity",
+                "com.taobao.tao.welcome.Welcome"
               ],
               "matches": "@[name$=\".TextView\" || name$=\".Image\"][clickable=true][childCount=0][width<150 && height<150][index=parent.childCount.minus(1)] <n View >(1,2,3) [id=null][text$=\"用\" || text$=\"收下\" || text*=\"立减\"] <<n WebView[vid=\"poplayer_inner_view\"]",
               "snapshotUrls": [
@@ -82422,7 +82449,8 @@
                 "https://i.gkd.li/i/23567053",
                 "https://i.gkd.li/i/24982514",
                 "https://i.gkd.li/i/26044614",
-                "https://i.gkd.li/i/28312957"
+                "https://i.gkd.li/i/28312957",
+                "https://i.gkd.li/i/36253628"
               ]
             },
             {

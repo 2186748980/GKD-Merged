@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026121302,
+  "version": 2026121401,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -20221,6 +20221,13 @@
             },
             {
               "key": 9,
+              "fastQuery": true,
+              "activityIds": "com.taobao.cainiao.logistic.ui.view.LogisticDetailActivity",
+              "matches": "@Image[clickable=true][childCount=0][visibleToUser=true] + View > [childCount=0][text=\"超时享\"] <<n [vid=\"browser_fragment_layout\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36297860"
+            },
+            {
+              "key": 10,
               "activityIds": "com.taobao.cainiao.logistic.ui.view.LogisticDetailActivity",
               "fastQuery": true,
               "matches": "[id=\"com.cainiao.wireless:id/draw_dialog_iv_close\"]",
@@ -20230,7 +20237,7 @@
               ]
             },
             {
-              "key": 10,
+              "key": 11,
               "fastQuery": true,
               "forcedTime": 10000,
               "activityIds": "com.taobao.cainiao.logistic.ui.view.LogisticDetailActivity",
@@ -20245,20 +20252,20 @@
           "name": "局部广告-卡片广告",
           "rules": [
             {
-              "key": 11,
+              "key": 12,
               "activityIds": "com.taobao.cainiao.logistic.ui.view.LogisticDetailActivity",
               "matches": "View[desc=\"立即查看\"] +2 ImageView[id=null]",
               "snapshotUrls": "https://i.gkd.li/i/12914450"
             },
             {
-              "key": 12,
+              "key": 13,
               "fastQuery": true,
               "activityIds": "com.taobao.cainiao.logistic.ui.view.LogisticDetailActivity",
               "matches": "[vid=\"iv_banner_close\"]",
               "snapshotUrls": "https://i.gkd.li/i/15879126"
             },
             {
-              "key": 13,
+              "key": 14,
               "fastQuery": true,
               "activityIds": ".homepage.view.activity.HomePageActivity",
               "matches": "FrameLayout[childCount=8] > @FrameLayout[clickable=true][childCount=0][text=null] + ImageView[childCount=0][text=null] <<n [vid=\"layout_root\"]",
@@ -20268,7 +20275,7 @@
               ]
             },
             {
-              "key": 14,
+              "key": 15,
               "fastQuery": true,
               "activityIds": ".homepage.view.activity.HomePageActivity",
               "matches": "[vid=\"home_task_action_close\"]",
@@ -99369,13 +99376,13 @@
           "key": 1,
           "name": "全屏广告-弹窗广告",
           "desc": "点击关闭",
-          "matchTime": 10000,
-          "actionMaximum": 1,
-          "resetMatch": "app",
           "rules": [
             {
               "key": 0,
               "fastQuery": true,
+              "matchTime": 10000,
+              "actionMaximum": 1,
+              "resetMatch": "app",
               "activityIds": [
                 "com.xiaomi.shop2.activity.MainActivity",
                 ".plugin.homepage.utils.AdDialog"
@@ -99389,12 +99396,22 @@
             {
               "key": 1,
               "fastQuery": true,
+              "matchTime": 10000,
+              "actionMaximum": 1,
+              "resetMatch": "app",
               "activityIds": "com.xiaomi.shop2.activity.MainActivity",
               "matches": "@ImageView[clickable=true][childCount=0][visibleToUser=true] <2 FrameLayout[childCount=2] < [id=\"android:id/content\"]",
               "snapshotUrls": "https://i.gkd.li/i/22550140"
             },
             {
               "key": 2,
+              "fastQuery": true,
+              "activityIds": "com.xiaomi.miot.store.mirn.RNMainActivity",
+              "matches": "@ImageView[childCount=0][visibleToUser=true] - ViewGroup > [text=\"恭喜您获得\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36286431"
+            },
+            {
+              "key": 3,
               "activityIds": [
                 "com.xiaomi.shop2.activity.MainActivity",
                 "com.xiaomi.shop.plugin.homepage.utils.AdDialog"

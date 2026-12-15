@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "time": 1797258070,
-  "version": 2026121401,
-  "contentHash": "923b98d43e35755f18d170e56a1940e82c300346faa65959f0f9eea2df9b1f6a",
+  "time": 1797343305,
+  "version": 2026121501,
+  "contentHash": "59bca074926f2b13b046985e99fa7a2bede26b01ee1f26015aa3724978652648",
   "sources": [
     {
       "id": "linarm",
       "name": "Lin-arm",
       "download": "ok",
-      "bytes": 1423318,
+      "bytes": 1426327,
       "attempt": 1,
       "parse": "ok",
-      "sourceVersion": 662
+      "sourceVersion": 663
     },
     {
       "id": "ganlinte",
@@ -56,23 +56,23 @@
       "parse": "ok"
     }
   ],
-  "apps": 1095,
+  "apps": 1096,
   "globalGroups": 3,
-  "appRuleGroups": 4448,
-  "gkdDisplayedRuleCount": 4448,
+  "appRuleGroups": 4454,
+  "gkdDisplayedRuleCount": 4454,
   "globalRuleObjects": 16,
-  "appRuleObjects": 7773,
-  "ruleObjects": 7789,
+  "appRuleObjects": 7781,
+  "ruleObjects": 7797,
   "lite": {
-    "apps": 547,
-    "appRuleGroups": 1096,
+    "apps": 548,
+    "appRuleGroups": 1102,
     "globalGroups": 3,
-    "ruleObjects": 1921,
-    "contentHash": "4ba69d96516c1b9911252c828a7d03644499ec94ef5ac17346c8b0c588221138"
+    "ruleObjects": 1927,
+    "contentHash": "70007f0831110af360d2e9ad5c8b4597472b0cc23818a71519c189e965703bf3"
   },
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 65,
-  "duplicateReviewDisabledGroupItems": 945,
+  "duplicateReviewDisabledGroupItems": 944,
   "duplicateReviewCategories": {
     "dependency_difference": 58,
     "upstream_invalid_reference": 7
@@ -91,12 +91,12 @@
     "customGlobalGroups": 0
   },
   "referenceRepairs": {
-    "duplicateKeyReassigned": 2308,
+    "duplicateKeyReassigned": 2310,
     "ambiguousCrossGroupReferenceResolvedToFirst": 19,
     "keptDanglingReference": 7
   },
   "optimization": {
-    "remapDuplicateSkipped": 2051,
+    "remapDuplicateSkipped": 2049,
     "remapEvidenceMerged": 295,
     "remapDisplayDedupe": 758,
     "remapPreKeysGuard": 40,
@@ -112,7 +112,7 @@
     "disabledGroupsRetained": 3352,
     "disabledGroupsFullyCoveredRetirementCandidates": 7,
     "disabledGroupsAutoRetired": 0,
-    "reviewDisabledGroupItems": 945
+    "reviewDisabledGroupItems": 944
   },
   "validation": {
     "ok": true,

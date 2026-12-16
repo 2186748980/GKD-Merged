@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged Lite",
-  "version": 2026121601,
+  "version": 2026121602,
   "author": "吹落日晚风",
   "description": "GKD-Merged 精简版：仅默认启用的规则组，已去掉快照/示例链接；需要手动开启关闭组请用完整版。",
   "checkUpdateUrl": "./gkd-lite.version.json5",
@@ -13026,6 +13026,32 @@
               "matches": "@[clickable=true] > [text=\"查看更多\"]"
             }
           ]
+        },
+        {
+          "key": 6,
+          "name": "功能类-安装应用时自动[忽略]安全检测",
+          "desc": "①点击[忽略检测] ②确认[忽略]",
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "activityIds": ".biz_safety_check_core.activity.RiskAppDetailActivityV2",
+          "rules": [
+            {
+              "key": 1,
+              "name": "①点击[忽略检测]",
+              "matches": [
+                "[text*=\"未经荣耀安全审核\"][visibleToUser=true]",
+                "[text=\"忽略检测\"][clickable=true]"
+              ]
+            },
+            {
+              "key": 2,
+              "preKeys": [
+                1
+              ],
+              "name": "②确认[忽略]",
+              "matches": "[text=\"忽略\"][clickable=true]"
+            }
+          ]
         }
       ]
     },
@@ -14642,13 +14668,14 @@
           "fastQuery": true,
           "activityIds": [
             ".activity.manyquestionsearch.activity.PicManySearchActivity",
-            ".picturesearch.pages.whole.PicManySearchNewV3Activity"
+            ".picturesearch.pages.whole.PicManySearchNewV3Activity",
+            ".picturesearch.pages.whole.PicManySearchPortraitResultV3Activity"
           ],
           "rules": [
             {
               "key": 1,
               "name": "①点击[关闭]",
-              "matches": "[width>700][height<300] >(2,3) [text=\"关闭\"][clickable=true]"
+              "matches": "[childCount=2] >(2,3) [text=\"关闭\"][clickable=true]"
             },
             {
               "key": 20,
@@ -15188,6 +15215,35 @@
           "rules": [],
           "snapshotUrls": "https://i.gkd.li/i/12918049",
           "order": -10
+        }
+      ]
+    },
+    {
+      "id": "com.kylin.read",
+      "name": "红果免费漫剧",
+      "groups": [
+        {
+          "key": 1,
+          "name": "功能类-[上滑]继续观看剧集",
+          "desc": "出现 广告 时上滑跳过",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity",
+              "swipeArg": {
+                "start": {
+                  "x": "screenWidth/2",
+                  "y": "screenHeight * 0.7"
+                },
+                "end": {
+                  "x": "screenWidth/2",
+                  "y": "screenHeight * 0.3"
+                },
+                "duration": 200
+              },
+              "matches": "@[desc=\"广告\"][visibleToUser=true] < [index=parent.childCount.minus(1)] <n ViewGroup < FrameLayout < FrameLayout < * < [vid=\"container\"]"
+            }
+          ]
         }
       ]
     },
@@ -20348,6 +20404,30 @@
               "matches": "@TextView <3 View < View <2 WebView[text=\"用户任务中心\"] < WebView < [vid=\"webview_container\"]"
             }
           ]
+        },
+        {
+          "key": 32,
+          "name": "全屏广告-超话头衔收集瓶弹窗",
+          "desc": "点击×掉",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".page.ProfileInfoActivity",
+              "matches": "@[clickable=true][childCount=1][width<120 && height<120] <2 [vid=\"pd_mullottie_content\"]"
+            }
+          ]
+        },
+        {
+          "key": 33,
+          "name": "全屏广告-优质博主推荐弹窗",
+          "desc": "点击×掉",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".page.recommend.AccountRecommendActivity",
+              "matches": "@Button[vid=\"recommend_close_activity\"][clickable=true][width<160 && height<160]"
+            }
+          ]
         }
       ]
     },
@@ -25226,6 +25306,19 @@
                 10
               ],
               "matches": "@[clickable=true] >2 [text=\"应用升级\"]"
+            }
+          ]
+        },
+        {
+          "key": 17,
+          "name": "功能类-自动[展开]更新内容",
+          "desc": "应用升级页面, 点击[展开]",
+          "rules": [
+            {
+              "fastQuery": true,
+              "actionCd": 300,
+              "activityIds": ".ui.UpdateListActivity",
+              "matches": "[vid=\"expand_button\"][clickable=true]"
             }
           ]
         }

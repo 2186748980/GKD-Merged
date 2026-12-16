@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged Lite",
-  "version": 2026121501,
+  "version": 2026121601,
   "author": "吹落日晚风",
   "description": "GKD-Merged 精简版：仅默认启用的规则组，已去掉快照/示例链接；需要手动开启关闭组请用完整版。",
   "checkUpdateUrl": "./gkd-lite.version.json5",
@@ -1702,7 +1702,7 @@
           "matches": [
             "[text*=\"内测\" || text*=\"测试版\" || text*=\"新版\" || text*=\"更新\" || text*=\"升级\" || text*=\"体验\" || text*=\"內測\" || text*=\"測試版\" || text*=\"升級\" || text*=\"體驗\" || text*=\"Update\" || text*=\"Upgrade\" || text*=\"Experience\"][text!*=\"自动\" && text!*=\"自動\" && text!*=\"成功\" && text!*=\"失败\" && text!*=\"失敗\" && text!*=\"检查更新\" && text!*=\"检测更新\" && text!*=\"卸载\" && name!$=\"EditText\"][childCount=0][visibleToUser=true]",
             "[text*=\"更新\" || text*=\"下载\" || text*=\"安装\" || text*=\"升级\" || text*=\"查看\" || text*=\"体验\" || text*=\"确定\" || text*=\"确认\" || text*=\"应用市场\"][text.length<6][childCount=0][visibleToUser=true]",
-            "([text*=\"不再提醒\" || text$=\"再说\" || text$=\"拒绝\" || text$=\"再想想\" || text*=\"再看看\" || text^=\"忽略\" || text^=\"暂不\" || text^=\"放弃\" || text^=\"取消\" || text$=\"不要\" || text$=\"再說\" || text$=\"暫不\" || text$=\"拒絕\" || text*=\"稍后\" || text^=\"关闭\" || text$=\"Later\" || text^=\"Ignore\" || text^=\"Not now\" || text^=\"Cancel\"][!(text*=\"取消\"&&text*=\"忽略\")][text.length<6][childCount=0][visibleToUser=true]) || ([vid=\"closeIv\" || vid=\"iv_close\" || vid=\"iv_cancel\" || vid=\"close\" || vid=\"Close\" || vid=\"img_close\" || vid=\"btn_close\" || vid=\"ivCancel\" || vid=\"tvCancel\" || vid=\"cancel\" || vid=\"Cancel\" || vid=\"ivClose\" || vid=\"imgClose\" || vid=\"iv_negative\" || vid=\"update_close_icon\" || vid=\"btn_skip_update\" || vid=\"dialog_close\" || vid=\"im_dismiss\"][childCount=0][visibleToUser=true])"
+            "([text*=\"不再提醒\" || text$=\"再说\" || text$=\"拒绝\" || text$=\"再想想\" || text*=\"再看看\" || text^=\"忽略\" || text^=\"暂不\" || text^=\"放弃\" || text^=\"取消\" || text$=\"不要\" || text$=\"再說\" || text$=\"暫不\" || text$=\"拒絕\" || text*=\"稍后\" || text^=\"关闭\" || text$=\"Later\" || text^=\"Ignore\" || text^=\"Not now\" || text^=\"Cancel\"][!(text*=\"取消\"&&text*=\"忽略\")][text.length<6][childCount=0][visibleToUser=true]) || ([vid=\"closeIv\" || vid=\"iv_close\" || vid=\"iv_cancel\" || vid=\"close\" || vid=\"Close\" || vid=\"img_close\" || vid=\"btn_close\" || vid=\"ivCancel\" || vid=\"tvCancel\" || vid=\"cancel\" || vid=\"Cancel\" || vid=\"ivClose\" || vid=\"imgClose\" || vid=\"iv_negative\" || vid=\"update_close_icon\" || vid=\"btn_skip_update\" || vid=\"dialog_close\" || vid=\"im_dismiss\" || vid=\"update_cancel_tv\"][childCount=0][visibleToUser=true])"
           ],
           "excludeSnapshotUrls": [
             "https://i.gkd.li/i/17710149",
@@ -7358,6 +7358,21 @@
               "matches": [
                 "[text^=\"来历不明的应用\"][visibleToUser=true]",
                 "[text=\"继续\"][clickable=true]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 9,
+          "name": "通知提示-VIVO-关闭超级守护弹窗",
+          "desc": "安装完成后弹出窗口(关闭此功能状态下)",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".NewInstallInstalling",
+              "matches": [
+                "[vid=\"iv_super_guard_guide_image\"] + [vid=\"tv_super_guard_guide_title\"][visibleToUser=true]",
+                "[vid=\"vbutton_title\"] <<2 @Button[clickable=true][desc!=null] <2 [vid=\"buttonbarPanel\"]"
               ]
             }
           ]
@@ -25670,6 +25685,22 @@
               "fastQuery": true,
               "activityIds": "com.xingin.matrix.notedetail.NoteDetailActivity",
               "matches": "ImageView[vid=null][text=null][desc=null] < @[clickable=true][width<55 && height<55] - * >2 [childCount=5] - TextView[text$=\"评论区满意吗？\"]"
+            }
+          ]
+        },
+        {
+          "key": 22,
+          "name": "功能类-自动展开系统折叠评论",
+          "desc": "展开疑似广告、不友好、无意义内容",
+          "actionMaximum": 2,
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": [
+                "com.xingin.matrix.notedetail.NoteDetailActivity",
+                "com.xingin.matrix.detail.activity.DetailFeedActivity"
+              ],
+              "matches": "@ViewGroup[clickable=true][childCount=3] > ImageView[vid=\"foldIconView\"] + [vid=\"foldTitleTV\"] + [vid=\"foldDescTV\"]"
             }
           ]
         }

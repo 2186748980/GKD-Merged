@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026121501,
+  "version": 2026121601,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -1740,14 +1740,15 @@
           "matches": [
             "[text*=\"内测\" || text*=\"测试版\" || text*=\"新版\" || text*=\"更新\" || text*=\"升级\" || text*=\"体验\" || text*=\"內測\" || text*=\"測試版\" || text*=\"升級\" || text*=\"體驗\" || text*=\"Update\" || text*=\"Upgrade\" || text*=\"Experience\"][text!*=\"自动\" && text!*=\"自動\" && text!*=\"成功\" && text!*=\"失败\" && text!*=\"失敗\" && text!*=\"检查更新\" && text!*=\"检测更新\" && text!*=\"卸载\" && name!$=\"EditText\"][childCount=0][visibleToUser=true]",
             "[text*=\"更新\" || text*=\"下载\" || text*=\"安装\" || text*=\"升级\" || text*=\"查看\" || text*=\"体验\" || text*=\"确定\" || text*=\"确认\" || text*=\"应用市场\"][text.length<6][childCount=0][visibleToUser=true]",
-            "([text*=\"不再提醒\" || text$=\"再说\" || text$=\"拒绝\" || text$=\"再想想\" || text*=\"再看看\" || text^=\"忽略\" || text^=\"暂不\" || text^=\"放弃\" || text^=\"取消\" || text$=\"不要\" || text$=\"再說\" || text$=\"暫不\" || text$=\"拒絕\" || text*=\"稍后\" || text^=\"关闭\" || text$=\"Later\" || text^=\"Ignore\" || text^=\"Not now\" || text^=\"Cancel\"][!(text*=\"取消\"&&text*=\"忽略\")][text.length<6][childCount=0][visibleToUser=true]) || ([vid=\"closeIv\" || vid=\"iv_close\" || vid=\"iv_cancel\" || vid=\"close\" || vid=\"Close\" || vid=\"img_close\" || vid=\"btn_close\" || vid=\"ivCancel\" || vid=\"tvCancel\" || vid=\"cancel\" || vid=\"Cancel\" || vid=\"ivClose\" || vid=\"imgClose\" || vid=\"iv_negative\" || vid=\"update_close_icon\" || vid=\"btn_skip_update\" || vid=\"dialog_close\" || vid=\"im_dismiss\"][childCount=0][visibleToUser=true])"
+            "([text*=\"不再提醒\" || text$=\"再说\" || text$=\"拒绝\" || text$=\"再想想\" || text*=\"再看看\" || text^=\"忽略\" || text^=\"暂不\" || text^=\"放弃\" || text^=\"取消\" || text$=\"不要\" || text$=\"再說\" || text$=\"暫不\" || text$=\"拒絕\" || text*=\"稍后\" || text^=\"关闭\" || text$=\"Later\" || text^=\"Ignore\" || text^=\"Not now\" || text^=\"Cancel\"][!(text*=\"取消\"&&text*=\"忽略\")][text.length<6][childCount=0][visibleToUser=true]) || ([vid=\"closeIv\" || vid=\"iv_close\" || vid=\"iv_cancel\" || vid=\"close\" || vid=\"Close\" || vid=\"img_close\" || vid=\"btn_close\" || vid=\"ivCancel\" || vid=\"tvCancel\" || vid=\"cancel\" || vid=\"Cancel\" || vid=\"ivClose\" || vid=\"imgClose\" || vid=\"iv_negative\" || vid=\"update_close_icon\" || vid=\"btn_skip_update\" || vid=\"dialog_close\" || vid=\"im_dismiss\" || vid=\"update_cancel_tv\"][childCount=0][visibleToUser=true])"
           ],
           "snapshotUrls": [
             "https://i.gkd.li/i/24158267",
             "https://i.gkd.li/i/27428213",
             "https://i.gkd.li/i/27470927",
             "https://i.gkd.li/i/32878161",
-            "https://i.gkd.li/i/30968619"
+            "https://i.gkd.li/i/30968619",
+            "https://i.gkd.li/i/36363080"
           ],
           "excludeSnapshotUrls": [
             "https://i.gkd.li/i/17710149",
@@ -13064,6 +13065,23 @@
               ],
               "snapshotUrls": "https://i.gkd.li/i/35801537",
               "exampleUrls": "https://e.gkd.li/baf70a8b-a8e6-413f-b523-f35e6b323d3c"
+            }
+          ]
+        },
+        {
+          "key": 9,
+          "name": "通知提示-VIVO-关闭超级守护弹窗",
+          "desc": "安装完成后弹出窗口(关闭此功能状态下)",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".NewInstallInstalling",
+              "matches": [
+                "[vid=\"iv_super_guard_guide_image\"] + [vid=\"tv_super_guard_guide_title\"][visibleToUser=true]",
+                "[vid=\"vbutton_title\"] <<2 @Button[clickable=true][desc!=null] <2 [vid=\"buttonbarPanel\"]"
+              ],
+              "snapshotUrls": "https://i.gkd.li/i/36364066",
+              "exampleUrls": "https://e.gkd.li/7a3e26e9-09a1-4237-b987-18e16d46d93a"
             }
           ]
         }
@@ -55070,9 +55088,9 @@
               "key": 102,
               "name": "0.01开通7天VIP",
               "action": "clickCenter",
-              "anyMatches": [
+              "matches": [
                 "@View[childCount=2][index=1] >2 [text$=\"天体验卡\" || text^=\"VIP\"][visibleToUser=true]",
-                "@[text$=\"天体验卡\" || text^=\"VIP\" || desc$=\"天体验卡\" || desc^=\"VIP\"][visibleToUser=true] < [index=parent.childCount.minus(1)] <n * <2 [childCount=2] <<5 [id=\"android:id/content\"]"
+                "[text$=\"天体验卡\" || text^=\"VIP\" || desc$=\"天体验卡\" || desc^=\"VIP\"][visibleToUser=true] < [index=parent.childCount.minus(1)] <n @* <2 [childCount=2] <<5 [id=\"android:id/content\"]"
               ],
               "position": {
                 "left": "width * 0.90",
@@ -99523,6 +99541,13 @@
             },
             {
               "key": 3,
+              "fastQuery": true,
+              "activityIds": "com.xiaomi.shop2.activity.MainActivity",
+              "matches": "ViewGroup[clickable=true][childCount=0] + ViewGroup + ImageView[childCount=0][visibleToUser=true] + @ImageView[childCount=0][visibleToUser=true][width<180 && height<180] <4 ViewGroup[childCount=4] < ViewGroup < FrameLayout < FrameLayout < FrameLayout < [vid=\"layout_root\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36384542"
+            },
+            {
+              "key": 4,
               "activityIds": [
                 "com.xiaomi.shop2.activity.MainActivity",
                 "com.xiaomi.shop.plugin.homepage.utils.AdDialog"
@@ -101563,6 +101588,24 @@
         },
         {
           "key": 22,
+          "name": "功能类-自动展开系统折叠评论",
+          "desc": "展开疑似广告、不友好、无意义内容",
+          "actionMaximum": 2,
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": [
+                "com.xingin.matrix.notedetail.NoteDetailActivity",
+                "com.xingin.matrix.detail.activity.DetailFeedActivity"
+              ],
+              "matches": "@ViewGroup[clickable=true][childCount=3] > ImageView[vid=\"foldIconView\"] + [vid=\"foldTitleTV\"] + [vid=\"foldDescTV\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36310228",
+              "exampleUrls": "https://e.gkd.li/b7c9d1e0-d889-42d8-9365-625c5a5ef08d"
+            }
+          ]
+        },
+        {
+          "key": 23,
           "name": "全屏广告-通知权限弹窗",
           "fastQuery": true,
           "actionMaximum": 1,
@@ -101592,7 +101635,7 @@
         },
         {
           "enable": false,
-          "key": 23,
+          "key": 24,
           "name": "局部广告-信息流广告",
           "desc": "长按【赞助】/【广告】标识的卡片-点【不感兴趣】",
           "fastQuery": true,
@@ -101617,7 +101660,7 @@
           ]
         },
         {
-          "key": 24,
+          "key": 25,
           "name": "评价提示",
           "desc": "返回关闭弹窗",
           "fastQuery": true,

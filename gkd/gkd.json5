@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026121703,
+  "version": 2026121704,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -80546,13 +80546,18 @@
           "name": "主页评价横幅-关闭",
           "desc": "关闭个人主页功能区下方评价横幅卡片（如“「蜀签签成都...」体验如何？/ 期待你发布评价”）右上角的 X。X 为 ImageView、desc=“关闭”，以同卡片的“去分享”按钮为锚点定位；2026-12-17 快照 zip 节点复核，页面内 desc=“关闭”节点仅此一个。横幅文案变化时需更新。",
           "enable": true,
-          "matchTime": 30000,
+          "matchTime": 60000,
           "actionMaximum": 3,
           "resetMatch": "activity",
           "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
           "rules": [
             {
-              "matches": "[text='去分享'] < View + @ImageView[desc='关闭'][clickable=true][visibleToUser=true]"
+              "fastQuery": false,
+              "anyMatches": [
+                "[text='去分享'] < View + @ImageView[desc='关闭'][clickable=true][visibleToUser=true]",
+                "@ImageView[desc='关闭'][clickable=true][visibleToUser=true] < View > [text='去分享']",
+                "@ImageView[desc='关闭'][clickable=true][visibleToUser=true][width<100][height<100]"
+              ]
             }
           ]
         }

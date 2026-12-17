@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "time": 1797490421,
-  "version": 2026121703,
-  "contentHash": "d4600d5451917a6bfb1708e7131b1cb5aae4a469ee1c9c351984845d78cff798",
+  "time": 1797491181,
+  "version": 2026121704,
+  "contentHash": "181dce682214ac30efd28e4d8e5dff70f860a6b3b2969bb694dd82d1fcc963c8",
   "sources": [
     {
       "id": "linarm",
@@ -67,7 +67,7 @@
     "appRuleGroups": 1112,
     "globalGroups": 3,
     "ruleObjects": 1938,
-    "contentHash": "e10223309c8d4f38332fea07646cb370e372ca534c36627abaa9536d193bd8e1"
+    "contentHash": "3476d1997240375c46036fa02e83a676131a1f837eeb1b028239a8bac9b2df6a"
   },
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 65,

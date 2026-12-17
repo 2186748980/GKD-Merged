@@ -1,15 +1,14 @@
 {
   "ok": true,
-  "time": 1797487230,
-  "version": 2026121701,
-  "contentHash": "b567f6f150868ebded3e424e73d0cabd7fb86dfdf7278f1a2a7de85705ae5081",
+  "time": 1797489152,
+  "version": 2026121702,
+  "contentHash": "59c89f83a4cac2573dad42f09dca72b55217fa80b1104f57730f184768b2f4d9",
   "sources": [
     {
       "id": "linarm",
       "name": "Lin-arm",
-      "download": "ok",
+      "download": "not-modified",
       "bytes": 1431101,
-      "attempt": 1,
       "parse": "ok",
       "sourceVersion": 666
     },
@@ -58,17 +57,17 @@
   ],
   "apps": 1097,
   "globalGroups": 3,
-  "appRuleGroups": 4462,
-  "gkdDisplayedRuleCount": 4462,
+  "appRuleGroups": 4463,
+  "gkdDisplayedRuleCount": 4463,
   "globalRuleObjects": 16,
-  "appRuleObjects": 7792,
-  "ruleObjects": 7808,
+  "appRuleObjects": 7793,
+  "ruleObjects": 7809,
   "lite": {
     "apps": 549,
-    "appRuleGroups": 1110,
+    "appRuleGroups": 1111,
     "globalGroups": 3,
-    "ruleObjects": 1936,
-    "contentHash": "89da85d406d8eeb51e2d161d56f287ae93661fe7eb3d48a1a2017c6fcdc8462a"
+    "ruleObjects": 1937,
+    "contentHash": "17d6e562d2f704a1357dcbb611bae03b7e4b3449493842936c49cc55a87d64da"
   },
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 65,
@@ -87,7 +86,7 @@
   },
   "custom": {
     "customApps": 2,
-    "customAppGroups": 2,
+    "customAppGroups": 3,
     "customGlobalGroups": 0
   },
   "referenceRepairs": {

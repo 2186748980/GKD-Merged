@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged Lite",
-  "version": 2026121701,
+  "version": 2026121702,
   "author": "吹落日晚风",
   "description": "GKD-Merged 精简版：仅默认启用的规则组，已去掉快照/示例链接；需要手动开启关闭组请用完整版。",
   "checkUpdateUrl": "./gkd-lite.version.json5",
@@ -15195,6 +15195,21 @@
           "rules": [
             {
               "matches": "View > AlertDialog > View > @Button[clickable=true][visibleToUser=true][text=''][desc=null]"
+            }
+          ]
+        },
+        {
+          "key": 13,
+          "name": "VIP提前领取弹窗-关闭",
+          "desc": "关闭发现页“可提前领取未来会员时长”弹窗右上角的 X。X 是无 text/desc/id、不可点击的空 TextView（bounds 约 1092,1071-1190,1169），靠同级容器里的“前往领取”文案锚定；2026-12-17 快照 zip 节点复核，该选择器只命中这一个节点。",
+          "enable": true,
+          "matchTime": 30000,
+          "actionMaximum": 3,
+          "resetMatch": "activity",
+          "activityIds": "com.kugou.framework.musicfees.ui.feeintercept.FeeInterceptWebActivity",
+          "rules": [
+            {
+              "matches": "@TextView[text=''][visibleToUser=true] < View > View > [text^='前往领取']"
             }
           ]
         }

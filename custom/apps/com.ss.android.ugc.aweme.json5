@@ -14,5 +14,20 @@
         },
       ],
     },
+    {
+      key: 1,
+      name: '主页评价横幅-关闭',
+      desc: '关闭个人主页功能区下方评价横幅卡片（如“「蜀签签成都...」体验如何？/ 期待你发布评价”）右上角的 X。X 为 ImageView、desc=“关闭”，以同卡片的“去分享”按钮为锚点定位；2026-12-17 快照 zip 节点复核，页面内 desc=“关闭”节点仅此一个。横幅文案变化时需更新。',
+      enable: true,
+      matchTime: 30000,
+      actionMaximum: 3,
+      resetMatch: 'activity',
+      activityIds: 'com.ss.android.ugc.aweme.main.MainActivity',
+      rules: [
+        {
+          matches: "[text='去分享'] < View + @ImageView[desc='关闭'][clickable=true][visibleToUser=true]",
+        },
+      ],
+    },
   ],
 }

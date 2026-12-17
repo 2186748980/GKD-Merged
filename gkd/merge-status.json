@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "time": 1797489152,
-  "version": 2026121702,
-  "contentHash": "59c89f83a4cac2573dad42f09dca72b55217fa80b1104f57730f184768b2f4d9",
+  "time": 1797490421,
+  "version": 2026121703,
+  "contentHash": "d4600d5451917a6bfb1708e7131b1cb5aae4a469ee1c9c351984845d78cff798",
   "sources": [
     {
       "id": "linarm",
@@ -57,17 +57,17 @@
   ],
   "apps": 1097,
   "globalGroups": 3,
-  "appRuleGroups": 4463,
-  "gkdDisplayedRuleCount": 4463,
+  "appRuleGroups": 4464,
+  "gkdDisplayedRuleCount": 4464,
   "globalRuleObjects": 16,
-  "appRuleObjects": 7793,
-  "ruleObjects": 7809,
+  "appRuleObjects": 7794,
+  "ruleObjects": 7810,
   "lite": {
     "apps": 549,
-    "appRuleGroups": 1111,
+    "appRuleGroups": 1112,
     "globalGroups": 3,
-    "ruleObjects": 1937,
-    "contentHash": "17d6e562d2f704a1357dcbb611bae03b7e4b3449493842936c49cc55a87d64da"
+    "ruleObjects": 1938,
+    "contentHash": "e10223309c8d4f38332fea07646cb370e372ca534c36627abaa9536d193bd8e1"
   },
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 65,
@@ -86,7 +86,7 @@
   },
   "custom": {
     "customApps": 2,
-    "customAppGroups": 3,
+    "customAppGroups": 4,
     "customGlobalGroups": 0
   },
   "referenceRepairs": {

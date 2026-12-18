@@ -1,153 +1,148 @@
 <div align="center">
 
-# GKD-Merged
+<a href="https://2186748980.github.io/GKD-Merged/"><img src="./docs/images/site-preview.png" alt="GKD-Merged 介绍页" width="100%"></a>
 
-### 一个更省心的 GKD 多源综合订阅
+**[🌐 打开在线介绍页（可一键复制订阅地址）](https://2186748980.github.io/GKD-Merged/)**
 
-**把多个社区订阅整合成一个地址，让规则获取、去重和更新交给 GitHub Actions。**
+# GKD-Merged：一个更省心的 GKD 多源综合订阅
+
+第三方社区订阅聚合 · Android
+
+把多个社区 GKD 订阅整合成一个地址，规则获取、去重和更新交给 GitHub Actions。
 
 [![GKD](https://img.shields.io/badge/GKD-订阅支持-4c9aff)](https://github.com/gkd-kit/gkd)
 [![自动更新](https://img.shields.io/badge/自动更新-每6小时-2ea44f)](https://github.com/2186748980/GKD-Merged/actions)
 [![Build](https://img.shields.io/github/actions/workflow/status/2186748980/GKD-Merged/update-gkd.yml?label=Build)](https://github.com/2186748980/GKD-Merged/actions)
-[![License](https://img.shields.io/github/license/2186748980/GKD-Merged)](./LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](./LICENSE)
 
-<br>
-
-**第一次使用？** → [快速开始](./docs/getting-started.md)  
-**想了解合并原理？** → [合并机制](./docs/merge.md)  
-**遇到问题？** → [故障排查](./docs/troubleshooting.md)
+当前版本 2026121201 · 每 6 小时自动检查上游 · 4 个上游来源
 
 </div>
 
+> **下一步：** 复制下面的精简版订阅地址，粘贴到 GKD 的订阅管理里。
+
 ---
 
-## ⚡ 先用起来
+## 大多数人用精简版就够了。
 
-如果你已经安装了 GKD，**只需要添加下面这一个订阅地址**（精简版，推荐）：
+精简版只含默认启用的规则组；需要手动开启默认关闭的规则时再用完整版。
+
+**精简版（推荐）**
 
 ```text
 https://2186748980.github.io/GKD-Merged/gkd/gkd-lite.json5
 ```
 
-精简版只含默认启用的规则组，并去掉了快照/示例链接，约 0.9MB；完整版 4.2MB，包含全部 4440 个规则组（其中 75% 默认关闭）。需要手动开启某个默认关闭的规则组时，再用完整版：
+**完整版**
 
 ```text
 https://2186748980.github.io/GKD-Merged/gkd/gkd.json5
 ```
 
-备用地址（Raw）：
+**精简版 Raw 备用**
 
 ```text
 https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd-lite.json5
+```
+
+**完整版 Raw 备用**
+
+```text
 https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd.json5
 ```
 
-> 推荐优先使用 GitHub Pages 地址；如果访问不稳定，再尝试 Raw 地址。
+GitHub Pages 访问不稳时，改用 Raw 地址。当前版本 2026121201，即 2026 年 12 月 12 日第 1 次内容更新。
 
-### 我是第一次使用 GKD
+| | 精简版 `gkd-lite.json5`（推荐） | 完整版 `gkd.json5` |
+| --- | --- | --- |
+| 大小 | 约 0.9MB | 约 4.2MB |
+| APP | 547 | 1095 |
+| 规则组 | 1095 | 4447（约 75% 默认关闭） |
+| 规则 | 1919 | 7785（含 16 条全局规则） |
+| 说明 | 只含默认启用的规则组，去掉快照/示例链接 | 需要手动开启默认关闭的规则组时用 |
 
-👉 [从零开始的使用教程](./docs/getting-started.md)
-
----
-
-## 🌟 这是什么？
-
-[GKD](https://github.com/gkd-kit/gkd) 是一个基于 Android 无障碍服务的自动点击工具，可以按照规则自动处理开屏广告、弹窗、按钮等界面元素。
-
-**GKD-Merged 不是 GKD 客户端，也不是 GKD 官方项目。**
-
-它是一个第三方社区订阅聚合器：定期获取多个公开 GKD 订阅，进行解析、整理、去重和合并，然后生成一个可以直接交给 GKD 使用的综合订阅。
-
-简单来说：
-
-```text
-       Lin-arm ─────────┐
-       ganlinte ────────┤
-       AIsouler ────────┼──→ 下载 / 缓存
-       Adpro ───────────┘          │
-                                   ▼
-                              解析 / 标准化
-                                   │
-                                   ▼
-                              合并 / 去重
-                                   │
-                                   ▼
-                         key / preKeys 处理
-                                   │
-                                   ▼
-                           GKD-Merged 订阅
-                                   │
-                                   ▼
-                                GKD App
-```
-
-> **核心目标只有一个：让你不用维护一长串订阅地址。**
+> 以上数字为 2026121201 版本；每次构建的最新数字见 [merge-status.json](./gkd/merge-status.json)。
 
 ---
 
-## 📦 当前整合来源
+## 四步用上：安装、添加、按需开启、保持更新。
 
-| 来源 | 定位 | 优先级 | 拉取频率 |
+| 步骤 | | 做什么 |
+| --- | --- | --- |
+| **01 准备** | 安装 GKD | 从 [GKD 官方仓库](https://github.com/gkd-kit/gkd) 下载最新版，并按提示开启无障碍服务。 |
+| **02 订阅** | 添加订阅 | 在 GKD 中进入订阅管理 → 添加远程订阅 → 粘贴上面的精简版地址。 |
+| **03 调整** | 按需开启规则 | 不建议一次性开启全部规则；某个 APP 出现误触，优先关闭对应规则组。 |
+| **04 日常** | 保持更新 | 让 GKD 定期检查订阅即可，本项目每 6 小时自动检查上游并重新构建。 |
+
+👉 更详细的图文步骤：[从零开始的使用教程](./docs/getting-started.md)
+
+---
+
+## 它是订阅聚合器，不是 GKD 客户端。
+
+[GKD](https://github.com/gkd-kit/gkd) 是基于 Android 无障碍服务的自动点击工具，可自动处理开屏广告、弹窗等。
+
+GKD-Merged 不是 GKD 客户端，也不是官方项目，而是第三方社区订阅聚合器：定期获取多个公开订阅，解析、去重、合并成一个订阅。
+
+---
+
+## 四个上游订阅，按优先级合并。
+
+| 来源 | 角色 | 优先级 | 拉取频率 |
 | --- | --- | ---: | --- |
-| [Lin-arm/GKD_subscription](https://github.com/Lin-arm/GKD_subscription) | 当前主要来源 | **100** | 每次构建 |
-| [ganlinte/GKD-subscription](https://github.com/ganlinte/GKD-subscription) | 活跃补充来源 | **90** | 每 7 天 |
+| [Lin-arm/GKD_subscription](https://github.com/Lin-arm/GKD_subscription) | 主要来源 | **100** | 每次构建 |
+| [ganlinte/GKD-subscription](https://github.com/ganlinte/GKD-subscription) | 活跃补充 | **90** | 每 7 天 |
 | [AIsouler/GKD_subscription](https://github.com/AIsouler/GKD_subscription) | 历史规则补充 | **50** | 每 30 天 |
 | [Adpro-Team/GKD_subscription](https://github.com/Adpro-Team/GKD_subscription) | 历史规则补充 | **40** | 每 30 天 |
 
-上游来源在 `sources.json` 里配置，改来源、优先级或拉取频率都不用改代码。拉取带重试和 ETag 条件请求，未到期的冻结来源直接用已提交的缓存，不再每 6 小时全量下载。
-
-### 为什么还保留历史来源？
-
-**停止维护 ≠ 所有旧规则都没有价值。**
-
-某个历史订阅可能包含活跃订阅没有覆盖的 APP 或规则。因此这里把它们放在低优先级，用来补充缺失内容，而不是与活跃来源平起平坐。
-
-本项目不代表任何上游项目的官方立场，也不意味着上游作者认可本项目。
-
-更多说明： [上游来源](./docs/sources.md)
+另有本项目自定义规则，如酷狗概念版签到弹窗、抖音。来源在 `sources.json` 里配置，详见 [上游来源](./docs/sources.md) · [自定义规则说明](./docs/custom-rules.md)。
 
 ---
 
-## 🧠 怎么合并？
+## 高优先级先上，低优先级补缺，宁可失败也不发空订阅。
 
-这不是简单地把几个 JSON5 文件拼在一起。
+版本号格式 `YYYYMMDDNN`，内容没变就不升版本。
 
-### 合并逻辑
+- **优先级合并**：高优先级来源优先，低优先级补充缺失
+- **同 APP 规则合并**
+- **指纹去重**
+- **处理 key 冲突**：同步修正 `preKeys`
+- **上游不可用时用缓存**
+- **全部来源失败时构建失败**：而不是生成空订阅
 
-```text
-高优先级来源
-      │
-      ├─ 有 → 优先采用
-      │
-      └─ 没有
-           ↓
-      低优先级来源补充
-```
-
-同时会：
-
-- 合并同一 APP 的规则
-- 合并互补规则组
-- 对重复规则进行指纹去重
-- 处理不同来源之间的 `key` 冲突
-- 同步修正 `preKeys` 依赖
-- 上游临时不可访问时使用缓存
-- 所有来源都不可用时让构建失败，而不是生成空订阅
-- 生成精简版订阅（见下）和自定义规则（见下）
-
-### 精简版订阅
-
-完整版里 75% 的规则组默认就是关闭的（`enable:false`），手机每次更新却要全量下载解析 4.2MB。精简版 `gkd-lite.json5` 只保留默认启用的组，并去掉匹配用不上的快照/示例链接，约 0.9MB、545 个 APP、1089 个组、1913 条规则。两个版本共用同一个版本号，内容由同一次构建生成。
-
-### 自定义规则
-
-本项目自己的规则放在 `custom/apps/<包名>.json5`（应用规则）和 `custom/global/*.json5`（全局规则），上游更新时不会被覆盖；合并时先合上游、后合自定义，同名组做规则级合并。第一条自定义规则：酷狗概念版签到弹窗关闭（快照 <https://i.gkd.li/i/36021924>）。
-
-👉 [查看详细合并机制](./docs/merge.md) · [自定义规则说明](./docs/custom-rules.md)
+👉 [查看详细合并机制](./docs/merge.md)
 
 ---
 
-## 🔄 自动更新
+## 常见问题
+
+### 提示“解析订阅失败”？
+
+1. 检查能否访问 GitHub Pages
+2. 看最近的 [Actions](https://github.com/2186748980/GKD-Merged/actions) 是否成功
+3. 确认地址是否完整
+4. 或改用 Raw 地址
+
+👉 [详细排查方法](./docs/troubleshooting.md)
+
+### 为什么规则这么多？
+
+因为是多源聚合，几个订阅的规则合在了一起。
+
+### 这是官方项目吗？
+
+不是，是个人维护的第三方社区项目。
+
+### 使用提醒
+
+GKD 规则有自动点击能力，只启用你理解并信任的规则。上游规则版权归各自项目，本项目只负责聚合与构建。
+
+---
+
+<details>
+<summary><b>🛠️ 开发者说明：自动更新、构建状态、项目结构、贡献</b></summary>
+
+### 🔄 自动更新
 
 项目使用 GitHub Actions 自动构建，默认**每 6 小时**检查一次上游。
 
@@ -169,7 +164,7 @@ JSON5 解析
         更新综合订阅
 ```
 
-### 版本号很容易看懂
+#### 版本号很容易看懂
 
 格式：
 
@@ -191,7 +186,7 @@ YYYYMMDDNN
 
 ---
 
-## 📊 构建状态
+### 📊 构建状态
 
 最近一次构建产生的状态会写入：
 
@@ -215,7 +210,7 @@ YYYYMMDDNN
 
 ---
 
-## 📁 项目结构
+### 📁 项目结构
 
 ```text
 GKD-Merged/
@@ -260,7 +255,7 @@ GKD-Merged/
 
 ---
 
-## 🛠️ 我想贡献规则 / 修复问题
+### 🛠️ 我想贡献规则 / 修复问题
 
 欢迎！
 
@@ -279,31 +274,7 @@ GKD-Merged/
 
 ---
 
-## ❓ 常见问题
-
-### 添加订阅后提示“解析订阅失败”
-
-先检查：
-
-1. 网络是否能访问 GitHub Pages；
-2. 最近一次 Actions 是否构建成功；
-3. 订阅地址是否完整。
-
-👉 [详细排查方法](./docs/troubleshooting.md)
-
-### 为什么一个订阅里有这么多规则？
-
-因为这是多源聚合订阅。目标就是减少你在 GKD 里维护多个订阅的麻烦。
-
-### 为什么旧订阅还在？
-
-它们作为低优先级历史规则库，主要用于补充活跃来源没有覆盖的内容。
-
-### 这是 GKD 官方项目吗？
-
-**不是。**
-
-GKD-Merged 是个人维护的第三方社区项目。GKD 本身请以官方项目和官方文档为准。
+</details>
 
 ---
 
@@ -319,35 +290,16 @@ GKD-Merged 是个人维护的第三方社区项目。GKD 本身请以官方项�
 
 ---
 
-## ⚠️ 使用提醒
-
-GKD 规则具有自动点击能力，请只启用你理解并信任的规则。
-
-不建议无脑开启全部规则。规则数量越多，匹配开销和误触风险也可能增加。
-
-上游规则的版权、许可证和归属仍以各自项目为准。本项目只负责聚合与构建，**不主张拥有上游规则的原始版权。**
-
----
-
-## ❤️ 致谢
-
-感谢：
-
-- [GKD](https://github.com/gkd-kit/gkd) 项目及其贡献者
-- Lin-arm
-- ganlinte
-- AIsouler
-- Adpro-Team
-- 所有提供规则、反馈问题和帮助测试的社区用户
-
-没有这些社区项目，就不会有这个聚合器。
-
 ---
 
 <div align="center">
 
-### 如果这个项目帮到了你，欢迎给仓库点一个 ⭐ Star
+## 喜欢的话，去仓库点个 ⭐ Star。
 
-**让多个订阅，变成一个更省心的选择。**
+[项目仓库](https://github.com/2186748980/GKD-Merged) · [故障排查](./docs/troubleshooting.md) · [GKD 官网](https://gkd.li/) · [GKD 使用教程](https://gkd.li/guide/)
+
+致谢 GKD 项目及 Lin-arm、ganlinte、AIsouler、Adpro-Team。
+
+GKD-Merged 为第三方社区项目，与 GKD 官方无关。
 
 </div>

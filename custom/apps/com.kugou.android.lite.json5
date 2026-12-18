@@ -33,5 +33,21 @@
         },
       ],
     },
+    {
+      key: 2,
+      name: '权限提示',
+      enable: true,
+      matchTime: 10000,
+      actionMaximum: 1,
+      resetMatch: 'app',
+      rules: [
+        {
+          key: 0,
+          matches: '[vid="b38"][visibleToUser=true]',
+          name: '精确 vid（可见）',
+          fastQuery: true,
+        },
+      ],
+    },
   ],
 }

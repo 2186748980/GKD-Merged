@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026121704,
+  "version": 2026121801,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -39843,6 +39843,20 @@
           "activityIds": "com.mc10086.cmcc.view.tabs.AppTabFragment"
         },
         {
+          "key": 3,
+          "name": "全屏广告-卡券兑换成功弹窗",
+          "desc": "x掉",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.cmccit.webview.ac.CommonHtml5Activity",
+              "matches": "@Image[clickable=true][width<90] - [text=\"兑换成功\"] < View < View < [id=\"sueecss_dlalog\"] <n [id=\"app\"] < View < * < * < [vid=\"patmentwebview\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36491842",
+              "exampleUrls": "https://e.gkd.li/fb7890e1-4465-44b6-9375-f9e5d568dc21"
+            }
+          ]
+        },
+        {
           "key": 10,
           "name": "权限提示-通知权限",
           "desc": "请求推送通知弹窗，点击取消",
@@ -67320,7 +67334,7 @@
         {
           "key": 1,
           "name": "功能类-[上滑]继续看短剧",
-          "desc": "出现 广告/直播间 时上滑跳过, ①读秒结束后[上滑] ②未显示[选集]时,每5秒[上滑]1次",
+          "desc": "出现 广告/直播间 时上滑跳过, ①读秒结束后[上滑] ②未显示[选集/合集]时,每5秒[上滑]1次",
           "fastQuery": true,
           "activityIds": [
             "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
@@ -67368,11 +67382,12 @@
                 "[text*=\"剧备字\" || text=\"全屏观看\"][height>0]",
                 "TextView[text$=\"%\"][text.length<5][height>-50 && height<1]"
               ],
-              "matches": "[text=\"选集\"][visibleToUser=false]",
+              "matches": "[text=\"选集\" || text^=\"合集\"][visibleToUser=false]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/32429827",
                 "https://i.gkd.li/i/32429877",
-                "https://i.gkd.li/i/32429830"
+                "https://i.gkd.li/i/32429830",
+                "https://i.gkd.li/i/36506834"
               ],
               "excludeSnapshotUrls": [
                 "https://i.gkd.li/i/32430107",
@@ -86946,11 +86961,11 @@
           "key": 1,
           "name": "局部广告",
           "desc": "点击关闭",
+          "fastQuery": true,
           "rules": [
             {
               "key": 0,
               "name": "好友动态详情页广告",
-              "fastQuery": true,
               "activityIds": [
                 "com.qzone.reborn.base.QZoneTransparentShellActivity",
                 "com.qzone.reborn.base.QZoneShellActivity"
@@ -86967,21 +86982,18 @@
               "key": 1,
               "name": "推荐你试试这些玩法",
               "activityIds": "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity",
-              "fastQuery": true,
               "matches": "@[desc=\"关闭\"] - [text=\"推荐你试试这些玩法\"]",
               "exampleUrls": "https://e.gkd.li/6cf71a22-0e21-4877-86a7-69d84353ad5a",
               "snapshotUrls": "https://i.gkd.li/i/18236745"
             },
             {
               "key": 2,
-              "fastQuery": true,
               "activityIds": ".activity.SplashActivity",
               "matches": "@ImageView[desc=\"关闭\"][clickable=true][childCount=0] -2 [text$=\"试用超级会员\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/23837678"
             },
             {
               "key": 3,
-              "fastQuery": true,
               "activityIds": ".activity.SplashActivity",
               "matches": "@ImageView[clickable=true][width<100 && height<100][desc=\"关闭\" || desc=null][index!=0] <<n FrameLayout <(2,3) * <2 [childCount=4] <2 [vid=\"root\"]",
               "snapshotUrls": [
@@ -86995,6 +87007,20 @@
             },
             {
               "key": 4,
+              "activityIds": ".activity.SplashActivity",
+              "matches": "@[clickable=true] > ImageView[width<62] - [text=\"推广\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36482741",
+              "exampleUrls": "https://e.gkd.li/509bf679-90a9-4762-9e78-88eab8c63038"
+            },
+            {
+              "key": 5,
+              "activityIds": ".activity.QPublicFragmentActivity",
+              "matches": "ImageView[clickable=true][width<87 && height<87] - [text^=\"立即\" || text^=\"马上\" || text*=\"查看\"][text.length<6]",
+              "snapshotUrls": "https://i.gkd.li/i/36482738",
+              "exampleUrls": "https://e.gkd.li/7007c684-1a9c-4835-a6d5-f0a5c00fca1e"
+            },
+            {
+              "key": 6,
               "actionDelay": 500,
               "activityIds": ".activity.QPublicFragmentActivity",
               "matches": "ImageView[width<62] < [visibleToUser=true][desc=\"关闭广告\"]",
@@ -87497,7 +87523,7 @@
               "preKeys": [
                 119
               ],
-              "key": 5,
+              "key": 123,
               "fastQuery": true,
               "activityIds": "cooperation.qwallet.plugin.QWalletToolFragmentActivity",
               "matches": "@[desc=\"返回\"] + [text=\"红包记录\"]",
@@ -87612,7 +87638,7 @@
           "desc": "点击动态右上角三个点-不看此条动态-确定",
           "rules": [
             {
-              "key": 123,
+              "key": 124,
               "name": "①点击右边三个点",
               "fastQuery": true,
               "activityIds": [
@@ -87626,8 +87652,8 @@
               ]
             },
             {
-              "key": 124,
-              "preKeys": 123,
+              "key": 125,
+              "preKeys": 124,
               "name": "②不看or隐藏此条动态",
               "fastQuery": true,
               "activityIds": [
@@ -87641,16 +87667,16 @@
               ]
             },
             {
-              "key": 125,
+              "key": 126,
               "name": "③确定",
               "activityIds": ".activity.QPublicTransFragmentActivity",
               "matches": "[desc=\"确认不看此条动态吗？\"] +n [desc=\"确定\"]",
               "snapshotUrls": "https://i.gkd.li/i/26308417"
             },
             {
-              "key": 126,
+              "key": 127,
               "preKeys": [
-                124
+                125
               ],
               "name": "④确定",
               "fastQuery": true,
@@ -87668,7 +87694,7 @@
           "activityIds": "com.qzone.reborn.feedpro.activity.QzoneFriendFeedProActivity",
           "rules": [
             {
-              "key": 127,
+              "key": 128,
               "name": "①点击右侧折叠",
               "matches": "@[clickable=true][index=parent.childCount.minus(1)] -2 [text=\"空友爱看\"]",
               "snapshotUrls": [
@@ -87678,9 +87704,9 @@
               ]
             },
             {
-              "key": 128,
+              "key": 129,
               "preKeys": [
-                127
+                128
               ],
               "name": "②不感兴趣/关闭推荐",
               "matches": "@[clickable=true] >2 [text=\"不感兴趣\" || text=\"关闭推荐\"]",
@@ -87691,9 +87717,9 @@
               ]
             },
             {
-              "key": 129,
+              "key": 130,
               "preKeys": [
-                128
+                129
               ],
               "name": "③选择原因",
               "activityIds": ".activity.QPublicTransFragmentActivity",
@@ -87701,9 +87727,9 @@
               "snapshotUrls": "https://i.gkd.li/i/32656073"
             },
             {
-              "key": 130,
+              "key": 131,
               "preKeys": [
-                129
+                130
               ],
               "name": "④提交",
               "activityIds": ".activity.QPublicTransFragmentActivity",
@@ -87733,7 +87759,7 @@
           "actionCd": 500,
           "rules": [
             {
-              "key": 131,
+              "key": 132,
               "name": "信息授权",
               "activityIds": [
                 "com.tencent.open.agent.PublicFragmentActivityForOpenSDK",
@@ -87751,7 +87777,7 @@
               ]
             },
             {
-              "key": 132,
+              "key": 133,
               "name": "登录",
               "activityIds": [
                 "com.tencent.biz.qrcode.activity.QRLoginAuthActivity",
@@ -87763,14 +87789,14 @@
               "exampleUrls": "https://e.gkd.li/c1258db1-97f2-4ee5-90ed-50b73669d68d"
             },
             {
-              "key": 133,
+              "key": 134,
               "name": "登录(无快查)",
               "activityIds": [
                 "com.tencent.biz.qrcode.activity.QRLoginAuthActivity",
                 ".activity.DevLockQuickVerifyActivity"
               ],
-              "actionMaximumKey": 132,
-              "actionCdKey": 132,
+              "actionMaximumKey": 133,
+              "actionCdKey": 133,
               "matches": "TextView[text^=\"登录 \"][visibleToUser=true] +(6-n) Button[text=\"登录\" || text=\"确认\"][clickable=true]",
               "snapshotUrls": "https://i.gkd.li/i/20737675"
             }
@@ -87784,7 +87810,7 @@
           "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
           "rules": [
             {
-              "key": 134,
+              "key": 135,
               "matches": "TextView[text!=null] < LinearLayout + ImageView[desc=\"关闭\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/import/12892726",
@@ -87794,13 +87820,13 @@
               ]
             },
             {
-              "key": 135,
+              "key": 136,
               "name": "局部广告-消息页面-顶部惊喜礼包",
               "matches": "[text*=\"惊喜礼包\"] + FrameLayout + ImageView[clickable=true]",
               "snapshotUrls": "https://i.gkd.li/import/13426912"
             },
             {
-              "key": 136,
+              "key": 137,
               "matches": "ImageView + RelativeLayout[childCount=2] > TextView[text!=null] + ImageView",
               "snapshotUrls": "https://i.gkd.li/import/13476400"
             }
@@ -87812,7 +87838,7 @@
           "name": "分段广告-好友动态-广告卡片",
           "rules": [
             {
-              "key": 137,
+              "key": 138,
               "activityIds": [
                 "com.tencent.mobileqq.activity.SplashActivity",
                 "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity"
@@ -87824,8 +87850,8 @@
               ]
             },
             {
-              "preKeys": 137,
-              "key": 138,
+              "preKeys": 138,
+              "key": 139,
               "activityIds": [
                 "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity",
                 "com.tencent.mobileqq.activity.SplashActivity"
@@ -87838,8 +87864,8 @@
               ]
             },
             {
-              "preKeys": 137,
-              "key": 139,
+              "preKeys": 138,
+              "key": 140,
               "activityIds": [
                 "com.tencent.mobileqq.activity.SplashActivity",
                 "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity"
@@ -87852,7 +87878,7 @@
               ]
             },
             {
-              "key": 140,
+              "key": 141,
               "activityIds": [
                 "com.tencent.mobileqq.activity.SplashActivity",
                 "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity"
@@ -87954,7 +87980,7 @@
           "fastQuery": true,
           "rules": [
             {
-              "key": 141,
+              "key": 142,
               "name": "PC 登录确认",
               "activityIds": [
                 "com.tencent.biz.qrcode.activity.QRLoginAuthActivity",
@@ -87968,7 +87994,7 @@
               ]
             },
             {
-              "key": 142,
+              "key": 143,
               "name": "QQ 互联登录确认",
               "activityIds": [
                 "com.tencent.mobileqq.activity.DevLockQuickVerifyActivity"
@@ -88064,12 +88090,12 @@
           ],
           "rules": [
             {
-              "key": 143,
+              "key": 144,
               "matches": "RelativeLayout[childCount=5] > @LinearLayout[clickable=true][childCount=2][id!=null] > TextView[text=\"广告\"][id!=null]",
               "snapshotUrls": "https://i.gkd.li/import/12847819"
             },
             {
-              "preKeys": 143,
+              "preKeys": 144,
               "matches": "@LinearLayout[clickable=true] > TextView[text=\"关闭此条广告\"]",
               "snapshotUrls": "https://i.gkd.li/import/12847821"
             }
@@ -88116,7 +88142,7 @@
           ],
           "rules": [
             {
-              "key": 144,
+              "key": 145,
               "matches": "@ImageView[clickable=true] - [text=\"为你推荐\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/import/12929620",
@@ -88124,8 +88150,8 @@
               ]
             },
             {
-              "preKeys": 144,
-              "key": 145,
+              "preKeys": 145,
+              "key": 146,
               "matches": "@LinearLayout[id!=null][clickable=true] > LinearLayout > [text=\"减少此类推荐\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/import/12929619",
@@ -88142,7 +88168,7 @@
           "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
           "rules": [
             {
-              "key": 146,
+              "key": 147,
               "matches": "@ImageView[desc=\"关闭\"] <2 * >2 [text=\"QQ测试版\"]",
               "snapshotUrls": "https://i.gkd.li/import/13526551"
             }
@@ -88156,15 +88182,15 @@
           "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
           "rules": [
             {
-              "key": 147,
+              "key": 148,
               "matches": "ViewGroup[childCount=6] > [text=\"广告\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/import/13695087"
               ]
             },
             {
-              "preKeys": 147,
-              "key": 148,
+              "preKeys": 148,
+              "key": 149,
               "matches": "@LinearLayout > [text=\"关闭此条广告\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/import/13699701"
@@ -88177,7 +88203,7 @@
           "name": "全屏广告-首页广告弹窗",
           "rules": [
             {
-              "key": 149,
+              "key": 150,
               "name": "元梦之星广告弹窗",
               "activityIds": "com.tencent.mobileqq.activity.QPublicTransFragmentActivity",
               "matches": "ViewGroup[childCount=2] > ViewGroup[childCount=3][index=1] > ViewGroup[clickable=true][visibleToUser=true][index=1][childCount=0]",
@@ -88193,7 +88219,7 @@
           "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
           "rules": [
             {
-              "key": 150,
+              "key": 151,
               "matches": "TextView[text!=null] < LinearLayout + ImageView[desc=\"关闭\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/12892726",
@@ -88203,19 +88229,19 @@
               ]
             },
             {
-              "key": 151,
+              "key": 152,
               "name": "消息页面-顶部惊喜礼包",
               "fastQuery": true,
               "matches": "@ImageView[childCount=0][visibleToUser=true] - FrameLayout - [text*=\"惊喜礼包\"]",
               "snapshotUrls": "https://i.gkd.li/i/13426912"
             },
             {
-              "key": 152,
+              "key": 153,
               "matches": "ImageView + RelativeLayout[childCount=2] > TextView[text!=null] + ImageView",
               "snapshotUrls": "https://i.gkd.li/i/13476400"
             },
             {
-              "key": 153,
+              "key": 154,
               "name": "稀有龙鹅卡掉落/瓜分现金",
               "matches": "RelativeLayout[childCount=2] > ImageView + RelativeLayout[childCount=2] > ImageView",
               "snapshotUrls": [
@@ -88231,7 +88257,7 @@
           "name": "分段广告-好友动态-卡片广告",
           "rules": [
             {
-              "key": 154,
+              "key": 155,
               "activityIds": [
                 "com.tencent.mobileqq.activity.SplashActivity",
                 "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity"
@@ -88244,16 +88270,16 @@
               ]
             },
             {
-              "key": 155,
+              "key": 156,
               "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
               "matches": "[desc=\"广告 展开 按钮\"] > [desc=\"关闭\"]",
               "snapshotUrls": "https://i.gkd.li/i/14138572"
             },
             {
               "preKeys": [
-                154
+                155
               ],
-              "key": 156,
+              "key": 157,
               "fastQuery": true,
               "activityIds": [
                 "com.tencent.mobileqq.activity.SplashActivity",
@@ -88267,10 +88293,10 @@
             },
             {
               "preKeys": [
-                154,
-                155
+                155,
+                156
               ],
-              "key": 157,
+              "key": 158,
               "fastQuery": true,
               "activityIds": [
                 "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity",
@@ -88291,7 +88317,7 @@
           "name": "全屏广告-弹窗广告",
           "rules": [
             {
-              "key": 158,
+              "key": 159,
               "fastQuery": true,
               "activityIds": [
                 "com.tencent.mobileqq.activity.SplashActivity",
@@ -88304,7 +88330,7 @@
               ]
             },
             {
-              "key": 159,
+              "key": 160,
               "name": "钱包页面弹窗广告",
               "activityIds": "cooperation.qwallet.plugin.QWalletToolFragmentActivity",
               "matches": "[desc=\"弹窗推荐活动\"] + [desc=\"关闭\"]",
@@ -88312,7 +88338,7 @@
               "snapshotUrls": "https://i.gkd.li/i/14822290"
             },
             {
-              "key": 160,
+              "key": 161,
               "name": "黄钻页面弹窗广告",
               "activityIds": "com.tencent.mobileqq.activity.QQBrowserActivity",
               "matches": "TextView[text.length=0&&clickable=true&&visibleToUser=true] + View > Button[text.length=0&&focusable=true]",
@@ -88322,14 +88348,14 @@
               ]
             },
             {
-              "key": 161,
+              "key": 162,
               "fastQuery": true,
               "activityIds": "com.tencent.mobileqq.activity.QPublicTransFragmentActivity",
               "matches": "ViewGroup[childCount=6] > @ViewGroup[index=2][clickable=true][visibleToUser=true] <<n [id=\"android:id/content\"]",
               "snapshotUrls": "https://i.gkd.li/i/15136939"
             },
             {
-              "key": 162,
+              "key": 163,
               "matchTime": 10000,
               "actionMaximum": 1,
               "resetMatch": "app",
@@ -88350,7 +88376,7 @@
           ],
           "rules": [
             {
-              "key": 163,
+              "key": 164,
               "matches": "@[clickable=true][visibleToUser=true][childCount=0] - [text=\"好友热播\" || text=\"为你推荐\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/12721427",
@@ -88361,9 +88387,9 @@
             },
             {
               "preKeys": [
-                163
+                164
               ],
-              "key": 164,
+              "key": 165,
               "matches": "@[clickable=true] >2 [text=\"减少好友热播\" || text=\"减少此类推荐\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/12721433",
@@ -88383,7 +88409,7 @@
           "actionMaximum": 1,
           "rules": [
             {
-              "key": 165,
+              "key": 166,
               "name": "点击登录",
               "activityIds": [
                 "com.tencent.biz.qrcode.activity.QRLoginAuthActivity",
@@ -88402,7 +88428,7 @@
               ]
             },
             {
-              "key": 166,
+              "key": 167,
               "name": "点击同意",
               "activityIds": "com.tencent.open.agent.PublicFragmentActivityForOpenSDK",
               "matches": "Button[text=\"同意\"][clickable=true][visibleToUser=true]",
@@ -88410,9 +88436,9 @@
             },
             {
               "preKeys": [
-                166
+                167
               ],
-              "key": 167,
+              "key": 168,
               "name": "点击确认",
               "activityIds": "com.tencent.open.agent.PublicFragmentActivityForOpenSDK",
               "matches": "Button[text=\"确认\"]",
@@ -88427,12 +88453,12 @@
           "activityIds": "com.tencent.mobileqq.activity.QQBrowserActivity",
           "rules": [
             {
-              "key": 168,
+              "key": 169,
               "matches": "TextView[text=\"QQ等级规则\"] + View > TextView[id=null&&text.length=0]",
               "snapshotUrls": "https://i.gkd.li/i/12914734"
             },
             {
-              "key": 169,
+              "key": 170,
               "name": "右侧悬浮广告",
               "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
               "matches": "FrameLayout[desc=\"发表帖子\"] - LinearLayout[id!=null] >3 ImageView[id!=null][clickable=false] - View[id!=null][clickable=true]",
@@ -88451,13 +88477,13 @@
           ],
           "rules": [
             {
-              "key": 170,
+              "key": 171,
               "matches": "RelativeLayout[childCount=5] > @LinearLayout[clickable=true][childCount=2][id!=null] > TextView[text=\"广告\"][id!=null]",
               "snapshotUrls": "https://i.gkd.li/i/12847819"
             },
             {
               "preKeys": [
-                170
+                171
               ],
               "matches": "@LinearLayout[clickable=true] > TextView[text=\"关闭此条广告\"]",
               "snapshotUrls": "https://i.gkd.li/i/12847821"
@@ -88470,7 +88496,7 @@
           "name": "分段广告-钱包页卡片广告",
           "rules": [
             {
-              "key": 171,
+              "key": 172,
               "fastQuery": true,
               "activityIds": [
                 "com.tencent.mobileqq.activity.SplashActivity",
@@ -88483,32 +88509,32 @@
               ]
             },
             {
-              "key": 172,
+              "key": 173,
               "activityIds": "cooperation.qwallet.plugin.QWalletToolFragmentActivity",
               "matches": "@View[visibleToUser=true] > [text=\"广告\"]",
               "snapshotUrls": "https://i.gkd.li/i/14231489"
             },
             {
               "preKeys": [
-                171,
-                172
+                172,
+                173
               ],
-              "key": 173,
+              "key": 174,
               "fastQuery": true,
               "activityIds": "cooperation.qwallet.plugin.QWalletToolFragmentActivity",
               "matches": "@LinearLayout > [text=\"关闭此条广告\"]",
               "snapshotUrls": "https://i.gkd.li/i/13699701"
             },
             {
-              "key": 174,
+              "key": 175,
               "matches": "ViewGroup[childCount=6] > [text=\"广告\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/13695087"
               ]
             },
             {
-              "preKeys": 171,
-              "key": 175,
+              "preKeys": 172,
+              "key": 176,
               "matches": "@LinearLayout > [text=\"关闭此条广告\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/13699701"
@@ -88528,13 +88554,13 @@
           "activityIds": "com.tencent.mobileqq.activity.QPublicTransFragmentActivity",
           "rules": [
             {
-              "key": 176,
+              "key": 177,
               "name": "元梦之星弹窗广告",
               "matches": "ViewGroup[childCount=2] > ViewGroup[childCount=3][index=1] > ViewGroup[clickable=true][visibleToUser=true][index=1][childCount=0]",
               "snapshotUrls": "https://i.gkd.li/i/13797876"
             },
             {
-              "key": 177,
+              "key": 178,
               "name": "现金瓜分弹窗",
               "matches": "RelativeLayout >5 ViewGroup[childCount=6] > ViewGroup[index=2][clickable=true]",
               "exampleUrls": "https://m.gkd.li/57941037/a9fe74db-07b4-47e6-beed-80983f61d2e3",
@@ -88549,7 +88575,7 @@
           "desc": "点击关闭-点击关闭此条广告",
           "rules": [
             {
-              "key": 178,
+              "key": 179,
               "fastQuery": true,
               "activityIds": "com.tencent.mobileqq.activity.QPublicFragmentActivity",
               "matches": "[id=\"com.tencent.mobileqq:id/nca\"]",
@@ -88557,16 +88583,16 @@
             },
             {
               "preKeys": [
-                178
+                179
               ],
-              "key": 179,
+              "key": 180,
               "fastQuery": true,
               "activityIds": "com.tencent.mobileqq.activity.QPublicFragmentActivity",
               "matches": "@LinearLayout[childCount=3] > [text=\"关闭此条广告\"]",
               "snapshotUrls": "https://i.gkd.li/i/14019401"
             },
             {
-              "key": 180,
+              "key": 181,
               "activityIds": "com.tencent.mobileqq.activity.QQBrowserActivity",
               "matches": [
                 "ViewGroup[desc=\"返回\"] +2 ViewGroup[desc=\"首页\"] + ViewGroup[desc=\"分享\"]",
@@ -88576,15 +88602,15 @@
             },
             {
               "preKeys": [
-                180
+                181
               ],
-              "key": 181,
+              "key": 182,
               "activityIds": "com.tencent.mobileqq.activity.QPublicFragmentActivity",
               "matches": "View < @ViewGroup[clickable=true][visibleToUser=true] - ViewGroup > ViewGroup[childCount=6] > ViewGroup[childCount=2]",
               "snapshotUrls": "https://i.gkd.li/i/14549504"
             },
             {
-              "key": 182,
+              "key": 183,
               "activityIds": "com.tencent.mobileqq.activity.QQBrowserActivity",
               "matches": [
                 "ViewGroup[desc=\"返回\"]",
@@ -88595,8 +88621,8 @@
               "snapshotUrls": "https://i.gkd.li/i/14549503"
             },
             {
-              "key": 183,
-              "preKeys": 180,
+              "key": 184,
+              "preKeys": 181,
               "activityIds": "com.tencent.mobileqq.activity.QPublicFragmentActivity",
               "matches": "View < @ViewGroup[clickable=true][visibleToUser=true] - ViewGroup > ViewGroup[childCount=6] > ViewGroup[childCount=2]",
               "snapshotUrls": "https://i.gkd.li/i/14549504"
@@ -88629,7 +88655,7 @@
           "desc": "点击关闭",
           "rules": [
             {
-              "key": 184,
+              "key": 185,
               "name": "迷你窝弹窗",
               "fastQuery": true,
               "action": "back",
@@ -88639,7 +88665,7 @@
               "snapshotUrls": "https://i.gkd.li/i/14188980"
             },
             {
-              "key": 185,
+              "key": 186,
               "name": "个性装扮弹窗",
               "activityIds": "cooperation.vip.ad.UserLeadingActivity",
               "matches": "[desc=\"关闭\"][visibleToUser=true]",
@@ -88691,7 +88717,7 @@
           "desc": "点击关闭",
           "rules": [
             {
-              "key": 186,
+              "key": 187,
               "fastQuery": true,
               "matchRoot": true,
               "position": {
@@ -88707,7 +88733,7 @@
               ]
             },
             {
-              "key": 187,
+              "key": 188,
               "fastQuery": true,
               "activityIds": [
                 "com.tencent.mobileqq.activity.SplashActivity",
@@ -88720,7 +88746,7 @@
               ]
             },
             {
-              "key": 188,
+              "key": 189,
               "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
               "matches": "FrameLayout[childCount=7] > FrameLayout[childCount=2] > @ImageView[childCount=0]",
               "snapshotUrls": [
@@ -88729,7 +88755,7 @@
               ]
             },
             {
-              "key": 189,
+              "key": 190,
               "name": "好友动态详情页广告",
               "activityIds": [
                 "com.qzone.reborn.base.QZoneTransparentShellActivity",
@@ -88745,7 +88771,7 @@
               ]
             },
             {
-              "key": 190,
+              "key": 191,
               "name": "推荐你试试这些玩法",
               "activityIds": "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity",
               "fastQuery": true,
@@ -88761,7 +88787,7 @@
           "name": "综合广告-好友动态-广告卡片",
           "rules": [
             {
-              "key": 191,
+              "key": 192,
               "activityIds": [
                 "com.tencent.mobileqq.activity.SplashActivity",
                 "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity"
@@ -88773,7 +88799,7 @@
               ]
             },
             {
-              "key": 192,
+              "key": 193,
               "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
               "fastQuery": true,
               "matches": "ImageView[clickable=true] < * -2 * >2 [text=\"广告\"]",
@@ -88781,10 +88807,10 @@
             },
             {
               "preKeys": [
-                191,
-                192
+                192,
+                193
               ],
-              "key": 193,
+              "key": 194,
               "activityIds": [
                 "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity",
                 "com.tencent.mobileqq.activity.SplashActivity"
@@ -88798,8 +88824,8 @@
               ]
             },
             {
-              "preKeys": 191,
-              "key": 194,
+              "preKeys": 192,
+              "key": 195,
               "activityIds": [
                 "com.tencent.mobileqq.activity.SplashActivity",
                 "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity"
@@ -88812,7 +88838,7 @@
               ]
             },
             {
-              "key": 195,
+              "key": 196,
               "fastQuery": true,
               "activityIds": [
                 "com.tencent.mobileqq.activity.SplashActivity",
@@ -88825,7 +88851,7 @@
               ]
             },
             {
-              "key": 196,
+              "key": 197,
               "fastQuery": true,
               "position": {
                 "left": "width * 0.9534",
@@ -88850,7 +88876,7 @@
           ],
           "rules": [
             {
-              "key": 197,
+              "key": 198,
               "name": "点击 [好友热播] 卡片右上角菜单按钮",
               "matches": "@Button[clickable=true] - [text=\"好友热播\"]",
               "snapshotUrls": [
@@ -88860,9 +88886,9 @@
             },
             {
               "preKeys": [
-                197
+                198
               ],
-              "key": 198,
+              "key": 199,
               "name": "点击[减少好友热播]",
               "matches": "@[clickable=true] >2 [text=\"减少好友热播\"]",
               "snapshotUrls": [
@@ -88880,7 +88906,7 @@
           "fastQuery": true,
           "rules": [
             {
-              "key": 199,
+              "key": 200,
               "name": "点击登录",
               "activityIds": [
                 "com.tencent.biz.qrcode.activity.QRLoginAuthActivity",
@@ -88896,7 +88922,7 @@
               ]
             },
             {
-              "key": 200,
+              "key": 201,
               "name": "点击同意",
               "activityIds": "com.tencent.open.agent.PublicFragmentActivityForOpenSDK",
               "matches": "Button[text=\"同意\"][clickable=true][visibleToUser=true]",
@@ -88904,9 +88930,9 @@
             },
             {
               "preKeys": [
-                200
+                201
               ],
-              "key": 201,
+              "key": 202,
               "name": "点击确认",
               "activityIds": "com.tencent.open.agent.PublicFragmentActivityForOpenSDK",
               "matches": "Button[text=\"确认\"]",
@@ -88934,12 +88960,12 @@
           ],
           "rules": [
             {
-              "key": 202,
+              "key": 203,
               "matches": "RelativeLayout[childCount=5] > @LinearLayout[clickable=true][childCount=2][id!=null] > TextView[text=\"广告\"][id!=null]",
               "snapshotUrls": "https://i.gkd.li/i/12847819"
             },
             {
-              "preKeys": 202,
+              "preKeys": 203,
               "matches": "@LinearLayout[clickable=true] > TextView[text=\"关闭此条广告\"]",
               "snapshotUrls": "https://i.gkd.li/i/12847821"
             }
@@ -88956,7 +88982,7 @@
           ],
           "rules": [
             {
-              "key": 203,
+              "key": 204,
               "matches": "@ImageView[clickable=true] - [text=\"为你推荐\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/12929620",
@@ -88964,8 +88990,8 @@
               ]
             },
             {
-              "preKeys": 203,
-              "key": 204,
+              "preKeys": 204,
+              "key": 205,
               "matches": "@LinearLayout[id!=null][clickable=true] > LinearLayout > [text=\"减少此类推荐\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/12929619",
@@ -88984,7 +89010,7 @@
           "resetMatch": "app",
           "rules": [
             {
-              "key": 205,
+              "key": 206,
               "matches": "@[desc=\"关闭\"] - * > [text=\"QQ测试版\"]",
               "snapshotUrls": "https://i.gkd.li/i/13526551"
             }
@@ -88998,13 +89024,13 @@
           "activityIds": "com.tencent.mobileqq.activity.QPublicTransFragmentActivity",
           "rules": [
             {
-              "key": 206,
+              "key": 207,
               "name": "元梦之星广告弹窗",
               "matches": "ViewGroup[childCount=2] > ViewGroup[childCount=3][index=1] > ViewGroup[clickable=true][visibleToUser=true][index=1][childCount=0]",
               "snapshotUrls": "https://i.gkd.li/i/13797876"
             },
             {
-              "key": 207,
+              "key": 208,
               "name": "现金瓜分弹窗",
               "matches": "RelativeLayout >5 ViewGroup[childCount=6] > ViewGroup[index=2][clickable=true]",
               "exampleUrls": "https://m.gkd.li/57941037/a9fe74db-07b4-47e6-beed-80983f61d2e3",
@@ -89019,7 +89045,7 @@
           "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
           "rules": [
             {
-              "key": 208,
+              "key": 209,
               "excludeMatches": [
                 "[text*=\"正在语音通话\"]",
                 "[text*=\"正在一起听歌\"]"
@@ -116844,6 +116870,29 @@
             }
           ],
           "enable": false
+        }
+      ]
+    },
+    {
+      "id": "org.breezyweather",
+      "name": "Breezy Weather",
+      "groups": [
+        {
+          "key": 1,
+          "name": "功能类-打开app自动点击[体感温度]",
+          "desc": "打开app只点击一次",
+          "activityIds": ".ui.main.MainActivity",
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "matches": "@[text=\"体感温度\"][checked=false] <n [vid=\"hourly_block_button_group\"][childCount=3]",
+              "snapshotUrls": "https://i.gkd.li/i/36311179",
+              "excludeSnapshotUrls": "https://i.gkd.li/i/36311153",
+              "exampleUrls": "https://e.gkd.li/fe0571c3-b34a-4cce-a189-a3b6b0f5cd53"
+            }
+          ]
         }
       ]
     },

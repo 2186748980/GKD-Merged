@@ -1,16 +1,17 @@
 {
   "ok": true,
-  "time": 1797545475,
-  "version": 2026121704,
-  "contentHash": "181dce682214ac30efd28e4d8e5dff70f860a6b3b2969bb694dd82d1fcc963c8",
+  "time": 1797571861,
+  "version": 2026121801,
+  "contentHash": "d52337a34a2f34b49bef6728af3220b18692529b444a19ad9b6cb46413850265",
   "sources": [
     {
       "id": "linarm",
       "name": "Lin-arm",
-      "download": "not-modified",
-      "bytes": 1431101,
+      "download": "ok",
+      "bytes": 1432552,
+      "attempt": 1,
       "parse": "ok",
-      "sourceVersion": 666
+      "sourceVersion": 667
     },
     {
       "id": "ganlinte",
@@ -55,23 +56,23 @@
       "parse": "ok"
     }
   ],
-  "apps": 1097,
+  "apps": 1098,
   "globalGroups": 3,
-  "appRuleGroups": 4464,
-  "gkdDisplayedRuleCount": 4464,
+  "appRuleGroups": 4466,
+  "gkdDisplayedRuleCount": 4466,
   "globalRuleObjects": 16,
-  "appRuleObjects": 7794,
-  "ruleObjects": 7810,
+  "appRuleObjects": 7798,
+  "ruleObjects": 7814,
   "lite": {
-    "apps": 549,
-    "appRuleGroups": 1112,
+    "apps": 550,
+    "appRuleGroups": 1114,
     "globalGroups": 3,
-    "ruleObjects": 1938,
-    "contentHash": "3476d1997240375c46036fa02e83a676131a1f837eeb1b028239a8bac9b2df6a"
+    "ruleObjects": 1942,
+    "contentHash": "030a76d0f5ed1d3acb3fcbf659f75e16a3cef2ab2726e7285c0d7d4a9af8086b"
   },
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 65,
-  "duplicateReviewDisabledGroupItems": 944,
+  "duplicateReviewDisabledGroupItems": 942,
   "duplicateReviewCategories": {
     "dependency_difference": 58,
     "upstream_invalid_reference": 7
@@ -90,7 +91,7 @@
     "customGlobalGroups": 0
   },
   "referenceRepairs": {
-    "duplicateKeyReassigned": 2310,
+    "duplicateKeyReassigned": 2311,
     "ambiguousCrossGroupReferenceResolvedToFirst": 19,
     "keptDanglingReference": 7
   },
@@ -111,7 +112,7 @@
     "disabledGroupsRetained": 3352,
     "disabledGroupsFullyCoveredRetirementCandidates": 7,
     "disabledGroupsAutoRetired": 0,
-    "reviewDisabledGroupItems": 944
+    "reviewDisabledGroupItems": 942
   },
   "validation": {
     "ok": true,

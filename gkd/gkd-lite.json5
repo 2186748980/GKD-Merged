@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged Lite",
-  "version": 2026121704,
+  "version": 2026121801,
   "author": "吹落日晚风",
   "description": "GKD-Merged 精简版：仅默认启用的规则组，已去掉快照/示例链接；需要手动开启关闭组请用完整版。",
   "checkUpdateUrl": "./gkd-lite.version.json5",
@@ -12546,6 +12546,18 @@
           "order": -10
         },
         {
+          "key": 3,
+          "name": "全屏广告-卡券兑换成功弹窗",
+          "desc": "x掉",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.cmccit.webview.ac.CommonHtml5Activity",
+              "matches": "@Image[clickable=true][width<90] - [text=\"兑换成功\"] < View < View < [id=\"sueecss_dlalog\"] <n [id=\"app\"] < View < * < * < [vid=\"patmentwebview\"]"
+            }
+          ]
+        },
+        {
           "key": 15,
           "name": "权限提示-定位权限",
           "actionMaximum": 1,
@@ -18807,7 +18819,7 @@
         {
           "key": 1,
           "name": "功能类-[上滑]继续看短剧",
-          "desc": "出现 广告/直播间 时上滑跳过, ①读秒结束后[上滑] ②未显示[选集]时,每5秒[上滑]1次",
+          "desc": "出现 广告/直播间 时上滑跳过, ①读秒结束后[上滑] ②未显示[选集/合集]时,每5秒[上滑]1次",
           "fastQuery": true,
           "activityIds": [
             "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
@@ -18853,7 +18865,7 @@
                 "[text*=\"剧备字\" || text=\"全屏观看\"][height>0]",
                 "TextView[text$=\"%\"][text.length<5][height>-50 && height<1]"
               ],
-              "matches": "[text=\"选集\"][visibleToUser=false]",
+              "matches": "[text=\"选集\" || text^=\"合集\"][visibleToUser=false]",
               "excludeSnapshotUrls": [
                 "https://i.gkd.li/i/32430107",
                 "https://i.gkd.li/i/34210794",
@@ -22914,11 +22926,11 @@
           "key": 1,
           "name": "局部广告",
           "desc": "点击关闭",
+          "fastQuery": true,
           "rules": [
             {
               "key": 0,
               "name": "好友动态详情页广告",
-              "fastQuery": true,
               "activityIds": [
                 "com.qzone.reborn.base.QZoneTransparentShellActivity",
                 "com.qzone.reborn.base.QZoneShellActivity"
@@ -22929,24 +22941,31 @@
               "key": 1,
               "name": "推荐你试试这些玩法",
               "activityIds": "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity",
-              "fastQuery": true,
               "matches": "@[desc=\"关闭\"] - [text=\"推荐你试试这些玩法\"]"
             },
             {
               "key": 2,
-              "fastQuery": true,
               "activityIds": ".activity.SplashActivity",
               "matches": "@ImageView[desc=\"关闭\"][clickable=true][childCount=0] -2 [text$=\"试用超级会员\"][visibleToUser=true]"
             },
             {
               "key": 3,
-              "fastQuery": true,
               "activityIds": ".activity.SplashActivity",
               "matches": "@ImageView[clickable=true][width<100 && height<100][desc=\"关闭\" || desc=null][index!=0] <<n FrameLayout <(2,3) * <2 [childCount=4] <2 [vid=\"root\"]",
               "excludeSnapshotUrls": "https://i.gkd.li/i/29032927"
             },
             {
               "key": 4,
+              "activityIds": ".activity.SplashActivity",
+              "matches": "@[clickable=true] > ImageView[width<62] - [text=\"推广\"]"
+            },
+            {
+              "key": 5,
+              "activityIds": ".activity.QPublicFragmentActivity",
+              "matches": "ImageView[clickable=true][width<87 && height<87] - [text^=\"立即\" || text^=\"马上\" || text*=\"查看\"][text.length<6]"
+            },
+            {
+              "key": 6,
               "actionDelay": 500,
               "activityIds": ".activity.QPublicFragmentActivity",
               "matches": "ImageView[width<62] < [visibleToUser=true][desc=\"关闭广告\"]"
@@ -23178,7 +23197,7 @@
           "desc": "点击动态右上角三个点-不看此条动态-确定",
           "rules": [
             {
-              "key": 123,
+              "key": 124,
               "name": "①点击右边三个点",
               "fastQuery": true,
               "activityIds": [
@@ -23188,8 +23207,8 @@
               "matches": "@ImageView[clickable=true][width<160 && height<160] - * >2 [desc=\"官方Qzone\"] <<(-n+8) ViewGroup +n * >(2,3) [text^=\"说点什么吧\"]"
             },
             {
-              "key": 124,
-              "preKeys": 123,
+              "key": 125,
+              "preKeys": 124,
               "name": "②不看or隐藏此条动态",
               "fastQuery": true,
               "activityIds": [
@@ -23199,15 +23218,15 @@
               "matches": "@[clickable=true] >(1,2) [text^=\"不看\" || text^=\"隐藏\"][text$=\"动态\"]"
             },
             {
-              "key": 125,
+              "key": 126,
               "name": "③确定",
               "activityIds": ".activity.QPublicTransFragmentActivity",
               "matches": "[desc=\"确认不看此条动态吗？\"] +n [desc=\"确定\"]"
             },
             {
-              "key": 126,
+              "key": 127,
               "preKeys": [
-                124
+                125
               ],
               "name": "④确定",
               "fastQuery": true,
@@ -23224,31 +23243,31 @@
           "activityIds": "com.qzone.reborn.feedpro.activity.QzoneFriendFeedProActivity",
           "rules": [
             {
-              "key": 127,
+              "key": 128,
               "name": "①点击右侧折叠",
               "matches": "@[clickable=true][index=parent.childCount.minus(1)] -2 [text=\"空友爱看\"]"
-            },
-            {
-              "key": 128,
-              "preKeys": [
-                127
-              ],
-              "name": "②不感兴趣/关闭推荐",
-              "matches": "@[clickable=true] >2 [text=\"不感兴趣\" || text=\"关闭推荐\"]"
             },
             {
               "key": 129,
               "preKeys": [
                 128
               ],
-              "name": "③选择原因",
-              "activityIds": ".activity.QPublicTransFragmentActivity",
-              "matches": "[desc=\"没有我想看的类型 未选中\"]"
+              "name": "②不感兴趣/关闭推荐",
+              "matches": "@[clickable=true] >2 [text=\"不感兴趣\" || text=\"关闭推荐\"]"
             },
             {
               "key": 130,
               "preKeys": [
                 129
+              ],
+              "name": "③选择原因",
+              "activityIds": ".activity.QPublicTransFragmentActivity",
+              "matches": "[desc=\"没有我想看的类型 未选中\"]"
+            },
+            {
+              "key": 131,
+              "preKeys": [
+                130
               ],
               "name": "④提交",
               "activityIds": ".activity.QPublicTransFragmentActivity",
@@ -23276,7 +23295,7 @@
           "actionCd": 500,
           "rules": [
             {
-              "key": 131,
+              "key": 132,
               "name": "信息授权",
               "activityIds": [
                 "com.tencent.open.agent.PublicFragmentActivityForOpenSDK",
@@ -23286,7 +23305,7 @@
               "matches": "@Button[text=\"同意\" || text=\"确认\"][clickable=true] < LinearLayout -(4-n) * >(4-n) [text$=\"申请使用\"][visibleToUser=true]"
             },
             {
-              "key": 132,
+              "key": 133,
               "name": "登录",
               "activityIds": [
                 "com.tencent.biz.qrcode.activity.QRLoginAuthActivity",
@@ -23296,14 +23315,14 @@
               "matches": "TextView[text^=\"登录 \"][visibleToUser=true] +(6-n) LinearLayout > Button[text=\"登录\" || text=\"确认\"][clickable=true]"
             },
             {
-              "key": 133,
+              "key": 134,
               "name": "登录(无快查)",
               "activityIds": [
                 "com.tencent.biz.qrcode.activity.QRLoginAuthActivity",
                 ".activity.DevLockQuickVerifyActivity"
               ],
-              "actionMaximumKey": 132,
-              "actionCdKey": 132,
+              "actionMaximumKey": 133,
+              "actionCdKey": 133,
               "matches": "TextView[text^=\"登录 \"][visibleToUser=true] +(6-n) Button[text=\"登录\" || text=\"确认\"][clickable=true]"
             }
           ]
@@ -28736,6 +28755,27 @@
               "fastQuery": true,
               "activityIds": "org.chromium.chrome.browser.ChromeTabbedActivity",
               "matches": "@[text=\"打开\"] < FrameLayout - [visibleToUser=true] > [text$=\"文件已下载完毕\"]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org.breezyweather",
+      "name": "Breezy Weather",
+      "groups": [
+        {
+          "key": 1,
+          "name": "功能类-打开app自动点击[体感温度]",
+          "desc": "打开app只点击一次",
+          "activityIds": ".ui.main.MainActivity",
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "matches": "@[text=\"体感温度\"][checked=false] <n [vid=\"hourly_block_button_group\"][childCount=3]",
+              "excludeSnapshotUrls": "https://i.gkd.li/i/36311153"
             }
           ]
         }

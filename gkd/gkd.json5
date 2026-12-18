@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026121801,
+  "version": 2026121802,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -53169,6 +53169,22 @@
           "rules": [
             {
               "matches": "@TextView[text=''][visibleToUser=true] < View > View > [text^='前往领取']"
+            }
+          ]
+        },
+        {
+          "key": 14,
+          "name": "权限提示",
+          "enable": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "key": 31,
+              "matches": "[vid=\"b38\"][visibleToUser=true]",
+              "name": "精确 vid（可见）",
+              "fastQuery": true
             }
           ]
         }

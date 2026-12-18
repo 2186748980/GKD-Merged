@@ -1,15 +1,14 @@
 {
   "ok": true,
-  "time": 1797571861,
-  "version": 2026121801,
-  "contentHash": "d52337a34a2f34b49bef6728af3220b18692529b444a19ad9b6cb46413850265",
+  "time": 1797578489,
+  "version": 2026121802,
+  "contentHash": "01314fe01e813f0e9bc5b84139f054199b5cf2c14f87c2ccb40ffbfc77a5c0b6",
   "sources": [
     {
       "id": "linarm",
       "name": "Lin-arm",
-      "download": "ok",
+      "download": "not-modified",
       "bytes": 1432552,
-      "attempt": 1,
       "parse": "ok",
       "sourceVersion": 667
     },
@@ -58,17 +57,17 @@
   ],
   "apps": 1098,
   "globalGroups": 3,
-  "appRuleGroups": 4466,
-  "gkdDisplayedRuleCount": 4466,
+  "appRuleGroups": 4467,
+  "gkdDisplayedRuleCount": 4467,
   "globalRuleObjects": 16,
-  "appRuleObjects": 7798,
-  "ruleObjects": 7814,
+  "appRuleObjects": 7799,
+  "ruleObjects": 7815,
   "lite": {
     "apps": 550,
-    "appRuleGroups": 1114,
+    "appRuleGroups": 1115,
     "globalGroups": 3,
-    "ruleObjects": 1942,
-    "contentHash": "030a76d0f5ed1d3acb3fcbf659f75e16a3cef2ab2726e7285c0d7d4a9af8086b"
+    "ruleObjects": 1943,
+    "contentHash": "41ccc55294d62cabc10ebd2bc62adf74734bbbb4a650eba8dd282319ce897a0d"
   },
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 65,
@@ -87,11 +86,11 @@
   },
   "custom": {
     "customApps": 2,
-    "customAppGroups": 4,
+    "customAppGroups": 5,
     "customGlobalGroups": 0
   },
   "referenceRepairs": {
-    "duplicateKeyReassigned": 2311,
+    "duplicateKeyReassigned": 2312,
     "ambiguousCrossGroupReferenceResolvedToFirst": 19,
     "keptDanglingReference": 7
   },

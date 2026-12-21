@@ -1045,16 +1045,126 @@ def remap_rules(dst_rules, src_rules, *, app_id=None, group_name=None):
     return dst_rules, mapping
 
 
-def merge_groups(dst_groups, src_groups, app_id=None):
+# Category prefixes upstream subscriptions bake into group names
+# ("功能类-自动点击未读消息", "未分类-信息流广告", ...). The same function
+# arrives under different categories from different sources, so exact-name
+# matching left hundreds of duplicate groups. Normalized matching strips
+# the category prefix (and spaces/hyphens) but KEEPS parenthetical variant
+# notes -- "自动点击未读消息（头像右上角为数字）" vs "（头像右上角为红点）"
+# are real variants with different selectors and must never merge.
+# A bare category name ("更新提示" with nothing after it) keeps the
+# category itself as its base, so bare groups only match their own kind.
+GROUP_CATEGORY_PREFIXES = (
+    '开屏广告', '青少年模式', '更新提示', '评价提示', '通知提示',
+    '权限提示', '局部广告', '全屏广告', '分段广告', '功能类',
+    '综合广告', '未分类', '其他',
+)
+# Only 开屏广告 is enabled by default at category level; every other
+# category defaults to disabled. A group's effective enable is its own
+# `enable` when present, otherwise its category default.
+CATEGORY_DEFAULT_ENABLE = {'开屏广告': True}
+# Group fields that never block a normalized merge: identity (name/key),
+# the rules themselves, and display-only evidence/description.
+GROUP_MERGE_IGNORE_FIELDS = {'name', 'key', 'rules'} | GROUP_DISPLAY_FIELDS
+# Group-level reference fields remap_rules' alias map cannot rewrite
+# (scopeKeys points at other groups, actionCdKey at a rule). Filling them
+# verbatim from another source could point at the wrong target, so a
+# normalized merge is refused unless both sides already agree on them.
+GROUP_UNREMAPPABLE_REF_FIELDS = ('scopeKeys', 'actionCdKey')
+
+
+def parse_group_name(name):
+    """(category, normalized_base) for a group name; category None when the
+    name carries no known category prefix."""
+    if not isinstance(name, str):
+        return None, None
+    for cat in GROUP_CATEGORY_PREFIXES:
+        if name == cat:
+            return cat, cat
+        if name.startswith(cat + '-') or name.startswith(cat + ' '):
+            base = name[len(cat) + 1:]
+            return cat, ''.join(ch for ch in base if ch not in ' -')
+    return None, ''.join(ch for ch in name if ch not in ' -')
+
+
+def _effective_enable(group, category):
+    if 'enable' in group:
+        return group['enable']
+    return CATEGORY_DEFAULT_ENABLE.get(category, False)
+
+
+def normalized_group_merge_compatible(dst_group, src_group, app_id=None):
+    """Guards for merging two groups whose names match only after
+    normalization. Any failure keeps both groups (a retained duplicate is
+    harmless; a wrong merge silently changes trigger behavior):
+      - 开屏广告 (the only default-enabled category) never merges with a
+        different category;
+      - effective enable must agree;
+      - every group-level behavior field present on BOTH sides must agree
+        (activityIds compared with notation normalization); fields present
+        on one side only are filled in by the caller;
+      - unremappable reference fields must already agree."""
+    dst_cat, _ = parse_group_name(dst_group.get('name'))
+    src_cat, _ = parse_group_name(src_group.get('name'))
+    if (dst_cat == '开屏广告') != (src_cat == '开屏广告'):
+        return False
+    if _effective_enable(dst_group, dst_cat) != _effective_enable(src_group, src_cat):
+        return False
+    for field in GROUP_UNREMAPPABLE_REF_FIELDS:
+        if dst_group.get(field) != src_group.get(field):
+            return False
+    for field in set(dst_group) | set(src_group):
+        if field in GROUP_MERGE_IGNORE_FIELDS or field == 'enable':
+            continue
+        if field not in dst_group or field not in src_group:
+            continue
+        dst_val, src_val = dst_group[field], src_group[field]
+        if field in ('activityIds', 'excludeActivityIds'):
+            if canonical_activity_ids(dst_val, app_id) != canonical_activity_ids(src_val, app_id):
+                return False
+        elif dst_val != src_val:
+            return False
+    return True
+
+
+def merge_groups(dst_groups, src_groups, app_id=None, exact_only=False):
+    """Merge src groups into dst (higher-priority source already in dst).
+
+    Exact-name matches merge unconditionally (long-standing behavior).
+    Otherwise, unless exact_only, a src group merges into the first dst
+    group with the same normalized name that passes
+    normalized_group_merge_compatible -- the kept group retains its
+    original name and key, so users' per-group enable state for it is
+    untouched; the removed group's rules are unioned in with rule-level
+    fingerprint dedup. exact_only is used for the custom layer: custom
+    groups merge only on exact name and are never folded into an upstream
+    group by normalization."""
     by_name = {g.get('name'): g for g in dst_groups if isinstance(g, dict) and g.get('name') is not None}
+    by_normalized = defaultdict(list)
+    for g in dst_groups:
+        if isinstance(g, dict):
+            _, base = parse_group_name(g.get('name'))
+            if base:
+                by_normalized[base].append(g)
     used_keys = {g.get('key') for g in dst_groups if isinstance(g, dict) and isinstance(g.get('key'), int)}
     next_key = max(used_keys, default=-1) + 1
     for sg in normalize_list(src_groups):
         if not isinstance(sg, dict):
             continue
         name = sg.get('name')
-        if name in by_name:
-            dg = by_name[name]
+        dg = by_name.get(name) if name is not None else None
+        normalized_merge = False
+        if dg is None and not exact_only:
+            _, base = parse_group_name(name)
+            candidates = by_normalized.get(base, []) if base else []
+            for cand in candidates:
+                if normalized_group_merge_compatible(cand, sg, app_id):
+                    dg = cand
+                    normalized_merge = True
+                    break
+            if candidates and dg is None:
+                STATS['normalizedGroupMergeBlocked'] += 1
+        if dg is not None:
             ensure_rules_list(dg)
             _, alias = remap_rules(dg['rules'], normalize_list(sg.get('rules')),
                                    app_id=app_id, group_name=name)
@@ -1064,6 +1174,8 @@ def merge_groups(dst_groups, src_groups, app_id=None):
                         dg[k] = alias.get(v, v)
                     else:
                         dg[k] = v
+            if normalized_merge:
+                STATS['normalizedGroupMerges'] += 1
             continue
         ng = dict(sg)
         if isinstance(ng.get('key'), int):
@@ -1078,6 +1190,9 @@ def merge_groups(dst_groups, src_groups, app_id=None):
         dst_groups.append(ng)
         if name is not None:
             by_name[name] = ng
+            _, base = parse_group_name(name)
+            if base:
+                by_normalized[base].append(ng)
 
 
 def merge_global_groups(dst, src):
@@ -1340,8 +1455,10 @@ for _, d in loaded:
 # Custom rules (custom/apps/, custom/global/): merged AFTER upstream,
 # so a same-name group merges with the upstream group instead of
 # replacing it, and a new group name is added as-is. Custom rules are
-# never overwritten by an upstream refresh. Key repair / dedup below
-# run over the combined set, so custom keys get renumbered safely.
+# never overwritten by an upstream refresh, and normalized-name merging
+# never folds a custom group into an upstream one (exact_only). Key
+# repair / dedup below run over the combined set, so custom keys get
+# renumbered safely.
 custom_apps, custom_global_groups, custom_counts = load_custom_sources()
 for a in custom_apps:
     if not isinstance(a, dict) or not a.get('id'):
@@ -1355,7 +1472,7 @@ for a in custom_apps:
         apps_by_id[aid] = na
         apps.append(na)
     else:
-        merge_groups(apps_by_id[aid].setdefault('groups', []), a.get('groups'), app_id=aid)
+        merge_groups(apps_by_id[aid].setdefault('groups', []), a.get('groups'), app_id=aid, exact_only=True)
 if custom_global_groups:
     merge_global_groups(result['globalGroups'], custom_global_groups)
 
@@ -1471,6 +1588,8 @@ optimization = {
     'disabledGroupsFullyCoveredRetirementCandidates': len(DUPLICATE_REPORT['disabledGroupAudit']),
     'disabledGroupsAutoRetired': 0,
     'reviewDisabledGroupItems': len(DUPLICATE_REPORT['reviewDisabled']),
+    'normalizedGroupMerges': STATS['normalizedGroupMerges'],
+    'normalizedGroupMergeBlocked': STATS['normalizedGroupMergeBlocked'],
 }
 
 merge_status = {

@@ -2,6 +2,10 @@
 
 本文件记录 GKD-Merged 的重要变化。
 
+## 2026-12-21
+
+- 删除精简版订阅 `gkd/gkd-lite.json5` 及 `gkd-lite.version.json5`，只保留完整版 `gkd/gkd.json5`。原精简版链接失效，请改用完整版链接。
+
 ## 2026-12-08
 
 ### 🚀 精简版订阅

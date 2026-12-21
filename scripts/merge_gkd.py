@@ -1195,6 +1195,138 @@ def merge_groups(dst_groups, src_groups, app_id=None, exact_only=False):
                 by_normalized[base].append(ng)
 
 
+def _scope_referenced_group_keys(groups):
+    """Group keys some other group/rule points at via scopeKeys. A group
+    whose key is referenced is never merged away or removed by the dedupe
+    passes below (pre-repair keys can repeat across sources, so this is
+    deliberately conservative)."""
+    refs = set()
+    for g in groups:
+        if not isinstance(g, dict):
+            continue
+        for src in [g] + [r for r in normalize_list(g.get('rules')) if isinstance(r, dict)]:
+            for k in normalize_list(src.get('scopeKeys')):
+                if isinstance(k, int):
+                    refs.add(k)
+    return refs
+
+
+def dedupe_normalized_groups_in_place(groups, app_id=None):
+    """Merge normalized-name duplicates that already coexist in one app's
+    group list. merge_groups only folds a LATER source into the list, so
+    duplicates inside the highest-priority source (copied verbatim) or
+    created by field fill-in survived the first normalized pass. Same
+    compatibility guards as normalized_group_merge_compatible; the first
+    group keeps its name and key, rules are unioned with fingerprint
+    dedup. Runs before the custom layer is merged, so custom groups are
+    never folded away."""
+    referenced = _scope_referenced_group_keys(groups)
+    kept = []
+    by_base = defaultdict(list)
+    for g in groups:
+        if not isinstance(g, dict):
+            continue
+        _, base = parse_group_name(g.get('name'))
+        target = None
+        if base and g.get('key') not in referenced:
+            for cand in by_base.get(base, []):
+                # Stricter than the cross-source guard: activity scope
+                # present on only one side would narrow the other side's
+                # rules when filled in, so those pairs stay separate.
+                if any((f in cand) != (f in g)
+                       for f in ('activityIds', 'excludeActivityIds')):
+                    continue
+                if normalized_group_merge_compatible(cand, g, app_id):
+                    target = cand
+                    break
+        if target is None:
+            kept.append(g)
+            if base:
+                by_base[base].append(g)
+            continue
+        ensure_rules_list(target)
+        _, alias = remap_rules(target['rules'], normalize_list(g.get('rules')),
+                               app_id=app_id, group_name=g.get('name'))
+        for k, v in g.items():
+            if k not in target and k != 'rules':
+                if k in GROUP_REF_FIELDS and isinstance(v, int):
+                    target[k] = alias.get(v, v)
+                else:
+                    target[k] = v
+        STATS['normalizedGroupInternalMerges'] += 1
+    return kept
+
+
+def _strict_group_behavior(group, app_id):
+    x = group_dict_behavior(group, app_id)
+    category, _ = parse_group_name(group.get('name'))
+    x['enable'] = _effective_enable(group, category)
+    if 'excludeActivityIds' in x:
+        x['excludeActivityIds'] = canonical_activity_ids(x['excludeActivityIds'], app_id)
+    return json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+
+
+def _rule_behavior_fingerprint(rule, app_id):
+    x = {k: v for k, v in rule.items()
+         if k not in {'key', 'preKeys', 'name', 'snapshotUrls', 'exampleUrls'}}
+    if 'activityIds' in x:
+        x['activityIds'] = canonical_activity_ids(x['activityIds'], app_id)
+    return json.dumps(x, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+
+
+def dedupe_identical_groups(groups, app_id=None):
+    """Drop a group that is a strict duplicate of an earlier group in the
+    same app under a different name: identical rule behavior set AND
+    identical group-level behavior (effective enable included). Groups
+    with preKeys, non-dict rules, no rules, or a scopeKeys-referenced key
+    are always kept. The first group keeps its name and key."""
+    referenced = _scope_referenced_group_keys(groups)
+    seen = {}
+    kept = []
+    for g in groups:
+        if not isinstance(g, dict):
+            continue
+        rules = normalize_list(g.get('rules'))
+        signature = None
+        if rules and all(isinstance(r, dict) for r in rules) \
+                and not any(has_prekeys(r) for r in rules):
+            signature = (
+                frozenset(_rule_behavior_fingerprint(r, app_id) for r in rules),
+                _strict_group_behavior(g, app_id),
+            )
+        if signature is not None and signature in seen \
+                and g.get('key') not in referenced:
+            STATS['identicalGroupRemovals'] += 1
+            continue
+        if signature is not None:
+            seen.setdefault(signature, g)
+        kept.append(g)
+    return kept
+
+
+def remove_empty_groups(apps):
+    """Drop groups with no rules (a toggle that can never trigger) and
+    apps left with no groups. Runs after cross-group rule dedupe, which
+    is where many groups become empty. A scopeKeys-referenced empty
+    group is kept so no reference dangles."""
+    kept_apps = []
+    for a in apps:
+        referenced = _scope_referenced_group_keys(a.get('groups') or [])
+        groups = []
+        for g in a.get('groups') or []:
+            if isinstance(g, dict) and not ensure_rules_list(g) \
+                    and g.get('key') not in referenced:
+                STATS['emptyGroupRemovals'] += 1
+                continue
+            groups.append(g)
+        a['groups'] = groups
+        if groups:
+            kept_apps.append(a)
+        else:
+            STATS['emptyAppRemovals'] += 1
+    return kept_apps
+
+
 def merge_global_groups(dst, src):
     by_name = {g.get('name'): g for g in dst if isinstance(g, dict) and g.get('name') is not None}
     used_keys = {g.get('key') for g in dst if isinstance(g, dict) and isinstance(g.get('key'), int)}
@@ -1452,6 +1584,13 @@ for _, d in loaded:
         else:
             merge_groups(apps_by_id[aid].setdefault('groups', []), a.get('groups'), app_id=aid)
 
+# In-place dedupe of the merged upstream set: source-internal normalized
+# duplicates and strict identical groups under different names. Before
+# the custom layer, so custom groups are never folded or dropped here.
+for a in apps:
+    a['groups'] = dedupe_normalized_groups_in_place(a.get('groups') or [], a.get('id'))
+    a['groups'] = dedupe_identical_groups(a['groups'], a.get('id'))
+
 # Custom rules (custom/apps/, custom/global/): merged AFTER upstream,
 # so a same-name group merges with the upstream group instead of
 # replacing it, and a new group name is added as-is. Custom rules are
@@ -1514,6 +1653,10 @@ for e in repair_events:
 # Phase 2: behavior-safe duplicate removal (see dedupe docstring for gates).
 for app in apps:
     dedupe_cross_group_rules(app)
+
+# Empty groups (no rules left after merging/dedupe) can never trigger;
+# drop them and any app left group-less.
+apps = remove_empty_groups(apps)
 
 # Disabled groups: audit only, never removed automatically.
 for app in apps:
@@ -1590,6 +1733,10 @@ optimization = {
     'reviewDisabledGroupItems': len(DUPLICATE_REPORT['reviewDisabled']),
     'normalizedGroupMerges': STATS['normalizedGroupMerges'],
     'normalizedGroupMergeBlocked': STATS['normalizedGroupMergeBlocked'],
+    'normalizedGroupInternalMerges': STATS['normalizedGroupInternalMerges'],
+    'identicalGroupRemovals': STATS['identicalGroupRemovals'],
+    'emptyGroupRemovals': STATS['emptyGroupRemovals'],
+    'emptyAppRemovals': STATS['emptyAppRemovals'],
 }
 
 merge_status = {

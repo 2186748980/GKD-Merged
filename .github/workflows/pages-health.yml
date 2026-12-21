@@ -42,8 +42,6 @@ jobs:
           WAITS = [int(x) for x in os.environ.get("PAGES_HEALTH_WAITS", "60,120,240,480").split(",") if x.strip()]
 
           TARGETS = [
-              ("lite-version", "gkd/gkd-lite.version.json5", "version"),
-              ("lite-subscription", "gkd/gkd-lite.json5", "subscription"),
               ("full-version", "gkd/gkd.version.json5", "version"),
               ("full-subscription", "gkd/gkd.json5", "subscription"),
           ]
@@ -104,11 +102,8 @@ jobs:
 
 
           def main():
-              lite_version = repo_version("gkd/gkd-lite.version.json5")
               full_version = repo_version("gkd/gkd.version.json5")
               expected = {
-                  "lite-version": lite_version,
-                  "lite-subscription": lite_version,
                   "full-version": full_version,
                   "full-subscription": full_version,
               }

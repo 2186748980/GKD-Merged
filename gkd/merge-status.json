@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "time": 1797836348,
+  "time": 1797837645,
   "version": 2026122101,
   "contentHash": "e4836003e47c9882a0631c601a2276fad57716afc61d4884254a1fa5678482bd",
   "sources": [
@@ -62,13 +62,6 @@
   "globalRuleObjects": 16,
   "appRuleObjects": 7810,
   "ruleObjects": 7826,
-  "lite": {
-    "apps": 550,
-    "appRuleGroups": 1117,
-    "globalGroups": 3,
-    "ruleObjects": 1949,
-    "contentHash": "110abe7f33eb9b633d65c088574204f3e520dd29e1c05b3823750ffc1d337635"
-  },
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 65,
   "duplicateReviewDisabledGroupItems": 942,

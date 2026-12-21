@@ -1,14 +1,8 @@
 #!/usr/bin/env python3
 """Merge adblock filter lists, dedupe, write adblock/merged.txt"""
-import urllib.request, datetime, pathlib, sys
-SOURCES = [
- ("EasyList", "https://easylist-downloads.adblockplus.org/easylist.txt"),
- ("EasyList China", "https://easylist-downloads.adblockplus.org/easylistchina.txt"),
- ("EasyPrivacy", "https://easylist-downloads.adblockplus.org/easyprivacy.txt"),
- ("Adblock Warning Removal List", "https://easylist-downloads.adblockplus.org/antiadblockfilters.txt"),
- ("CJX's Annoyance List", "https://raw.githubusercontent.com/cjx82630/cjxlist/master/cjx-annoyance.txt"),
- ("混合规则精简版", "https://raw.githubusercontent.com/lingeringsound/adblock_auto/main/Rules/adblock_auto_lite.txt"),
-]
+import urllib.request, datetime, pathlib, sys, json
+_cfg = pathlib.Path(__file__).resolve().parent.parent / "adblock" / "sources.json"
+SOURCES = [(x["name"], x["url"]) for x in json.loads(_cfg.read_text(encoding="utf-8"))]
 seen, out, stats = set(), [], []
 for name, url in SOURCES:
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -28,7 +22,7 @@ header = ["[Adblock Plus 2.0]", "! Title: 晚风合并规则",
  "! Homepage: https://github.com/2186748980/GKD-Merged",
  "! Merged from: " + ", ".join(n for n,_,_ in stats),
  f"! Total Count: {len(out)}", ""]
-p = pathlib.Path(__file__).resolve().parent.parent / "adblock" / "merged.txt"
+p = pathlib.Path(__file__).resolve().parent.parent / "cache" / "sources" / "adblock-merged.txt"
 p.parent.mkdir(parents=True, exist_ok=True)
 p.write_text("\n".join(header + out) + "\n", encoding="utf-8")
 print("total", len(out), "bytes", p.stat().st_size)

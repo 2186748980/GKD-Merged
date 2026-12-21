@@ -1,16 +1,17 @@
 {
   "ok": true,
-  "time": 1797802936,
-  "version": 2026121802,
-  "contentHash": "01314fe01e813f0e9bc5b84139f054199b5cf2c14f87c2ccb40ffbfc77a5c0b6",
+  "time": 1797832155,
+  "version": 2026122101,
+  "contentHash": "e4836003e47c9882a0631c601a2276fad57716afc61d4884254a1fa5678482bd",
   "sources": [
     {
       "id": "linarm",
       "name": "Lin-arm",
-      "download": "not-modified",
-      "bytes": 1432552,
+      "download": "ok",
+      "bytes": 1435652,
+      "attempt": 1,
       "parse": "ok",
-      "sourceVersion": 667
+      "sourceVersion": 668
     },
     {
       "id": "ganlinte",
@@ -57,17 +58,17 @@
   ],
   "apps": 1098,
   "globalGroups": 3,
-  "appRuleGroups": 4467,
-  "gkdDisplayedRuleCount": 4467,
+  "appRuleGroups": 4469,
+  "gkdDisplayedRuleCount": 4469,
   "globalRuleObjects": 16,
-  "appRuleObjects": 7799,
-  "ruleObjects": 7815,
+  "appRuleObjects": 7810,
+  "ruleObjects": 7826,
   "lite": {
     "apps": 550,
-    "appRuleGroups": 1115,
+    "appRuleGroups": 1117,
     "globalGroups": 3,
-    "ruleObjects": 1943,
-    "contentHash": "41ccc55294d62cabc10ebd2bc62adf74734bbbb4a650eba8dd282319ce897a0d"
+    "ruleObjects": 1949,
+    "contentHash": "110abe7f33eb9b633d65c088574204f3e520dd29e1c05b3823750ffc1d337635"
   },
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 65,
@@ -90,21 +91,21 @@
     "customGlobalGroups": 0
   },
   "referenceRepairs": {
-    "duplicateKeyReassigned": 2312,
+    "duplicateKeyReassigned": 2318,
     "ambiguousCrossGroupReferenceResolvedToFirst": 19,
     "keptDanglingReference": 7
   },
   "optimization": {
-    "remapDuplicateSkipped": 2049,
-    "remapEvidenceMerged": 295,
-    "remapDisplayDedupe": 758,
+    "remapDuplicateSkipped": 2045,
+    "remapEvidenceMerged": 296,
+    "remapDisplayDedupe": 760,
     "remapPreKeysGuard": 40,
     "remapPreKeysUnverifiable": 0,
     "danglingReferencesPreserved": 3,
     "danglingReferencesResolvedAfterRenumbering": 4,
     "safeRemovedTotal": 0,
     "safeRemovedEnabledBy": {},
-    "snapshotExampleOnlyRemovals": 295,
+    "snapshotExampleOnlyRemovals": 296,
     "activityIdsNormalizationRemovals": 0,
     "groupDisplayContextDedupe": 0,
     "upstreamEvidenceUrlDedup": 18,

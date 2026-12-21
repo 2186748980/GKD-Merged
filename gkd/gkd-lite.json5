@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged Lite",
-  "version": 2026121802,
+  "version": 2026122101,
   "author": "吹落日晚风",
   "description": "GKD-Merged 精简版：仅默认启用的规则组，已去掉快照/示例链接；需要手动开启关闭组请用完整版。",
   "checkUpdateUrl": "./gkd-lite.version.json5",
@@ -7079,10 +7079,13 @@
           "rules": [
             {
               "fastQuery": true,
-              "activityIds": "org.chromium.chrome.browser.ChromeTabbedActivity",
+              "activityIds": [
+                "org.chromium.chrome.browser.ChromeTabbedActivity",
+                "org.chromium.chrome.browser.app.download.home.DownloadActivity"
+              ],
               "matches": [
                 "[text=\"文件可能有害\"][visibleToUser=true]",
-                "[text=\"仍然下载\"][visibleToUser=true]"
+                "[text=\"仍然下载\"][clickable=true]"
               ]
             }
           ]
@@ -7726,6 +7729,31 @@
                 4
               ],
               "matches": "[desc=\"跳过更新\"][visibleToUser=true] < @View[clickable=true] < [index=parent.childCount.minus(1)] <n [childCount>=5] <<5 [id=\"android:id/content\"]"
+            }
+          ]
+        },
+        {
+          "key": 8,
+          "name": "功能类-[仍要安装]可能有害的应用",
+          "desc": "(警告⚠️: 会跳过有害应用警告，请谨慎开启) ①展开[更多详情] ②点击[仍要安装]",
+          "activityIds": "com.google.android.finsky.protectdialogs.activity.PlayProtectDialogsActivity",
+          "rules": [
+            {
+              "key": 5,
+              "name": "①展开[更多详情]",
+              "matches": "@[clickable=true] > [visibleToUser=true][text=\"更多详情\"]"
+            },
+            {
+              "key": 6,
+              "preKeys": [
+                5
+              ],
+              "name": "②坐标点击[仍要安装]",
+              "position": {
+                "left": "width * 0.1",
+                "bottom": "height * 0.1462"
+              },
+              "matches": "[visibleToUser=true][text*=\"仍要安装\"]"
             }
           ]
         }
@@ -12256,12 +12284,15 @@
         {
           "key": 3,
           "name": "局部广告-首页卡片",
-          "desc": "邮件页顶部[试用Google Woekspace]",
+          "desc": "邮件页顶部卡片广告",
           "rules": [
             {
               "fastQuery": true,
-              "activityIds": "com.google.android.gm.ui.MailActivityGmail",
-              "matches": "Button - View[desc=\"\"] < @View[childCount=2][clickable=true][width=102 && height=102][visibleToUser=true] - TextView <n View[childCount>5 && childCount<10] <<3 ComposeView - LinearLayout <<2 [vid=\"thread_list_view\"]"
+              "activityIds": [
+                "com.google.android.gm.ui.MailActivityGmail",
+                "com.google.android.apps.gmail.libraries.mailactivity.MailActivityGmail"
+              ],
+              "matches": "Button - View[desc=\"\"] < @View[childCount=2][clickable=true][width<200 && height<200] <3 View < View < View < ComposeView <2 LinearLayout < [vid=\"thread_list_view\"]"
             }
           ]
         }
@@ -15650,7 +15681,7 @@
         {
           "key": 8,
           "name": "功能类-全自动看广告领VIP",
-          "desc": "⚠️二选一,广告一直看下去直到手动干预退出,适合需要领多天vip的用户,与单日规则互斥",
+          "desc": "⚠️二选一,广告一直看下去直到手动干预退出,适合需要领多天vip的用户,与单日规则互斥 (版本越新,越难适配,建议使用低于 v19.1.0 的版本)",
           "fastQuery": true,
           "activityIds": "com.ss.android.excitingvideo.ExcitingVideoActivity",
           "rules": [
@@ -15756,7 +15787,7 @@
               "actionMaximum": 13,
               "position": {
                 "left": "width * 0.50",
-                "top": "width * 0.85"
+                "top": "height * 0.7329"
               },
               "matches": "@[childCount=2] + ImageView[index=parent.childCount.minus(1)] <n [childCount=5] <<5 [id=\"android:id/content\"]"
             },
@@ -15772,7 +15803,7 @@
               "order": 1,
               "position": {
                 "left": "width * 0.50",
-                "top": "width * 1.00"
+                "top": "height * 1.1226"
               },
               "matches": "@[childCount=2] + ImageView[index=parent.childCount.minus(1)] <n [childCount=5] <<5 [id=\"android:id/content\"]"
             },
@@ -20377,12 +20408,12 @@
           ],
           "rules": [
             {
-              "key": 112,
+              "key": 113,
               "matches": "@[vid=\"ll_close\"] > [text=\"荐读\"][visibleToUser=true]"
             },
             {
               "preKeys": [
-                112
+                113
               ],
               "matches": "[text$=\"不感兴趣\"][visibleToUser=true]"
             }
@@ -20425,12 +20456,12 @@
           "activityIds": ".search.searchv3.SearchActivityV2",
           "rules": [
             {
-              "key": 113,
+              "key": 114,
               "name": "推荐关注",
               "matches": "[vid=\"btnFollow\"][clickable=true] - [childCount=2] - [vid=\"wbAvatar\"][visibleToUser=true] < [childCount=3] + [vid=\"close_layout\"][clickable=true]"
             },
             {
-              "key": 114,
+              "key": 115,
               "name": "铁粉关系",
               "matches": "[vid=\"ivTipIcon\"] + [vid=\"tvTipMsg\"][text*=\"铁粉关系\" && text$=\"查看详情\"][visibleToUser=true] + [vid=\"ivClose\"][clickable=true]"
             }
@@ -22978,10 +23009,19 @@
             {
               "key": 5,
               "activityIds": ".activity.QPublicFragmentActivity",
-              "matches": "ImageView[clickable=true][width<87 && height<87] - [text^=\"立即\" || text^=\"马上\" || text*=\"查看\"][text.length<6]"
+              "matches": "@ImageView[clickable=true][width<87 && height<87] - [text^=\"立即\" || text^=\"马上\" || text*=\"查看\"][text.length<6]"
             },
             {
               "key": 6,
+              "activityIds": "com.qzone.reborn.feedpro.activity.QzoneFriendFeedProActivity",
+              "position": {
+                "left": "width * 0.9",
+                "top": "height * 0.5"
+              },
+              "matches": "@[desc*=\"广告\"] <3 ViewGroup + [visibleToUser=true] > [text=\"今日\"] -n [text=\"总量\"]"
+            },
+            {
+              "key": 7,
               "actionDelay": 500,
               "activityIds": ".activity.QPublicFragmentActivity",
               "matches": "ImageView[width<62] < [visibleToUser=true][desc=\"关闭广告\"]"
@@ -24233,6 +24273,38 @@
               ],
               "name": "②点击[屏蔽]该用户",
               "matches": "@[text*=\"屏蔽\"] < [clickable=true] <n ScrollView >2 [visibleToUser=true][text*=\"广告\"]"
+            }
+          ]
+        },
+        {
+          "key": 16,
+          "name": "分段广告-主页信息流推广帖子",
+          "desc": "通过隐藏该账号发布的内容，再撤销隐藏来达到移除推广帖子的目的",
+          "actionCd": 3000,
+          "activityIds": "com.x.android.main.MainActivity",
+          "rules": [
+            {
+              "key": 33,
+              "name": "①点击帖子右上角操作",
+              "matches": "[getChild(0).text$=\"推广\"] <n [childCount>5] > [visibleToUser=true][desc=\"发帖选项\"]"
+            },
+            {
+              "key": 34,
+              "name": "②点击[隐藏]该用户",
+              "preKeys": [
+                33
+              ],
+              "matches": "@[clickable=true] > [visibleToUser=true][text^=\"隐藏 @\" || text^=\"隱藏 @\" || text^=\"Hide @\"]"
+            },
+            {
+              "key": 35,
+              "name": "③隐藏后-点击[撤销]隐藏",
+              "preKeys": [
+                34
+              ],
+              "actionCd": 500,
+              "actionDelay": 300,
+              "matches": "@View[visibleToUser=true] <3 [id=\"in_app_notification\"] > [desc*=\"撤销\" || desc*=\"撤銷\" || desc*=\"Undo\"]"
             }
           ]
         }

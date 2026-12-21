@@ -1281,61 +1281,6 @@ def next_version(content_hash):
     return version, new_meta
 
 
-def build_lite_subscription(full):
-    """Lite variant: only groups that are enabled by default, with
-    display-only evidence URLs stripped. 75% of groups in the full
-    build are enable:false (3352/4440 in the 2026-12-06 build), so the
-    full file is 4.4 MB pretty-printed while Lite is ~1.0 MB -- much
-    faster for GKD to download and parse on a phone. The full file
-    stays available for anyone who wants to manually enable a
-    disabled group; Lite is the recommended default."""
-    import copy
-    lite = copy.deepcopy(full)
-    lite['name'] = 'GKD-Merged Lite'
-    lite['description'] = 'GKD-Merged 精简版：仅默认启用的规则组，已去掉快照/示例链接；需要手动开启关闭组请用完整版。'
-    lite['checkUpdateUrl'] = './gkd-lite.version.json5'
-
-    def strip_group(g):
-        if not isinstance(g, dict):
-            return None
-        if g.get('enable') is False:
-            return None
-        ng = dict(g)
-        rules = []
-        for r in ensure_rules_list(ng):
-            if isinstance(r, dict):
-                nr = {k: v for k, v in r.items() if k not in RULE_EVIDENCE_FIELDS}
-                rules.append(nr)
-            else:
-                rules.append(r)
-        ng['rules'] = rules
-        return ng
-
-    lite_apps = []
-    for a in full.get('apps', []):
-        if not isinstance(a, dict):
-            continue
-        groups = [g for g in (strip_group(g) for g in a.get('groups') or []) if g is not None]
-        if not groups:
-            continue
-        na = dict(a)
-        na['groups'] = groups
-        lite_apps.append(na)
-    lite['apps'] = lite_apps
-    lite['globalGroups'] = [g for g in (strip_group(g) for g in full.get('globalGroups') or []) if g is not None]
-    return lite
-
-
-def lite_counts(lite):
-    apps = lite.get('apps', [])
-    groups = sum(len(a.get('groups', [])) for a in apps if isinstance(a, dict))
-    rules = sum(len(ensure_rules_list(g)) for a in apps if isinstance(a, dict)
-                for g in a.get('groups', []) if isinstance(g, dict))
-    rules += sum(len(ensure_rules_list(g)) for g in lite.get('globalGroups', []) if isinstance(g, dict))
-    return {'apps': len(apps), 'appRuleGroups': groups,
-            'globalGroups': len(lite.get('globalGroups', [])),
-            'ruleObjects': rules}
-
 
 # ---------------------------------------------------------------------------
 # Main
@@ -1528,11 +1473,6 @@ optimization = {
     'reviewDisabledGroupItems': len(DUPLICATE_REPORT['reviewDisabled']),
 }
 
-lite_result = build_lite_subscription(result)
-lite_result['version'] = version
-lite_info = lite_counts(lite_result)
-lite_info['contentHash'] = canonical_hash({k: v for k, v in lite_result.items() if k not in {'version', 'checkUpdateUrl'}})
-
 merge_status = {
     'ok': not validation_issues,
     'time': int(time.time()),
@@ -1546,7 +1486,6 @@ merge_status = {
     'globalRuleObjects': global_rule_objects,
     'appRuleObjects': app_rule_objects,
     'ruleObjects': rule_objects,
-    'lite': lite_info,
     'safeDuplicateRemovals': len(DUPLICATE_REPORT['safeRemoved']),
     'duplicateReviewItems': len(DUPLICATE_REPORT['review']),
     'duplicateReviewDisabledGroupItems': len(DUPLICATE_REPORT['reviewDisabled']),
@@ -1591,13 +1530,10 @@ if validation_issues:
 
 (OUT / 'gkd.json5').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 (OUT / 'gkd.version.json5').write_text(json.dumps({'version': version}) + '\n', encoding='utf-8')
-(OUT / 'gkd-lite.json5').write_text(json.dumps(lite_result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-(OUT / 'gkd-lite.version.json5').write_text(json.dumps({'version': version}) + '\n', encoding='utf-8')
 meta['sourceVersions'] = {s['id']: d.get('version') for s, d in loaded}
 (OUT / 'version-state.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f"Generated {OUT/'gkd.json5'}: version {version}, {len(apps)} apps, {app_rule_groups} app rule groups, "
-      f"{rule_objects} rule objects; lite={lite_info['apps']} apps, {lite_info['appRuleGroups']} groups, "
-      f"{lite_info['ruleObjects']} rules; safeRemoved={len(DUPLICATE_REPORT['safeRemoved'])}, "
+      f"{rule_objects} rule objects; safeRemoved={len(DUPLICATE_REPORT['safeRemoved'])}, "
       f"review={len(DUPLICATE_REPORT['review'])} (+{len(DUPLICATE_REPORT['reviewDisabled'])} disabled), "
       f"repairs={len(repair_events)}, validation ok")
 

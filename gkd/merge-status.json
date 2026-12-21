@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "time": 1797844589,
-  "version": 2026122101,
-  "contentHash": "e4836003e47c9882a0631c601a2276fad57716afc61d4884254a1fa5678482bd",
+  "time": 1797845301,
+  "version": 2026122102,
+  "contentHash": "5bb11c25d852cb59103a63c88c5909eff872b909cc4593e35dae76303358344b",
   "sources": [
     {
       "id": "linarm",
@@ -57,23 +57,22 @@
   ],
   "apps": 1098,
   "globalGroups": 3,
-  "appRuleGroups": 4469,
-  "gkdDisplayedRuleCount": 4469,
+  "appRuleGroups": 3735,
+  "gkdDisplayedRuleCount": 3735,
   "globalRuleObjects": 16,
-  "appRuleObjects": 7810,
-  "ruleObjects": 7826,
+  "appRuleObjects": 7243,
+  "ruleObjects": 7259,
   "safeDuplicateRemovals": 0,
-  "duplicateReviewItems": 65,
-  "duplicateReviewDisabledGroupItems": 942,
+  "duplicateReviewItems": 106,
+  "duplicateReviewDisabledGroupItems": 377,
   "duplicateReviewCategories": {
-    "dependency_difference": 58,
-    "upstream_invalid_reference": 7
+    "dependency_difference": 101,
+    "upstream_invalid_reference": 5
   },
   "duplicateReviewBreakdown": {
-    "duplicate rule retained because preKeys diverge from kept copy (same group merge)": 40,
-    "upstream dangling reference preserved verbatim; after duplicate-key normalization the value uniquely resolves to a rule in the referrer group -- gate semantics most likely restored as upstream intended": 2,
-    "upstream dangling reference preserved verbatim; after duplicate-key normalization the value uniquely resolves, but to a rule in ANOTHER group -- whether that matches the upstream gate is unverifiable; value retained as-is, manual review required": 2,
-    "upstream reference to a missing rule key preserved unchanged (dropping it would open the rule gate)": 3,
+    "duplicate rule retained because preKeys diverge from kept copy (same group merge)": 77,
+    "duplicate rule retained because preKeys gate could not be resolved uniquely (same group merge)": 6,
+    "upstream reference to a missing rule key preserved unchanged (dropping it would open the rule gate)": 5,
     "duplicate rule has key dependency references": 15,
     "duplicate rule requires review because preKeys are involved": 3
   },
@@ -83,28 +82,30 @@
     "customGlobalGroups": 0
   },
   "referenceRepairs": {
-    "duplicateKeyReassigned": 2318,
-    "ambiguousCrossGroupReferenceResolvedToFirst": 19,
-    "keptDanglingReference": 7
+    "duplicateKeyReassigned": 1931,
+    "keptDanglingReference": 5,
+    "ambiguousCrossGroupReferenceResolvedToFirst": 16
   },
   "optimization": {
-    "remapDuplicateSkipped": 2045,
-    "remapEvidenceMerged": 296,
-    "remapDisplayDedupe": 760,
-    "remapPreKeysGuard": 40,
-    "remapPreKeysUnverifiable": 0,
-    "danglingReferencesPreserved": 3,
-    "danglingReferencesResolvedAfterRenumbering": 4,
+    "remapDuplicateSkipped": 2612,
+    "remapEvidenceMerged": 749,
+    "remapDisplayDedupe": 1335,
+    "remapPreKeysGuard": 77,
+    "remapPreKeysUnverifiable": 6,
+    "danglingReferencesPreserved": 5,
+    "danglingReferencesResolvedAfterRenumbering": 0,
     "safeRemovedTotal": 0,
     "safeRemovedEnabledBy": {},
-    "snapshotExampleOnlyRemovals": 296,
+    "snapshotExampleOnlyRemovals": 749,
     "activityIdsNormalizationRemovals": 0,
     "groupDisplayContextDedupe": 0,
-    "upstreamEvidenceUrlDedup": 18,
-    "disabledGroupsRetained": 3352,
-    "disabledGroupsFullyCoveredRetirementCandidates": 7,
+    "upstreamEvidenceUrlDedup": 8,
+    "disabledGroupsRetained": 2622,
+    "disabledGroupsFullyCoveredRetirementCandidates": 6,
     "disabledGroupsAutoRetired": 0,
-    "reviewDisabledGroupItems": 942
+    "reviewDisabledGroupItems": 377,
+    "normalizedGroupMerges": 747,
+    "normalizedGroupMergeBlocked": 21
   },
   "validation": {
     "ok": true,

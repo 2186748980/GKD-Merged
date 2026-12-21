@@ -1,4 +1,5 @@
 import json
+import sys
 import hashlib
 import time
 import urllib.error
@@ -1599,3 +1600,13 @@ print(f"Generated {OUT/'gkd.json5'}: version {version}, {len(apps)} apps, {app_r
       f"{lite_info['ruleObjects']} rules; safeRemoved={len(DUPLICATE_REPORT['safeRemoved'])}, "
       f"review={len(DUPLICATE_REPORT['review'])} (+{len(DUPLICATE_REPORT['reviewDisabled'])} disabled), "
       f"repairs={len(repair_events)}, validation ok")
+
+# --- Adblock merged rules (full version only), generated alongside GKD build ---
+try:
+    import subprocess as _sp
+    _r = _sp.run([sys.executable if "sys" in dir() else "python3",
+                  str(Path(__file__).resolve().parent / "merge_adblock.py")],
+                 capture_output=True, text=True, timeout=600)
+    print("adblock merge:", _r.stdout.strip().splitlines()[-1] if _r.stdout.strip() else _r.stderr.strip()[-200:])
+except Exception as _e:
+    print("adblock merge failed (non-fatal):", _e)

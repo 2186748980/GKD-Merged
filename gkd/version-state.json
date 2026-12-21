@@ -1,8 +1,8 @@
 {
-  "version": 2026122102,
+  "version": 2026122103,
   "date": "20261221",
-  "sequence": 2,
-  "contentHash": "5bb11c25d852cb59103a63c88c5909eff872b909cc4593e35dae76303358344b",
+  "sequence": 3,
+  "contentHash": "a0bf95529d2b206b16a020b5e11c529625eb4977a6586a1441111263b9798e65",
   "sourceVersions": {
     "linarm": 668,
     "ganlinte": 72,

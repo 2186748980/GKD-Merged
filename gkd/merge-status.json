@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "time": 1797845301,
-  "version": 2026122102,
-  "contentHash": "5bb11c25d852cb59103a63c88c5909eff872b909cc4593e35dae76303358344b",
+  "time": 1797848781,
+  "version": 2026122103,
+  "contentHash": "a0bf95529d2b206b16a020b5e11c529625eb4977a6586a1441111263b9798e65",
   "sources": [
     {
       "id": "linarm",
@@ -55,16 +55,16 @@
       "parse": "ok"
     }
   ],
-  "apps": 1098,
+  "apps": 1056,
   "globalGroups": 3,
-  "appRuleGroups": 3735,
-  "gkdDisplayedRuleCount": 3735,
+  "appRuleGroups": 3194,
+  "gkdDisplayedRuleCount": 3194,
   "globalRuleObjects": 16,
-  "appRuleObjects": 7243,
-  "ruleObjects": 7259,
+  "appRuleObjects": 7195,
+  "ruleObjects": 7211,
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 106,
-  "duplicateReviewDisabledGroupItems": 377,
+  "duplicateReviewDisabledGroupItems": 333,
   "duplicateReviewCategories": {
     "dependency_difference": 101,
     "upstream_invalid_reference": 5
@@ -82,12 +82,12 @@
     "customGlobalGroups": 0
   },
   "referenceRepairs": {
-    "duplicateKeyReassigned": 1931,
+    "duplicateKeyReassigned": 1892,
     "keptDanglingReference": 5,
     "ambiguousCrossGroupReferenceResolvedToFirst": 16
   },
   "optimization": {
-    "remapDuplicateSkipped": 2612,
+    "remapDuplicateSkipped": 2614,
     "remapEvidenceMerged": 749,
     "remapDisplayDedupe": 1335,
     "remapPreKeysGuard": 77,
@@ -100,12 +100,16 @@
     "activityIdsNormalizationRemovals": 0,
     "groupDisplayContextDedupe": 0,
     "upstreamEvidenceUrlDedup": 8,
-    "disabledGroupsRetained": 2622,
-    "disabledGroupsFullyCoveredRetirementCandidates": 6,
+    "disabledGroupsRetained": 2099,
+    "disabledGroupsFullyCoveredRetirementCandidates": 3,
     "disabledGroupsAutoRetired": 0,
-    "reviewDisabledGroupItems": 377,
+    "reviewDisabledGroupItems": 333,
     "normalizedGroupMerges": 747,
-    "normalizedGroupMergeBlocked": 21
+    "normalizedGroupMergeBlocked": 21,
+    "normalizedGroupInternalMerges": 5,
+    "identicalGroupRemovals": 35,
+    "emptyGroupRemovals": 501,
+    "emptyAppRemovals": 42
   },
   "validation": {
     "ok": true,

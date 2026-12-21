@@ -23,13 +23,7 @@
 
 ## ⚡ 先用起来
 
-如果你已经安装了 GKD，**只需要添加下面这一个订阅地址**（精简版，推荐）：
-
-```text
-https://2186748980.github.io/GKD-Merged/gkd/gkd-lite.json5
-```
-
-精简版只含默认启用的规则组，并去掉了快照/示例链接，约 0.9MB；完整版 4.2MB，包含全部 4440 个规则组（其中 75% 默认关闭）。需要手动开启某个默认关闭的规则组时，再用完整版：
+如果你已经安装了 GKD，**只需要添加下面这一个订阅地址**：
 
 ```text
 https://2186748980.github.io/GKD-Merged/gkd/gkd.json5
@@ -38,7 +32,6 @@ https://2186748980.github.io/GKD-Merged/gkd/gkd.json5
 备用地址（Raw）：
 
 ```text
-https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd-lite.json5
 https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd.json5
 ```
 
@@ -133,11 +126,7 @@ https://raw.githubusercontent.com/2186748980/GKD-Merged/main/gkd/gkd.json5
 - 同步修正 `preKeys` 依赖
 - 上游临时不可访问时使用缓存
 - 所有来源都不可用时让构建失败，而不是生成空订阅
-- 生成精简版订阅（见下）和自定义规则（见下）
-
-### 精简版订阅
-
-完整版里 75% 的规则组默认就是关闭的（`enable:false`），手机每次更新却要全量下载解析 4.2MB。精简版 `gkd-lite.json5` 只保留默认启用的组，并去掉匹配用不上的快照/示例链接，约 0.9MB、545 个 APP、1089 个组、1913 条规则。两个版本共用同一个版本号，内容由同一次构建生成。
+- 自定义规则（见下）
 
 ### 自定义规则
 
@@ -207,7 +196,7 @@ YYYYMMDDNN
 - 全局规则数量
 - 综合订阅版本
 - 内容哈希
-- 精简版规模（`lite` 字段）和自定义规则数量（`custom` 字段）
+- 自定义规则数量（`custom` 字段）
 
 你可以直接查看：[merge-status.json](./gkd/merge-status.json)
 
@@ -232,10 +221,8 @@ GKD-Merged/
 │   └── global/                  # 本项目自己的全局规则
 │
 ├── gkd/
-│   ├── gkd.json5                # ⭐ 最终综合订阅（完整版）
-│   ├── gkd-lite.json5           # ⭐ 精简版订阅（仅默认启用组）
-│   ├── gkd.version.json5        # GKD 更新检查（完整版）
-│   ├── gkd-lite.version.json5   # GKD 更新检查（精简版）
+│   ├── gkd.json5                # ⭐ 最终综合订阅
+│   ├── gkd.version.json5        # GKD 更新检查
 │   ├── merge-status.json        # 构建状态
 │   └── version-state.json       # 版本状态
 │

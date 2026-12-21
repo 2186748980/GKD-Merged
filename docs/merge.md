@@ -27,7 +27,7 @@ JSON5 解析
    ↓
 同步修正 preKeys
    ↓
-生成最终订阅（完整版 + 精简版）
+生成最终订阅
    ↓
 独立校验（validate_gkd.py）
 ```
@@ -50,17 +50,13 @@ JSON5 解析
 
 第一条自定义规则：酷狗概念版（`com.kugou.android.lite`）签到弹窗关闭，快照 <https://i.gkd.li/i/36021924>。
 
-## 精简版订阅
-
-`gkd-lite.json5` 由同一次构建从完整版派生：只保留默认启用的规则组（去掉 `enable:false` 的组和只剩关闭组的应用），并去掉规则上的 `snapshotUrls` / `exampleUrls`。2026-12-08 的构建：完整版 4.2MB、1093 个 APP、4441 个组、7778 条规则；精简版 0.9MB、545 个 APP、1089 个组、1913 条规则。两个版本共用版本号，精简版的更新检查地址是 `gkd-lite.version.json5`。
-
 ## 去重报告分流
 
 `duplicate-report.json` 不再提交进仓库，构建后作为 Actions 产物保存 30 天。主 review 表只保留真正需要人工看的条目（依赖差异、上游无效引用等）；默认关闭组的重复单独计数，进 `reviewDisabled`，在 `merge-status.json` 里以 `duplicateReviewDisabledGroupItems` 呈现。2026-12-08 的构建：主 review 65 条，关闭组重复 945 条。
 
 ## 校验
 
-每次构建后 CI 都会跑 `scripts/validate_gkd.py`（独立于合并器，不共享代码）：key 唯一、引用单命中、悬空引用双向闭合、activityIds 与证据链接未被发明或改写、内容哈希与 `merge-status.json` 一致，以及精简版可解析、版本与完整版一致、是完整版的真子集。任一检查失败，构建失败且不提交。
+每次构建后 CI 都会跑 `scripts/validate_gkd.py`（独立于合并器，不共享代码）：key 唯一、引用单命中、悬空引用双向闭合、activityIds 与证据链接未被发明或改写、内容哈希与 `merge-status.json` 一致。任一检查失败，构建失败且不提交。
 
 ## 版本号
 

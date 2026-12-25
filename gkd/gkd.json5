@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026122401,
+  "version": 2026122501,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -21294,17 +21294,35 @@
           "fastQuery": true,
           "matchTime": 10000,
           "forcedTime": 10000,
+          "activityIds": [
+            ".SmartMainProxyActivity",
+            ".SmartMainActivity",
+            ".smarthome.control.view.NewCameraControlActivity"
+          ],
           "rules": [
             {
-              "activityIds": [
-                ".SmartMainProxyActivity",
-                ".SmartMainActivity"
+              "key": 0,
+              "name": "点击1次[7天内不再展示]",
+              "actionMaximum": 1,
+              "resetMatch": "app",
+              "anyMatches": [
+                "ImageView + [text=\"7天内不再展示\"][clickable=true]",
+                "@[vid=\"cbCheck\"][checked=false] + [text=\"7天内不再展示\"][clickable=false]"
               ],
+              "snapshotUrls": "https://i.gkd.li/i/36814172"
+            },
+            {
+              "key": 1,
               "matches": "[vid=\"ivCancelDlg\"][visibleToUser=true]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/30352091",
                 "https://i.gkd.li/i/28761589"
               ]
+            },
+            {
+              "key": 2,
+              "matches": "[vid=\"tv_cancel\"][clickable=true][desc=\"关闭\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36814170"
             },
             {
               "activityIds": ".SmartMainProxyActivity",
@@ -21322,14 +21340,14 @@
           "fastQuery": true,
           "rules": [
             {
-              "key": 0,
+              "key": 3,
               "name": "横幅式",
               "activityIds": ".SmartMainProxyActivity",
               "matches": "[vid=\"close_banner\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/17872961"
             },
             {
-              "key": 1,
+              "key": 4,
               "name": "卡片信息流式",
               "actionCd": 120,
               "activityIds": [
@@ -21343,7 +21361,7 @@
               ]
             },
             {
-              "key": 2,
+              "key": 5,
               "name": "横幅式2",
               "activityIds": [
                 ".smarthome.control.view.CameraControlActivity",
@@ -21366,13 +21384,13 @@
           "activityIds": "com.cmri.universalapp.SmartMainProxyActivity",
           "rules": [
             {
-              "key": 3,
+              "key": 6,
               "name": "横幅式",
               "matches": "[vid=\"close_banner\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/17872961"
             },
             {
-              "key": 4,
+              "key": 7,
               "name": "卡片信息流式",
               "matches": "[vid=\"iv_close\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/17872961"
@@ -38179,6 +38197,23 @@
         },
         {
           "key": 10,
+          "name": "功能类-禁止添加桌面小组件",
+          "desc": "(警告⚠️: 会影响应用申请添加桌面小组件, 请谨慎开启), 弹窗-点击[取消]",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": ".HwThemeManagerActivity",
+              "matches": "[text*=\"添加至桌面\"] +n [visibleToUser=true] > [vid=\"btn_cancel\"][clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/36811098",
+              "exampleUrls": "https://e.gkd.li/efb88767-8d4c-458c-814c-82c018b62e94"
+            }
+          ]
+        },
+        {
+          "key": 11,
           "name": "局部广告-主题详情页“下应用领主题”横幅",
           "activityIds": [
             "com.huawei.android.thememanager.mvp.view.activity.onlinetheme.OnlineThemePreviewActivity",
@@ -38199,7 +38234,7 @@
           "enable": false
         },
         {
-          "key": 11,
+          "key": 12,
           "name": "全屏广告-主题详情页广告",
           "activityIds": [
             "com.huawei.android.thememanager.mvp.view.activity.onlinetheme.OnlineThemePreviewActivity",
@@ -38224,7 +38259,7 @@
           "enable": false
         },
         {
-          "key": 12,
+          "key": 13,
           "name": "全屏广告-主题详情页广告关闭弹窗",
           "activityIds": [
             "com.huawei.openalliance.ad.activity.FeedbackActivity"
@@ -38241,7 +38276,7 @@
           "enable": false
         },
         {
-          "key": 13,
+          "key": 14,
           "name": "局部广告-主题详情信息流广告",
           "activityIds": [
             "com.huawei.android.thememanager.mvp.view.activity.onlinetheme.OnlineThemePreviewActivity",
@@ -38271,7 +38306,7 @@
           "enable": false
         },
         {
-          "key": 14,
+          "key": 15,
           "name": "全屏广告-分类页“免费领取”",
           "activityIds": [
             "com.huawei.android.thememanager.HwThemeManagerActivity"
@@ -38288,7 +38323,7 @@
           "enable": false
         },
         {
-          "key": 15,
+          "key": 16,
           "name": "全屏广告-主页面（推荐、分类、我的）广告",
           "activityIds": [
             "com.huawei.android.thememanager.HwThemeManagerActivity"
@@ -38318,7 +38353,7 @@
           "enable": false
         },
         {
-          "key": 16,
+          "key": 17,
           "name": "全屏广告-首页活动弹窗-默认禁用",
           "enable": false,
           "activityIds": [
@@ -39238,6 +39273,91 @@
             }
           ],
           "order": -10
+        },
+        {
+          "key": 2,
+          "name": "分段广告-阅读页面广告",
+          "desc": "①点击[广告] ②点击[直接关闭]",
+          "fastQuery": true,
+          "activityIds": [
+            "com.huawei.reader.read.activity.BookBrowserActivity",
+            "com.huawei.openalliance.ad.activity.FeedbackActivity"
+          ],
+          "rules": [
+            {
+              "key": 1,
+              "name": "①点击[广告]",
+              "matches": "[vid=\"ad_feed_back\"][clickable=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/36809789",
+                "https://i.gkd.li/i/36809794"
+              ],
+              "exampleUrls": [
+                "https://e.gkd.li/510e27fb-e815-4369-addb-ed5d1684313e",
+                "https://e.gkd.li/6c937791-70b2-454e-ab62-8f904ce36ca6"
+              ]
+            },
+            {
+              "key": 2,
+              "preKeys": [
+                1
+              ],
+              "name": "②点击[直接关闭]",
+              "matches": "[text=\"直接关闭\"][clickable=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/36809790",
+                "https://i.gkd.li/i/36809798"
+              ],
+              "exampleUrls": "https://e.gkd.li/7a50f9cf-ad4d-4da4-8394-043eecf9de20"
+            }
+          ]
+        },
+        {
+          "key": 3,
+          "name": "全屏广告",
+          "desc": "x掉",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.huawei.reader.content.impl.main.MainActivity",
+              "matches": "[vid=\"bottom_advert_dialog_close_image_view\" || vid=\"advert_dialog_close_rl_layout\" || vid=\"iv_ad_composition_close\"][clickable=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/36810220",
+                "https://i.gkd.li/i/36810224",
+                "https://i.gkd.li/i/36810234",
+                "https://i.gkd.li/i/36810227"
+              ],
+              "exampleUrls": "https://e.gkd.li/2d1d6a0e-61fd-454b-9ee5-0f393c3cdef5"
+            }
+          ]
+        },
+        {
+          "key": 4,
+          "name": "全屏广告-会员弹窗",
+          "desc": "x掉",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.huawei.reader.purchase.impl.vip.myvip.MyVipActivity",
+              "matches": "[vid=\"advert_close_image_view\"][clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/36810240",
+              "exampleUrls": "https://e.gkd.li/944bc674-0677-41a0-8222-8040e90b0682"
+            }
+          ]
+        },
+        {
+          "key": 5,
+          "name": "局部广告-右侧小悬浮窗",
+          "desc": "点击x掉",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.huawei.reader.content.impl.main.MainActivity",
+              "matches": "[vid=\"advert_pendent_close\"][clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/36810239",
+              "exampleUrls": "https://e.gkd.li/479c0240-c87f-4f38-8c5f-77f0ab35917b"
+            }
+          ]
         }
       ]
     },
@@ -103588,7 +103708,7 @@
                 99
               ],
               "name": "②点击[不感兴趣]",
-              "matches": "@[clickable=true] > [text*=\"不感兴趣\" || text=\"相似内容过多\" || text*=\"不想看\" || text$=\"质量差\" || text=\"减少直播推荐\" || text=\"和当前视频无关\"]",
+              "matches": "@[clickable=true] > [text*=\"不感兴趣\" || text=\"相似内容过多\" || text*=\"不想看\" || text$=\"质量差\" || text=\"减少直播推荐\" || text=\"和当前视频无关\" || text=\"不喜欢此商品\"]",
               "exampleUrls": "https://e.gkd.li/23937c2d-379c-4fb5-aaee-7295bcf0afca",
               "snapshotUrls": [
                 "https://i.gkd.li/i/17676025",
@@ -103600,7 +103720,8 @@
                 "https://i.gkd.li/i/24015691",
                 "https://i.gkd.li/i/24336415",
                 "https://i.gkd.li/i/28659010",
-                "https://i.gkd.li/i/30885647"
+                "https://i.gkd.li/i/30885647",
+                "https://i.gkd.li/i/36809333"
               ]
             },
             {

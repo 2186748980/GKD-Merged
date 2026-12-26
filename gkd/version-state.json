@@ -1,10 +1,10 @@
 {
-  "version": 2026122501,
-  "date": "20261225",
+  "version": 2026122601,
+  "date": "20261226",
   "sequence": 1,
-  "contentHash": "aca47a73eb60c56aaad4073e9825a24104a6143d167632f5a45d9a3b658162f1",
+  "contentHash": "5a6975957fe7b9186f626cc51f03ef2a39f5617b459a69dc713e1ad8801963bd",
   "sourceVersions": {
-    "linarm": 670,
+    "linarm": 671,
     "ganlinte": 72,
     "aisouler": 205,
     "adpro": 90

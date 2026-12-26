@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026122501,
+  "version": 2026122601,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -152,14 +152,17 @@
         },
         {
           "key": 2,
-          "matches": "@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc=\"virtualNode\"] >(4,5) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text=\"向上滑动\" || text*=\"落地页\" || text*=\"三方APP\"][visibleToUser=true]",
+          "matches": "@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc=\"virtualNode\"] >(3,4,5) [text=\"广告\" || text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text=\"向上滑动\" || text*=\"落地页\" || text*=\"三方APP\"][visibleToUser=true]",
           "snapshotUrls": [
+            "https://i.gkd.li/i/28050323",
+            "https://i.gkd.li/i/27380329",
             "https://i.gkd.li/i/32141142",
             "https://i.gkd.li/i/32436976",
             "https://i.gkd.li/i/32437199",
             "https://i.gkd.li/i/35126957",
             "https://i.gkd.li/i/33348748",
-            "https://i.gkd.li/i/35778200"
+            "https://i.gkd.li/i/35778200",
+            "https://i.gkd.li/i/36686114"
           ]
         },
         {
@@ -10677,13 +10680,13 @@
           "resetMatch": "app",
           "rules": [
             {
-              "key": 2,
+              "key": 3,
               "matches": "@FrameLayout[vid=\"layout_close\"] -2 TextView[text=\"文件即将过期请备份\"]",
               "action": "clickCenter",
               "snapshotUrls": "https://i.gkd.li/i/13325125"
             },
             {
-              "key": 3,
+              "key": 4,
               "matches": "@FrameLayout[id=\"com.alibaba.android.rimet:id/layout_close\"] -2 TextView[text=\"文件即将过期请备份\"]",
               "action": "clickCenter",
               "snapshotUrls": [
@@ -10699,18 +10702,24 @@
           "name": "功能类-自动点击原图",
           "fastQuery": true,
           "actionMaximum": 1,
+          "resetMatch": "match",
           "activityIds": "com.alibaba.android.dingtalk.photoui.activitys.AlbumActivity",
           "rules": [
             {
-              "key": 4,
-              "matches": "CheckBox[vid=\"cb_send_origin\"][text=\"原图\"][checked=false]",
+              "key": 5,
+              "matches": "CheckBox[text=\"原图\"][checked=false]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/13309648",
                 "https://i.gkd.li/i/13309845"
               ]
             },
             {
-              "key": 5,
+              "key": 6,
+              "matches": "@[clickable=true] >2 [text=\"原图\"][clickable=false]",
+              "snapshotUrls": "https://i.gkd.li/i/36844338"
+            },
+            {
+              "key": 2,
               "matches": "CheckBox[id=\"com.alibaba.android.rimet:id/cb_send_origin\"][text=\"原图\"][checked=false]",
               "snapshotUrls": [
                 "https://i.gkd.li/import/13309648",
@@ -10731,7 +10740,7 @@
           "resetMatch": "app",
           "rules": [
             {
-              "key": 6,
+              "key": 7,
               "matches": "@Button[text*=\"暂不更新\"] + Button[text*=\"更新\"]",
               "snapshotUrls": "https://i.gkd.li/i/13402478"
             },
@@ -53018,18 +53027,30 @@
         {
           "key": 15,
           "name": "功能类-应用信息页-自启动提示",
-          "desc": "点击[知道了]/[关闭]",
-          "fastQuery": true,
-          "activityIds": "com.miui.appmanager.ApplicationsDetailsActivity",
+          "desc": "点击[知道了/关闭/确定]",
           "rules": [
             {
-              "key": 2,
+              "key": 3,
+              "fastQuery": true,
+              "activityIds": "com.miui.appmanager.ApplicationsDetailsActivity",
+              "matches": [
+                "[vid=\"message\"][text*=\"自启动\"]",
+                "[text=\"知道了\" || text=\"关闭\" || text=\"确定\"][clickable=true]"
+              ],
+              "snapshotUrls": [
+                "https://i.gkd.li/i/15524706",
+                "https://i.gkd.li/i/15531343",
+                "https://i.gkd.li/i/34970577"
+              ]
+            },
+            {
+              "key": 4,
               "action": "back",
               "matches": "[text^=\"开启自启动\"]",
               "snapshotUrls": "https://i.gkd.li/i/15524706"
             },
             {
-              "key": 3,
+              "key": 2,
               "matches": [
                 "[text^=\"关闭自启动后将导致\"]",
                 "[text=\"关闭\"]"
@@ -53037,6 +53058,8 @@
               "snapshotUrls": "https://i.gkd.li/i/15531343"
             }
           ],
+          "fastQuery": true,
+          "activityIds": "com.miui.appmanager.ApplicationsDetailsActivity",
           "enable": false
         },
         {
@@ -88162,12 +88185,13 @@
             },
             {
               "key": 9,
-              "matches": "Button[text=\"立即安装\" || text=\"Install now\"] + Button[text=\"稍后再说\" || text=\"Later\"]",
+              "matches": "Button[text=\"立即安装\" || text=\"Install now\" || text=\"立即升级\"] + Button[text=\"稍后再说\" || text=\"Later\"]",
               "exampleUrls": "https://e.gkd.li/7064a569-fcdd-44e2-b4d1-c55e093f4a02",
               "snapshotUrls": [
                 "https://i.gkd.li/i/15283162",
                 "https://i.gkd.li/i/30352967",
-                "https://i.gkd.li/i/32207987"
+                "https://i.gkd.li/i/32207987",
+                "https://i.gkd.li/i/36845898"
               ]
             },
             {
@@ -99263,11 +99287,13 @@
           "rules": [
             {
               "key": 0,
-              "matches": "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200&&height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\"][visibleToUser=true]",
+              "matches": "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$=\"TextView\") || (childCount=3 && getChild(2).name$=\"TextView\")] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text*=\"落地页\" || text*=\"三方APP\"][visibleToUser=true]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/13842826",
                 "https://i.gkd.li/i/13939089",
-                "https://i.gkd.li/i/14260635"
+                "https://i.gkd.li/i/14260635",
+                "https://i.gkd.li/i/36844508",
+                "https://i.gkd.li/i/36844510"
               ]
             },
             {

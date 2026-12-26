@@ -1,16 +1,17 @@
 {
   "ok": true,
-  "time": 1798239649,
-  "version": 2026122501,
-  "contentHash": "aca47a73eb60c56aaad4073e9825a24104a6143d167632f5a45d9a3b658162f1",
+  "time": 1798265022,
+  "version": 2026122601,
+  "contentHash": "5a6975957fe7b9186f626cc51f03ef2a39f5617b459a69dc713e1ad8801963bd",
   "sources": [
     {
       "id": "linarm",
       "name": "Lin-arm",
-      "download": "not-modified",
-      "bytes": 1440113,
+      "download": "ok",
+      "bytes": 1440586,
+      "attempt": 1,
       "parse": "ok",
-      "sourceVersion": 670
+      "sourceVersion": 671
     },
     {
       "id": "ganlinte",
@@ -60,8 +61,8 @@
   "appRuleGroups": 3200,
   "gkdDisplayedRuleCount": 3200,
   "globalRuleObjects": 16,
-  "appRuleObjects": 7208,
-  "ruleObjects": 7224,
+  "appRuleObjects": 7210,
+  "ruleObjects": 7226,
   "safeDuplicateRemovals": 0,
   "duplicateReviewItems": 106,
   "duplicateReviewDisabledGroupItems": 333,
@@ -87,7 +88,7 @@
     "ambiguousCrossGroupReferenceResolvedToFirst": 16
   },
   "optimization": {
-    "remapDuplicateSkipped": 2613,
+    "remapDuplicateSkipped": 2611,
     "remapEvidenceMerged": 749,
     "remapDisplayDedupe": 1335,
     "remapPreKeysGuard": 77,

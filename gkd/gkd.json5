@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026122601,
+  "version": 2026122801,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -11481,13 +11481,15 @@
           "key": 1,
           "name": "功能类-文件可能有害-点击[仍然下载]",
           "desc": "警告⚠️：会跳过有害文件警告，请谨慎开启",
+          "fastQuery": true,
+          "activityIds": [
+            "org.chromium.chrome.browser.ChromeTabbedActivity",
+            "org.chromium.chrome.browser.app.download.home.DownloadActivity"
+          ],
+          "actionCd": 150,
+          "actionDelay": 600,
           "rules": [
             {
-              "fastQuery": true,
-              "activityIds": [
-                "org.chromium.chrome.browser.ChromeTabbedActivity",
-                "org.chromium.chrome.browser.app.download.home.DownloadActivity"
-              ],
               "matches": [
                 "[text=\"文件可能有害\"][visibleToUser=true]",
                 "[text=\"仍然下载\"][clickable=true]"
@@ -11497,6 +11499,28 @@
                 "https://i.gkd.li/i/36614288"
               ],
               "exampleUrls": "https://e.gkd.li/7fd28568-a614-4dea-8928-56a20c5780b6"
+            }
+          ]
+        },
+        {
+          "key": 2,
+          "name": "功能类-下载-自动确认",
+          "desc": "要从此网站下载吗? -> [下载]",
+          "fastQuery": true,
+          "activityIds": [
+            "org.chromium.chrome.browser.ChromeTabbedActivity",
+            "org.chromium.chrome.browser.app.download.home.DownloadActivity"
+          ],
+          "actionCd": 150,
+          "actionDelay": 600,
+          "rules": [
+            {
+              "matches": [
+                "[text=\"要从此网站下载吗？\"][visibleToUser=true]",
+                "[vid=\"positive_button\"][clickable=true]"
+              ],
+              "snapshotUrls": "https://i.gkd.li/i/36899163",
+              "exampleUrls": "https://e.gkd.li/22712625-dce2-40ec-96a2-469b2d9ab28b"
             }
           ]
         }

@@ -1,7 +1,7 @@
 {
   "id": 2186748980,
   "name": "GKD-Merged",
-  "version": 2026122801,
+  "version": 2026123001,
   "author": "吹落日晚风",
   "description": "自动整合 Lin-arm、ganlinte、AIsouler、Adpro；高优先级来源优先，低优先级来源用于补充缺失规则。",
   "checkUpdateUrl": "./gkd.version.json5",
@@ -19556,11 +19556,12 @@
                 ".client.ui.CustomScanActivity",
                 "com.mcloud.login.ui.ConfirmLoginTvActivity"
               ],
-              "matches": "[vid=\"iv_close\"]",
+              "matches": "[vid=\"iv_close\" || vid=\"gmp_bottom_close_btn\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/13627826",
                 "https://i.gkd.li/i/14549523",
-                "https://i.gkd.li/i/14732062"
+                "https://i.gkd.li/i/14732062",
+                "https://i.gkd.li/i/36983119"
               ]
             },
             {
@@ -19691,6 +19692,21 @@
           ],
           "enable": false,
           "snapshotUrls": "https://i.gkd.li/i/14882447"
+        },
+        {
+          "key": 6,
+          "name": "评价提示",
+          "fastQuery": true,
+          "activityIds": ".client.ui.MenuActivity",
+          "rules": [
+            {
+              "key": 10,
+              "name": "我的->[横幅气泡]",
+              "matches": "[text*=\"评价\"] <<(6-n) WebView + [vid=\"ivClose\"][clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/36983818",
+              "exampleUrls": "https://e.gkd.li/cbf70d28-63cb-4811-afd9-debc00a50393"
+            }
+          ]
         }
       ]
     },
@@ -62777,6 +62793,7 @@
           "rules": [
             {
               "key": 26,
+              "name": "商家接单",
               "activityIds": "com.sankuai.waimai.platform.machpro.container.WMMPActivity",
               "matches": "@[text=\"完成\"] -n ViewGroup >(1,7) [text=\"商家已接单\" || text=\"等待商家接单\"]",
               "snapshotUrls": [
@@ -62786,13 +62803,15 @@
             },
             {
               "key": 27,
+              "name": "支付完成",
               "action": "clickCenter",
               "activityIds": "com.meituan.android.hybridcashier.HybridCashierActivity",
-              "matches": "[text=\"支付成功\"] >(5,7) @[visibleToUser=true][text=\"完成\"] <<n [vid=\"mil_container\"]",
+              "matches": "@Button[text=\"完成\"][clickable=true] < View[index=parent.childCount.minus(1)] <n View <<(4-n) View - TextView < View <<(3-n) WebView[text=\"支付成功\"][visibleToUser=true] <<2 [vid=\"mil_container\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/14392284",
                 "https://i.gkd.li/i/26628762"
-              ]
+              ],
+              "exampleUrls": "https://e.gkd.li/9acdeb13-14f3-4cc3-b083-4fa68ed4daac"
             },
             {
               "key": 28,
@@ -63048,17 +63067,33 @@
           "enable": false
         },
         {
-          "key": 6,
+          "key": 5,
+          "name": "功能类-付款后自动点击完成",
+          "fastQuery": true,
+          "rules": [
+            {
+              "key": 2,
+              "name": "支付完成",
+              "action": "clickCenter",
+              "activityIds": "com.meituan.android.hybridcashier.HybridCashierActivity",
+              "matches": "@Button[text=\"完成\"][clickable=true] < View[index=parent.childCount.minus(1)] <n View <<(4-n) View - TextView < View <<(3-n) WebView[text=\"支付成功\"][visibleToUser=true] <<2 [vid=\"mil_container\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36926773",
+              "exampleUrls": "https://e.gkd.li/8a020236-79f2-4af5-9959-67fc43f75b74"
+            }
+          ]
+        },
+        {
+          "key": 7,
           "name": "全屏广告-付款后广告弹窗",
           "activityIds": "com.sankuai.waimai.bussiness.order.detail.WMOrderDetailActivity",
           "rules": [
             {
-              "key": 2,
+              "key": 3,
               "name": "美团买药弹窗-点击[暂时放弃]",
               "matches": "[text=\"送亲友\"] <2 FrameLayout[childCount=2] > [text=\"暂时放弃\"][clickable=true]"
             },
             {
-              "key": 3,
+              "key": 4,
               "name": "领取外卖神卷-点击底部【x】",
               "matches": "@ImageView[clickable=true] - FrameLayout > FrameLayout > FrameLayout TextView[text=\"点我领取\"]",
               "snapshotUrls": [
@@ -99444,7 +99479,7 @@
           "desc": "点击关闭",
           "rules": [
             {
-              "key": 24,
+              "key": 22,
               "fastQuery": true,
               "activityIds": [
                 ".view.app.detail.AppDetailActivity",
@@ -99459,21 +99494,21 @@
               ]
             },
             {
-              "key": 25,
+              "key": 23,
               "fastQuery": true,
               "activityIds": ".MainActivity",
               "matches": "@[clickable=true][width<90] < FrameLayout -2 * >3 [text=\"广告\"]",
               "snapshotUrls": "https://i.gkd.li/i/26870176"
             },
             {
-              "key": 26,
+              "key": 24,
               "fastQuery": true,
               "activityIds": ".MainActivity",
               "matches": "@[name$=\"ImageView\" || clickable=true][width<90 && height<78] < FrameLayout[childCount=1] <3 FrameLayout[childCount>2] <<(9,11) ViewFactoryHolder <4 View[childCount>2] <<5 [id=\"android:id/content\"]",
               "snapshotUrls": "https://i.gkd.li/i/26870429"
             },
             {
-              "key": 27,
+              "key": 25,
               "name": "软件详情页卡片广告",
               "fastQuery": true,
               "activityIds": "info.muge.appshare.view.app.detail.AppDetailActivity",
@@ -99481,7 +99516,7 @@
               "snapshotUrls": "https://i.gkd.li/i/14382413"
             },
             {
-              "key": 28,
+              "key": 26,
               "name": "搜索页卡片广告",
               "fastQuery": true,
               "activityIds": "info.muge.appshare.view.search.app.SearchAppActivity",
@@ -99493,20 +99528,30 @@
         },
         {
           "key": 2,
-          "name": "功能类-自动签到",
+          "name": "功能类-每日签到[半自动]",
           "desc": "①点击[签到] ②点击[我知道了]",
+          "activityIds": [
+            ".view.main.MainActivity",
+            ".MainActivity"
+          ],
           "fastQuery": true,
           "rules": [
             {
-              "key": 29,
-              "activityIds": ".view.main.MainActivity",
+              "key": 27,
+              "name": "①点击[签到]xml首页",
+              "versionCode": {
+                "maximum": 391
+              },
               "matches": "[text=\"签到\"][vid=\"tvSign\"]",
               "snapshotUrls": "https://i.gkd.li/i/13931265",
               "excludeSnapshotUrls": "https://i.gkd.li/i/22319703"
             },
             {
-              "key": 30,
-              "activityIds": ".MainActivity",
+              "key": 28,
+              "name": "①点击[签到]Compose首页",
+              "versionCode": {
+                "minimum": 391
+              },
               "matches": "@[clickable=true][width>height] > [clickable=false][text=\"签到\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/24376300",
@@ -99515,11 +99560,24 @@
               "excludeSnapshotUrls": "https://i.gkd.li/i/24563260"
             },
             {
+              "key": 29,
+              "name": "①点击[签到]Compose子页",
+              "versionCode": {
+                "minimum": 391
+              },
+              "matches": "@View[getChild(0).text=\"立即签到\"][clickable=true] < View[index=parent.childCount.minus(1)] <n View[childCount>=3] <<4 ComposeView < [id=\"android:id/content\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36976002",
+              "exampleUrls": "https://e.gkd.li/f1402aaf-02bd-428a-b1b4-b7402b62bdc6"
+            },
+            {
               "key": 20,
+              "name": "②点击[完成]xml",
               "preKeys": [
-                29
+                27
               ],
-              "activityIds": ".view.main.MainActivity",
+              "versionCode": {
+                "maximum": 391
+              },
               "matches": "[vid=\"tvClose\"][text=\"我知道了\" || text=\"确定\"][clickable=true][visibleToUser=true]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/13931279",
@@ -99529,45 +99587,34 @@
             },
             {
               "key": 21,
+              "name": "②点击[完成]ComposeUI",
+              "versionCode": {
+                "minimum": 391
+              },
               "preKeys": [
-                30
+                28,
+                29
               ],
-              "activityIds": ".MainActivity",
-              "matches": "@[clickable=true] > [childCount=0][text=\"我知道了\"]",
+              "matches": "@View[getChild(0).text=\"我知道了\"][clickable=true] <n [childCount>3] <<(8-n) [id=\"android:id/content\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/24376307",
-                "https://i.gkd.li/i/36766675"
-              ]
-            },
-            {
-              "key": 22,
-              "activityIds": "info.muge.appshare.view.main.MainActivity",
-              "matches": "[id=\"info.muge.appshare:id/tvSign\"][text=\"签到\"]",
-              "snapshotUrls": [
-                "https://i.gkd.li/import/13931265",
-                "https://i.gkd.li/i/13931265"
-              ]
-            },
-            {
-              "preKeys": 29,
-              "activityIds": "info.muge.appshare.view.main.MainActivity",
-              "matches": "[id=\"info.muge.appshare:id/tvClose\"][text=\"确定\"]",
-              "snapshotUrls": "https://i.gkd.li/import/13931279"
+                "https://i.gkd.li/i/36766675",
+                "https://i.gkd.li/i/36979031"
+              ],
+              "exampleUrls": "https://e.gkd.li/91f80c63-b347-40f0-b4ba-332e4a3772f0"
             },
             {
               "preKeys": [
-                22
+                21
               ],
-              "activityIds": "info.muge.appshare.view.main.MainActivity",
-              "matches": "[id=\"info.muge.appshare:id/tvClose\"][text=\"确定\"]",
-              "snapshotUrls": "https://i.gkd.li/i/13931279",
-              "key": 23
+              "name": "③退出[签到页]",
+              "matchTime": 3000,
+              "matches": "@View[index=parent.childCount.minus(1)][childCount=1][getChild(0).text=\"今日已签\"] <n * <<(8-n) * <<4 ComposeView < [id=\"android:id/content\"]",
+              "action": "back",
+              "snapshotUrls": "https://i.gkd.li/i/36978605",
+              "exampleUrls": "https://e.gkd.li/55729e21-e9f9-48c3-a203-6e77b10988e4"
             }
-          ],
-          "matchTime": 10000,
-          "actionMaximum": 1,
-          "resetMatch": "app",
-          "enable": false
+          ]
         },
         {
           "key": 3,
@@ -99575,7 +99622,7 @@
           "desc": "点击关闭-点击不感兴趣",
           "rules": [
             {
-              "key": 31,
+              "key": 30,
               "fastQuery": true,
               "activityIds": ".view.app.detail.AppDetailActivity",
               "matches": "@[clickable=true][width<100] < [desc^=\"dislike\"] -2 * >3 [text=\"广告\"][visibleToUser=true]",
@@ -99583,7 +99630,7 @@
               "snapshotUrls": "https://i.gkd.li/i/13758909"
             },
             {
-              "key": 32,
+              "key": 31,
               "fastQuery": true,
               "activityIds": ".view.app.detail.AppDetailActivity",
               "matches": "FrameLayout[childCount=3] >2 WebView >6 @View[visibleToUser=true] > Image <<n [vid=\"adContainer\"]",
@@ -99591,7 +99638,7 @@
               "snapshotUrls": "https://i.gkd.li/i/14160959"
             },
             {
-              "key": 33,
+              "key": 32,
               "fastQuery": true,
               "activityIds": ".MainActivity",
               "matches": "@View[clickable=true][childCount=0][visibleToUser=true] < FrameLayout[desc^=\"dislike\"] <n * > FrameLayout >n [text=\"广告\"]",
@@ -99604,7 +99651,7 @@
               ]
             },
             {
-              "key": 34,
+              "key": 33,
               "activityIds": ".MainActivity",
               "excludeMatches": "[text=\"热门搜索\"][visibleToUser=true]",
               "matches": "ViewFactoryHolder FrameLayout[childCount=5] > FrameLayout[childCount=1] > ImageView[childCount=0][id=null][desc=null][width<60 && height<60]",
@@ -99613,17 +99660,17 @@
               "excludeSnapshotUrls": "https://i.gkd.li/i/24612044"
             },
             {
-              "key": 35,
+              "key": 34,
               "activityIds": ".MainActivity",
               "matches": "@Image[id=null][desc=null][width<60][visibleToUser=true] < View -2 View >3 [text=\"广告\"]",
               "snapshotUrls": "https://i.gkd.li/i/25484564"
             },
             {
               "preKeys": [
+                30,
                 31,
                 32,
-                33,
-                34
+                33
               ],
               "fastQuery": true,
               "activityIds": [
@@ -99645,14 +99692,14 @@
           "desc": "广告展示率低于20%时出现的广告",
           "rules": [
             {
-              "key": 36,
+              "key": 35,
               "fastQuery": true,
               "matches": "View[vid=\"v_jump\"][clickable=true]",
               "exampleUrls": "https://m.gkd.li/57941037/6b1d7b37-edd7-499f-a8b0-ecba24ef2c44",
               "snapshotUrls": "https://i.gkd.li/i/14181146"
             },
             {
-              "key": 37,
+              "key": 36,
               "fastQuery": true,
               "activityIds": ".view.main.MainActivity",
               "matches": "@ImageView[childCount=0][text=null][desc=null][id=null][visibleToUser=true][width<90 && height<90] < FrameLayout[childCount=1][text=null][desc=null][id=null] <2 FrameLayout[childCount=5] + FrameLayout[childCount=2] > [text^=\"立即\" || text$=\"详情\" || text^=\"了解\" || text=\"去逛逛\" || text=\"去微信看看\" || text$=\"应用\" || text=\"进入小程序\" || text=\"领取优惠\" || text=\"跳转微信\"]",
@@ -99660,7 +99707,7 @@
               "snapshotUrls": "https://i.gkd.li/i/15209619"
             },
             {
-              "key": 38,
+              "key": 37,
               "activityIds": "com.bytedance.sdk.openadsdk.stub.activity.Stub_Standard_Portrait_Activity",
               "matches": "[text=\"反馈\"] <n * > @View[childCount=1][index=0 || index=1] > Image[text=\"\"]",
               "exampleUrls": "https://m.gkd.li/57941037/155fdf95-1f5a-4bf3-a8e7-161e6bfe7bbf",
@@ -99670,7 +99717,7 @@
               ]
             },
             {
-              "key": 39,
+              "key": 38,
               "fastQuery": true,
               "activityIds": ".view.main.MainActivity",
               "matches": "@ImageView[childCount=0][text=null][desc=null][id=null][visibleToUser=true][width<90 && height<90] < FrameLayout[childCount=1][text=null][desc=null][id=null][parent.childCount>3] <n FrameLayout >(2,3) [text^=\"立即\" || text$=\"详情\" || text^=\"了解\" || text=\"去微信看看\" || text$=\"应用\" || text=\"进入小程序\" || text=\"领取优惠\" || text=\"跳转微信\"]",
@@ -99678,7 +99725,7 @@
               "snapshotUrls": "https://i.gkd.li/i/15211765"
             },
             {
-              "key": 40,
+              "key": 39,
               "fastQuery": true,
               "activityIds": ".MainActivity",
               "matches": "@ImageView < FrameLayout - * >2 [text^=\"立即\" || text$=\"详情\" || text^=\"了解\" || text=\"去微信看看\" || text$=\"应用\" || text=\"进入小程序\" || text=\"领取优惠\" || text=\"跳转微信\"][visibleToUser=true]",
@@ -99686,7 +99733,7 @@
               "exampleUrls": "https://e.gkd.li/2fc699c4-e377-4a54-b798-17f831f5a9f7"
             },
             {
-              "key": 41,
+              "key": 40,
               "name": "应用详情弹窗-x掉",
               "fastQuery": true,
               "activityIds": "com.byazt.fl.Stub_Standard_Activity_T",
@@ -99694,7 +99741,7 @@
               "snapshotUrls": "https://i.gkd.li/i/26277526"
             },
             {
-              "key": 42,
+              "key": 41,
               "fastQuery": true,
               "activityIds": "info.muge.appshare.view.main.MainActivity",
               "matches": "@ImageView[childCount=0][text=null][desc=null][id=null][visibleToUser=true][width<90 && height<90] < FrameLayout[childCount=1][text=null][desc=null][id=null] <2 FrameLayout[childCount=5] + FrameLayout[childCount=2] > [text^=\"立即\" || text=\"查看详情\" || text=\"了解更多\" || text=\"去逛逛\" || text=\"去微信看看\" || text$=\"应用\" || text=\"进入小程序\" || text=\"领取优惠\" || text=\"跳转微信\"]",
@@ -99702,7 +99749,7 @@
               "snapshotUrls": "https://i.gkd.li/i/15209619"
             },
             {
-              "key": 43,
+              "key": 42,
               "fastQuery": true,
               "activityIds": ".view.main.MainActivity",
               "matches": "@ImageView[childCount=0][text=null][desc=null][id=null][visibleToUser=true][width<90 && height<90] < FrameLayout[childCount=1][text=null][desc=null][id=null][parent.childCount>3] +n FrameLayout >(1,2) [text^=\"立即\" || text=\"查看详情\" || text=\"了解更多\" || text=\"去微信看看\" || text$=\"应用\" || text=\"进入小程序\" || text=\"领取优惠\" || text=\"跳转微信\"]",
@@ -99710,13 +99757,13 @@
               "snapshotUrls": "https://i.gkd.li/i/15211765"
             },
             {
-              "key": 44,
+              "key": 43,
               "matches": "RelativeLayout[childCount=2] > RelativeLayout > View[clickable=true]",
               "exampleUrls": "https://m.gkd.li/57941037/6b1d7b37-edd7-499f-a8b0-ecba24ef2c44",
               "snapshotUrls": "https://i.gkd.li/i/14181146"
             },
             {
-              "key": 45,
+              "key": 44,
               "activityIds": "info.muge.appshare.view.main.MainActivity",
               "matches": "[id=\"android:id/content\"] >(3,4) FrameLayout[childCount>3] > FrameLayout[childCount=1] > ImageView",
               "exampleUrls": "https://m.gkd.li/57941037/13a69193-a276-4115-97dd-bd7a4b49fbee",
@@ -99795,10 +99842,101 @@
         },
         {
           "key": 9,
+          "name": "功能类-每日签到[全自动]",
+          "desc": "每次app点击[我的],如果签了则休眠",
+          "fastQuery": true,
+          "activityIds": [
+            ".MainActivity",
+            ".view.main.MainActivity"
+          ],
+          "resetMatch": "app",
+          "forcedTime": 4000,
+          "priorityTime": 6000,
+          "actionCd": 300,
+          "actionMaximum": 1,
+          "rules": [
+            {
+              "key": 45,
+              "name": "①点击[我]",
+              "matchTime": 4000,
+              "matches": "@View[getChild(0).desc^=\"我的\"][clickable=true] <n View <n View[childCount>3] <<4  ComposeView < [id=\"android:id/content\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36975474",
+              "exampleUrls": "https://e.gkd.li/ea210acb-d846-4e33-a39d-bf865511c05c"
+            },
+            {
+              "preKeys": [
+                45
+              ],
+              "name": "②[已签到]返回",
+              "matches": "@View[getChild(0).text=\"已签到\"] < * <2 View[childCount>3] <<4  ComposeView < [id=\"android:id/content\"]",
+              "action": "back",
+              "snapshotUrls": "https://i.gkd.li/i/36975549",
+              "exampleUrls": "https://e.gkd.li/fb3c0a80-e109-49b4-a651-9de2cf858071"
+            },
+            {
+              "preKeys": [
+                45
+              ],
+              "key": 46,
+              "name": "②[未签到]",
+              "matches": "@View[getChild(0).text=\"签到\"] < * <2 View[childCount>3] <<4  ComposeView < [id=\"android:id/content\"]"
+            },
+            {
+              "preKeys": [
+                46
+              ],
+              "name": "③点击[签到]",
+              "matches": "@View[getChild(0).text=\"立即签到\"][clickable=true] < View[index=parent.childCount.minus(1)] <n View[childCount>=3] <<4 ComposeView < [id=\"android:id/content\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36976002",
+              "exampleUrls": "https://e.gkd.li/f1402aaf-02bd-428a-b1b4-b7402b62bdc6"
+            },
+            {
+              "key": 47,
+              "name": "④点击[完成]xml",
+              "preKeys": [
+                45
+              ],
+              "versionCode": {
+                "maximum": 391
+              },
+              "matches": "[vid=\"tvClose\"][text=\"我知道了\" || text=\"确定\"][clickable=true][visibleToUser=true]"
+            },
+            {
+              "key": 48,
+              "name": "④点击[完成]ComposeUI",
+              "versionCode": {
+                "minimum": 391
+              },
+              "preKeys": [
+                46
+              ],
+              "matches": "@View[getChild(0).text=\"我知道了\"][clickable=true] <n [childCount>3] <<(8-n) [id=\"android:id/content\"]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/24376307",
+                "https://i.gkd.li/i/36979031"
+              ],
+              "exampleUrls": "https://e.gkd.li/91f80c63-b347-40f0-b4ba-332e4a3772f0"
+            },
+            {
+              "preKeys": [
+                47,
+                48
+              ],
+              "name": "⑤退出[签到页]",
+              "matchTime": 3000,
+              "matches": "@View[index=parent.childCount.minus(1)][childCount=1][getChild(0).text=\"今日已签\"] <n * <<(8-n) * <<4 ComposeView < [id=\"android:id/content\"]",
+              "action": "back",
+              "snapshotUrls": "https://i.gkd.li/i/36978605",
+              "exampleUrls": "https://e.gkd.li/55729e21-e9f9-48c3-a203-6e77b10988e4"
+            }
+          ]
+        },
+        {
+          "key": 10,
           "name": "局部广告-卡片式广告",
           "rules": [
             {
-              "key": 46,
+              "key": 49,
               "name": "腾讯广告",
               "activityIds": "info.muge.appshare.view.app.detail.AppDetailActivity",
               "matches": [
@@ -99815,26 +99953,55 @@
           "enable": false
         },
         {
-          "key": 10,
+          "key": 11,
+          "fastQuery": true,
+          "name": "功能类-自动签到",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
+            {
+              "key": 50,
+              "activityIds": "info.muge.appshare.view.main.MainActivity",
+              "matches": "[id=\"info.muge.appshare:id/tvSign\"][text=\"签到\"]",
+              "snapshotUrls": [
+                "https://i.gkd.li/import/13931265",
+                "https://i.gkd.li/i/13931265"
+              ]
+            },
+            {
+              "preKeys": 50,
+              "activityIds": "info.muge.appshare.view.main.MainActivity",
+              "matches": "[id=\"info.muge.appshare:id/tvClose\"][text=\"确定\"]",
+              "snapshotUrls": [
+                "https://i.gkd.li/import/13931279",
+                "https://i.gkd.li/i/13931279"
+              ]
+            }
+          ],
+          "enable": false
+        },
+        {
+          "key": 12,
           "name": "分段广告-软件详情页广告",
           "desc": "点击关闭-点击不感兴趣",
           "fastQuery": true,
           "activityIds": "info.muge.appshare.view.app.detail.AppDetailActivity",
           "rules": [
             {
-              "key": 47,
+              "key": 51,
               "matches": "FrameLayout[childCount=3] >3 [desc^=\"dislike\"] > @View[clickable=true] <<n [id=\"info.muge.appshare:id/adContainer\"]",
               "exampleUrls": "https://m.gkd.li/57941037/3bc12aa2-7673-4261-9e3d-7e1605b22847",
               "snapshotUrls": "https://i.gkd.li/i/13758909"
             },
             {
-              "key": 48,
+              "key": 52,
               "matches": "FrameLayout[childCount=3] >2 WebView >6 @View[visibleToUser=true] > Image <<n [vid=\"adContainer\"]",
               "exampleUrls": "https://m.gkd.li/57941037/fefece63-2ec2-413c-a292-4583d58478fe",
               "snapshotUrls": "https://i.gkd.li/i/14160959"
             },
             {
-              "key": 49,
+              "key": 53,
               "matches": "@LinearLayout > [text=\"不感兴趣\"]",
               "exampleUrls": "https://m.gkd.li/57941037/27a5eebc-a55a-466e-85f3-7642c23b4b3d",
               "snapshotUrls": "https://i.gkd.li/i/14161009"
